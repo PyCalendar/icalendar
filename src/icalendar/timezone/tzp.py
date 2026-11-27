@@ -153,6 +153,7 @@ class TZP:
             if self.__tz_cache_ical.get(_id) != component_ical:
                 self.__tz_cache[_id] = timezone_component.to_tz(self, lookup_tzid=False)
                 self.__tz_cache_ical[_id] = component_ical
+                self.__guessed_ids.pop(_id, None)
 
     def fix_rrule_until(self, rrule: rrule, ical_rrule: prop.vRecur) -> None:
         """Make sure the until value works."""
