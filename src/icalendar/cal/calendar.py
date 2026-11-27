@@ -41,7 +41,8 @@ if TYPE_CHECKING:
     from icalendar.parser.ical.component import ComponentIcalParser
 
 
-DEFAULT_PRODID = f"-//collective//icalendar//{__version__}//EN"
+DEFAULT_PRODID = f"-//PyCalendar//icalendar//{__version__}//EN"
+"""The value for :attr:`~icalendar.cal.calendar.Calendar.prodid` when it's not provided."""
 
 
 class Calendar(Component):
@@ -59,6 +60,17 @@ class Calendar(Component):
             >>> print(calendar.calendar_name)
             My Calendar
 
+        Get the example Calendar:
+
+        .. code-block:: pycon
+
+            >>> from icalendar import Calendar
+            >>> calendar = Calendar.example()
+            >>> print(calendar.calendar_name)
+            Holidays
+            >>> len(calendar.events)
+            3
+
     """
 
     name = "VCALENDAR"
@@ -67,6 +79,7 @@ class Calendar(Component):
         "PRODID",
         "CALSCALE",
         "METHOD",
+        "URL",
         "DESCRIPTION",
         "X-WR-CALDESC",
         "NAME",
@@ -101,7 +114,7 @@ class Calendar(Component):
                 >>> print(Calendar.example().to_ical().decode())
                 BEGIN:VCALENDAR
                 VERSION:2.0
-                PRODID:collective/icalendar
+                PRODID:PyCalendar/icalendar
                 CALSCALE:GREGORIAN
                 METHOD:PUBLISH
                 X-WR-CALNAME:Holidays
@@ -144,7 +157,10 @@ class Calendar(Component):
 
     @classmethod
     def _get_ical_parser(cls, st: str | bytes) -> ComponentIcalParser:
-        """Get the iCal parser for the given input string."""
+        """Get the iCal parser for the given input string.
+
+        :meta private:
+        """
         return CalendarIcalParser(st, cls._get_component_factory(), cls.types_factory)
 
     @overload
@@ -217,7 +233,7 @@ class Calendar(Component):
 
     @property
     def availabilities(self) -> list[Availability]:
-        """All :class:`Availability` components in the calendar.
+        """All :class:`~icalendar.cal.availability.Availability` components in the calendar.
 
         This is a shortcut to get all availabilities.
         Modifications do not change the calendar.
@@ -629,7 +645,7 @@ Example:
             :class:`Calendar`
 
         Raises:
-            ~error.InvalidCalendar: If the content is not valid according to :rfc:`5545`.
+            ~icalendar.error.InvalidCalendar: If the content is not valid according to :rfc:`5545`.
 
         .. warning:: As time progresses, we will be stricter with the validation.
         """
@@ -671,7 +687,7 @@ Example:
         This method can be called explicitly to validate a calendar before output.
 
         Raises:
-            ~error.IncompleteComponent: If the calendar lacks required properties or
+            ~icalendar.error.IncompleteComponent: If the calendar lacks required properties or
                 components.
         """
         if not self.get("PRODID"):

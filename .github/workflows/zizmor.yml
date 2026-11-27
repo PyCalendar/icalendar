@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   zizmor:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim
     permissions:
       contents: read
       security-events: write
@@ -19,11 +19,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Install zizmor
-        run: pip install zizmor==1.29.0
+
       - name: Run zizmor
-        run: zizmor --format sarif .github/workflows/ > zizmor-results.sarif
-      - name: Upload SARIF file
-        uses: github/codeql-action/upload-sarif@24c54180a607b1449ed407dd24f251e4e9147c8d  # v4.38.3
-        with:
-          sarif_file: zizmor-results.sarif
+        # Sync with pyproject.toml
+        uses: zizmorcore/zizmor-action@45d7276c9ca790aabd705e31ca99c6185c3e76dd # v0.8.1

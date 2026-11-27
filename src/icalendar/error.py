@@ -18,6 +18,13 @@ class InvalidCalendar(ValueError):
     """
 
 
+class InvalidToken(InvalidCalendar):
+    """A name is not a valid iCalendar token.
+
+    ..  versionadded:: 0.0.0
+    """
+
+
 class ICalParsingError(InvalidCalendar):
     """Could not parse an iCalendar."""
 
@@ -111,6 +118,8 @@ class GloballyUniqueTZIDGuessed(UserWarning):
 def _repr_index(index: str | int) -> str:
     """Create a JSON compatible representation for the index.
 
+    :meta private:
+
     Parameters:
         index: It is either a dict key (string) or a list position (integer).
 
@@ -124,9 +133,25 @@ def _repr_index(index: str | int) -> str:
 
 
 class JCalParsingError(InvalidCalendar):
-    """Could not parse a part of the JCal."""
+    """Could not parse a part of the JCal.
+
+    Parameters:
+        message: Required. A description of the error that occurred while parsing.
+        parser: The parser class or its name where the error occurred.
+        path: The location in the jCal structure where the error occurred.
+        value: The value which caused the error, if available.
+
+    """
 
     _default_value = object()
+    path: list[str | int]
+    """The location in the jCal structure where the error occurred."""
+    parser: str
+    """The parser class or its name where the error occurred."""
+    message: str
+    """A description of the error that occurred while parsing."""
+    value: object
+    """The value which caused the error, if available."""
 
     def __init__(
         self,
@@ -135,14 +160,6 @@ class JCalParsingError(InvalidCalendar):
         path: list[str | int] | None | str | int = None,
         value: object = _default_value,
     ) -> None:
-        """Create a new JCalParsingError.
-
-        Parameters:
-            message: A description of the error that occurred while parsing.
-            parser: The parser class or its name where the error occurred.
-            path: The location in the jCal structure where the error occurred.
-            value: The value which caused the error, if available.
-        """
         self.path = self._get_path(path)
         if not isinstance(parser, str):
             parser = parser.__name__
@@ -170,7 +187,7 @@ class JCalParsingError(InvalidCalendar):
         """Automatically re-raise the exception with path components added.
 
         Raises:
-            ~error.JCalParsingError: If there was an exception in the context.
+            ~icalendar.error.JCalParsingError: If there was an exception in the context.
         """
         try:
             yield
@@ -184,7 +201,10 @@ class JCalParsingError(InvalidCalendar):
 
     @staticmethod
     def _get_path(path: list[str | int] | None | str | int) -> list[str | int]:
-        """Return the path as a list."""
+        """Return the path as a list.
+
+        :meta private:
+        """
         if path is None:
             path = []
         elif not isinstance(path, list):
@@ -208,7 +228,7 @@ class JCalParsingError(InvalidCalendar):
             path: The location in the jCal structure where the error occurred.
 
         Raises:
-            ~error.JCalParsingError: if the property is not valid.
+            ~icalendar.error.JCalParsingError: if the property is not valid.
 
         ..  versionchanged:: 7.3.0
             The name (first item of the list) is validated by
@@ -323,7 +343,7 @@ class JCalParsingError(InvalidCalendar):
             path: The jCal path to ``name``, used to locate it in the error.
 
         Raises:
-            ~error.JCalParsingError: If ``name`` is not a valid lowercase
+            ~icalendar.error.JCalParsingError: If ``name`` is not a valid lowercase
                 iCalendar token.
 
         See also:
@@ -335,7 +355,7 @@ class JCalParsingError(InvalidCalendar):
 
         try:
             validate_token(name)
-        except ValueError:
+        except InvalidToken:
             raise cls(
                 rf"The {kind} must be a valid iCalendar token, matching the "
                 rf"regular expression pattern `[\w.-]+`.",
@@ -348,7 +368,13 @@ class JCalParsingError(InvalidCalendar):
 
 
 class XCalParsingError(InvalidCalendar):
-    """Could not parse a part of the xCal."""
+    """Could not parse a part of the xCal.
+
+    Parameters:
+        element: Required. The XML element that caused the error.
+        message: Required. A description of the error that occurred while parsing.
+        value: Required. The value that caused the error.
+    """
 
     message: str
     """A description of the error that occurred while parsing."""
@@ -365,13 +391,6 @@ class XCalParsingError(InvalidCalendar):
         value: str | None,
         element: ElementAdapter,
     ) -> None:
-        """Create a new XCalParsingError.
-
-        Parameters:
-            message: A description of the error that occurred while parsing.
-            value: The value that caused the error.
-            element: The XML element that caused the error.
-        """
         self.value = value
         self.element = element
         self.short_message = message
@@ -391,6 +410,7 @@ __all__ = [
     "IncompleteAlarmInformation",
     "IncompleteComponent",
     "InvalidCalendar",
+    "InvalidToken",
     "JCalParsingError",
     "LocalTimezoneMissing",
     "XCalParsingError",
