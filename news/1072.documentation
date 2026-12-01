@@ -1,2 +1,1 @@
-Added a docstring to :meth:`vPeriod.overlaps() <icalendar.prop.dt.period.vPeriod.overlaps>`, with examples of overlapping and touching periods.
-I used Claude Opus 5.5 to review my docstring. :user:`ali33600`
+Added a docstring to :meth:`vPeriod.overlaps() <icalendar.prop.dt.period.vPeriod.overlaps>`, with examples of overlapping and touching periods. I used Claude Opus 5.5 to review my docstring. :user:`ali33600`
