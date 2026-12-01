@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from datetime import datetime, timezone
 from typing import TYPE_CHECKING, Any, ClassVar
 from xml.etree.ElementTree import Element, SubElement
 
@@ -43,6 +44,30 @@ def _contains_part_separator(value: str) -> bool:
         Whether a separator is present and the value must be rejected.
     """
     return ";" in value or "," in value
+
+
+def _until_as_utc(value: Any) -> Any:
+    """Return an aware datetime as UTC for the UNTIL rule part.
+
+    :meta private:
+
+    :rfc:`5545#section-3.3.10` requires UNTIL to use UTC when DTSTART has a
+    time zone reference. Aware datetimes in other time zones are converted so
+    their offset is not silently dropped when the rule is serialized.
+
+    Parameters:
+        value: The UNTIL value of a recurrence rule.
+
+    Returns:
+        The UTC datetime, or the value unchanged when it has no time zone.
+    """
+    if (
+        isinstance(value, datetime)
+        and value.tzinfo is not None
+        and value.utcoffset() is not None
+    ):
+        return value.astimezone(timezone.utc)
+    return value
 
 
 class vRecur(CaselessDict):
@@ -239,7 +264,10 @@ class vRecur(CaselessDict):
             typ = self.types.get(key, vText)
             if not isinstance(vals, SEQUENCE_TYPES):
                 vals = [vals]
-            param_vals = b",".join(typ(val).to_ical() for val in vals)
+            param_vals = b",".join(
+                typ(_until_as_utc(val) if key.upper() == "UNTIL" else val).to_ical()
+                for val in vals
+            )
 
             # CaselessDict keys are always unicode
             param_key = key.encode(DEFAULT_ENCODING)
@@ -295,7 +323,7 @@ class vRecur(CaselessDict):
                 value = v
             recur[key] = value
         if "until" in recur:
-            until = recur["until"]
+            until = _until_as_utc(recur["until"])
             until_jcal = vDDDTypes(until).to_jcal("until")
             recur["until"] = until_jcal[-1]
         return [name, self.params.to_jcal(), self.VALUE.lower(), recur]
@@ -560,6 +588,8 @@ class vRecur(CaselessDict):
         for key, value in self.sorted_items():
             value = value if isinstance(value, list) else [value]
             for v in value:
+                if key.upper() == "UNTIL":
+                    v = _until_as_utc(v)
                 if not hasattr(v, "to_xcal"):
                     v_prop = self.types.get(key, vText)
                     v = v_prop(v)
