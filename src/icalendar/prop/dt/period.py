@@ -179,6 +179,37 @@ class vPeriod(TimeBase):
         self.duration = duration
 
     def overlaps(self, other: vPeriod) -> bool:
+        """Return ``True`` if this period and the other one overlap.
+
+        It doesn't matter which period comes first. The result is the same
+        either way. If one period ends exactly when the other one starts,
+        they just touch each other, so this is not counted as an overlap.
+
+        Parameters:
+            other: Required. The other period to check against.
+
+        Returns:
+            ``True`` if the two periods have at least some time in common,
+            ``False`` if they don't.
+
+        Examples:
+            Here are three periods on the same day. p1 and p2 overlap, and p3
+            starts right when p1 ends:
+
+            .. code-block:: pycon
+
+                >>> from datetime import datetime
+                >>> from icalendar.prop import vPeriod
+                >>> p1 = vPeriod((datetime(2026, 1, 1, 10), datetime(2026, 1, 1, 12)))
+                >>> p2 = vPeriod((datetime(2026, 1, 1, 11), datetime(2026, 1, 1, 13)))
+                >>> p3 = vPeriod((datetime(2026, 1, 1, 12), datetime(2026, 1, 1, 14)))
+                >>> p1.overlaps(p2)
+                True
+                >>> p2.overlaps(p1)
+                True
+                >>> p1.overlaps(p3)
+                False
+        """
         if self.start > other.start:
             return other.overlaps(self)
         return self.start <= other.start < self.end
