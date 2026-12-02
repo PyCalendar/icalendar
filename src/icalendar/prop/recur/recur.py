@@ -495,6 +495,33 @@ class vRecur(CaselessDict):
         """Delete the WKST part of the recurrence rule."""
         self.pop("WKST", None)
 
+    def is_suitable_for_timezone(self) -> bool:
+        """Whether this recurrence rule can be used in a VTIMEZONE.
+
+        A STANDARD or DAYLIGHT component of a VTIMEZONE repeats yearly.
+        Timezones created from a VTIMEZONE expand its RRULE from DTSTART,
+        so a frequency other than ``YEARLY`` produces far more transitions
+        than a timezone needs and exhausts memory and CPU.
+
+        Returns:
+            ``True`` if ``FREQ`` is ``YEARLY``, ``False`` otherwise.
+
+        Example:
+            ..  code-block:: pycon
+
+                >>> from icalendar import vRecur
+                >>> vRecur.from_ical("FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU").is_suitable_for_timezone()
+                True
+                >>> vRecur.from_ical("FREQ=SECONDLY").is_suitable_for_timezone()
+                False
+
+        ..  versionadded:: 0.0.0
+        """
+        freqs = self.get("FREQ", [])
+        if not isinstance(freqs, SEQUENCE_TYPES):
+            freqs = [freqs]
+        return [str(freq).upper() for freq in freqs] == ["YEARLY"]
+
     def __eq__(self, other: object) -> bool:
         """self == other
 
