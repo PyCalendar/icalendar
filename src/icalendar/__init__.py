@@ -45,6 +45,8 @@ from icalendar.error import (
     InvalidToken,
     JCalParsingError,
     LocalTimezoneMissing,
+    RestrictedCalendar,
+    TooManyTimezoneTransitions,
     XCalParsingError,
 )
 
@@ -145,10 +147,12 @@ __all__ = [
     "LocalTimezoneMissing",
     "NFields",
     "Parameters",
+    "RestrictedCalendar",
     "Timezone",
     "TimezoneDaylight",
     "TimezoneStandard",
     "Todo",
+    "TooManyTimezoneTransitions",
     "TypesFactory",
     "XCalParsingError",
     "__version__",
