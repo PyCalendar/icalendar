@@ -72,7 +72,9 @@ class Timezone(Component):
         return cls.from_ical(get_example("timezones", name))
 
     @staticmethod
-    def _extract_offsets(component: TimezoneDaylight | TimezoneStandard, tzname: str):
+    def _extract_offsets(
+        component: TimezoneDaylight | TimezoneStandard, tzname: str | bytes
+    ):
         """Extract offsets and transition times from a VTIMEZONE component.
 
         Args:
@@ -132,7 +134,9 @@ class Timezone(Component):
         return is_dst, transitions
 
     @staticmethod
-    def _make_unique_tzname(tzname: str, tznames: set[str]) -> str:
+    def _make_unique_tzname(
+        tzname: str | bytes, tznames: set[str | bytes]
+    ) -> str | bytes:
         """
         :param tzname: Candidate tzname
         :param tznames: Other tznames
