@@ -2,8 +2,9 @@
 
 from __future__ import annotations
 
+from calendar import monthrange
 from collections import defaultdict
-from datetime import date, datetime, timedelta, tzinfo
+from datetime import date, datetime, time, timedelta, tzinfo
 
 import dateutil.rrule
 import dateutil.tz
@@ -282,6 +283,90 @@ class Timezone(Component):
         timedelta(seconds=1),
     ]
 
+    # A recurrence rule is only used if at least this many consecutive yearly
+    # transitions follow it. The rule is inferred from the observed transitions
+    # so we want enough evidence, e.g. to tell "first Sunday" from
+    # "first Sunday on or after the 2nd".
+    _MIN_YEARLY_RULE_RUN = 10
+
+    @staticmethod
+    def _weekday_rules(day: datetime) -> set[int]:
+        """Return the rules that match a transition day.
+
+        Rule ``-1`` is "last weekday of the month". A positive rule ``n`` is
+        "first weekday on or after day ``n`` of the month".
+        """
+        rules = set(range(max(1, day.day - 6), day.day + 1))
+        if day.day + 7 > monthrange(day.year, day.month)[1]:
+            rules.add(-1)
+        return rules
+
+    @staticmethod
+    def _weekday_in_month(
+        year: int, month: int, weekday: int, rule: int, at: time
+    ) -> datetime:
+        """Return the day of the month matching a rule of ``_weekday_rules``."""
+        if rule > 0:
+            first = date(year, month, rule)
+            day = rule + (weekday - first.weekday()) % 7
+        else:
+            last = date(year, month, monthrange(year, month)[1])
+            day = last.day - (last.weekday() - weekday) % 7
+        return datetime.combine(date(year, month, day), at)
+
+    @classmethod
+    def _find_open_ended_yearly_rule(
+        cls, starts: list[datetime], last_datetime: datetime
+    ) -> tuple[int, dict[str, str | int | list[int]] | None]:
+        """Find a yearly rule such as "last Sunday of March" ending the ``starts``.
+
+        Returns:
+            ``(index, rrule)`` if ``starts[index:]`` are consecutive yearly
+            transitions on the same weekday of the month and the rule is still
+            in effect at ``last_datetime``. Otherwise ``(len(starts), None)``.
+        """
+        none = (len(starts), None)
+        if len(starts) < cls._MIN_YEARLY_RULE_RUN:
+            return none
+        last = starts[-1]
+        weekday = last.weekday()
+        rules = cls._weekday_rules(last)
+        index = len(starts) - 1
+        while index > 0:
+            previous = starts[index - 1]
+            if (
+                previous.year != starts[index].year - 1
+                or previous.month != last.month
+                or previous.weekday() != weekday
+                or previous.time() != last.time()
+                or not rules & cls._weekday_rules(previous)
+            ):
+                break
+            rules &= cls._weekday_rules(previous)
+            index -= 1
+        if len(starts) - index < cls._MIN_YEARLY_RULE_RUN:
+            return none
+        # prefer "last", then "n-th", then the smallest day
+        nth = sorted(rule for rule in rules if rule % 7 == 1)
+        rule = -1 if -1 in rules else nth[0] if nth else min(rules)
+        next_start = cls._weekday_in_month(
+            last.year + 1, last.month, weekday, rule, last.time()
+        )
+        if next_start < last_datetime:
+            # The rule ended before the end of the range.
+            return none
+        day = ("MO", "TU", "WE", "TH", "FR", "SA", "SU")[weekday]
+        rrule: dict[str, str | int | list[int]] = {
+            "FREQ": "YEARLY",
+            "BYMONTH": last.month,
+        }
+        if rule == -1 or rule % 7 == 1:
+            rrule["BYDAY"] = f"{-1 if rule == -1 else (rule - 1) // 7 + 1}{day}"
+        else:
+            rrule["BYDAY"] = day
+            rrule["BYMONTHDAY"] = list(range(rule, rule + 7))
+        return index, rrule
+
     @classmethod
     def from_tzinfo(
         cls,
@@ -362,22 +447,47 @@ class Timezone(Component):
             start = normalize(end + cls._from_tzinfo_skip_search[-1])
         tz = cls()
         tz.add("TZID", tzid)
-        tz.add("COMMENT", f"This timezone only works from {first_date} to {last_date}.")
+        recurring = False
         for (offset_from, offset_to, tzname, is_standard), starts in offsets.items():
-            first_start = min(starts)
-            starts.remove(first_start)
-            if first_start.date() == last_date:
-                first_start = datetime(last_date.year, last_date.month, last_date.day)
-            subcomponent = TimezoneStandard() if is_standard else TimezoneDaylight()
+            starts.sort()
             if offset_from is None:
                 offset_from = offset_to
-            subcomponent.TZOFFSETFROM = offset_from
-            subcomponent.TZOFFSETTO = offset_to
-            subcomponent.add("TZNAME", tzname)
-            subcomponent.DTSTART = first_start
-            if starts:
-                subcomponent.add("RDATE", starts)
-            tz.add_component(subcomponent)
+            run_index, rrule = cls._find_open_ended_yearly_rule(
+                starts, last_datetime.replace(tzinfo=None)
+            )
+            parts = [
+                (starts[:run_index], False),
+                (starts[run_index:], rrule is not None),
+            ]
+            for part, is_rule in parts:
+                if not part:
+                    continue
+                first_start = part[0]
+                if not is_rule and first_start.date() == last_date:
+                    first_start = datetime(
+                        last_date.year, last_date.month, last_date.day
+                    )
+                subcomponent = TimezoneStandard() if is_standard else TimezoneDaylight()
+                subcomponent.TZOFFSETFROM = offset_from
+                subcomponent.TZOFFSETTO = offset_to
+                subcomponent.add("TZNAME", tzname)
+                subcomponent.DTSTART = first_start
+                if is_rule:
+                    subcomponent.add("RRULE", rrule)
+                    recurring = True
+                elif part[1:]:
+                    subcomponent.add("RDATE", part[1:])
+                tz.add_component(subcomponent)
+        if recurring:
+            tz.add(
+                "COMMENT",
+                f"Transitions are listed from {first_date} to {last_date}. "
+                "Later transitions follow the recurrence rules.",
+            )
+        else:
+            tz.add(
+                "COMMENT", f"This timezone only works from {first_date} to {last_date}."
+            )
         return tz
 
     @classmethod

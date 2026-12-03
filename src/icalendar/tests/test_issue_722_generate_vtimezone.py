@@ -75,8 +75,8 @@ def test_conversion_converges(tzp, tzid):
     # pprint(generated2.get_transitions())
     assert_components_equal(generated1, generated2)
     assert_components_equal(generated2, generated3)
-    assert 2 <= len(generated1.standard + generated1.daylight) <= 3
-    assert 2 <= len(generated2.standard + generated2.daylight) <= 3
+    assert 2 <= len(generated1.standard + generated1.daylight) <= 5
+    assert 2 <= len(generated2.standard + generated2.daylight) <= 5
     assert dict(generated1) == dict(generated2)
     assert generated1.to_ical().decode() == generated2.to_ical().decode()
     assert generated1.daylight == generated2.daylight
@@ -125,8 +125,9 @@ def test_berlin_time(tzp):
     for x in tz.standard:
         print(x.name, x["TZNAME"], x["TZOFFSETFROM"].td, x["TZOFFSETTO"].td)
         print(x.to_ical().decode())
-    assert len(tz.daylight) == 1
-    assert len(tz.standard) in (1, 2), "We start in winter"
+    # irregular early transitions and the recurring rule can be separate
+    assert len(tz.daylight) in (1, 2)
+    assert len(tz.standard) in (1, 2, 3), "We start in winter"
     dst = tz.daylight[-1]
     sta = tz.standard[-1]
     assert dst["TZNAME"] == "CEST"  # summer
