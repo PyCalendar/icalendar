@@ -340,9 +340,8 @@ The following docstrings items are the most frequently used in icalendar, althou
     Don't write docstrings for a class's ``__init__`` or ``__new__`` methods, if they're present.
     Instead, write a docstring for the class itself.
 
-    Sphinx will automatically append the ``__init__`` or ``__new__``  docstrings to the class's docstring, which may render the documentation in a confusing manner to the reader.
-
-    If you find docstrings in a class's ``__init__`` or ``__new__`` methods, then please create a pull request that moves and merges their content into the class's docstring, leaving their docstrings empty.
+    Sphinx renders only the class's docstring, so it won't show a docstring written for ``__init__`` or ``__new__``.
+    The test :file:`src/icalendar/tests/test_no_init_docstrings.py` fails if one of these methods has a docstring.
 
     ..  seealso::
 
