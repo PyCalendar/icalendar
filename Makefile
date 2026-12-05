@@ -163,6 +163,10 @@ dev: .venv  ## Install required Python, create Python virtual environment, insta
 format: .venv  ## Format the code base with ruff
 	$(RUFFPATH) format
 	$(RUFFPATH) check --fix
+
+.PHONY: dep-check
+dep-check: .venv  ## Check development requirements for updates
+	@uv tree --all-groups --outdated --depth=1 --python-version "$(PYTHONVERSION)"
 # /development
 
 # deployment
