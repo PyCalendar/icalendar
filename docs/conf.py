@@ -182,7 +182,7 @@ apidoc_modules = [
 
 # -- sphinx.ext.autodoc configuration ------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/extensions/autodoc.html
-autoclass_content = "both"
+autoclass_content = "class"
 autodoc_default_options = {
     "ignore-module-all": True,
     "no-inherited-members": "object,CaselessDict,str,bool,NamedTuple,int,float,Enum",

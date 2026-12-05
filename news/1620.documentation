@@ -1,0 +1,1 @@
+Render only the class docstring in the API reference, test that no ``__init__`` or ``__new__`` method has a docstring of its own, and update the style guide to match. I used Claude Opus 5.5 in Claude Code to write the test, change the Sphinx setting, and compare the documentation build before and after. :user:`bernardhaddad`
