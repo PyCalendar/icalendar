@@ -1,0 +1,20 @@
+["vcalendar",
+  [
+    ["prodid", {}, "text", "-//icalendar//control characters in parameters//EN"],
+    ["version", {}, "text", "2.0"],
+    ["x-wr-calname", {"language": "en\u0001"}, "text", "Team"]
+  ],
+  [
+    ["vevent",
+      [
+        ["uid", {}, "text", "control-chars-in-parameter"],
+        ["dtstart", {}, "date-time", "2025-01-01T10:00:00"],
+        ["summary", {}, "text", "Meeting"],
+        ["attendee", {"cn": "Mallory\u007f", "partstat": "ACCEPTED"}, "cal-address", "mailto:mallory@example.com"],
+        ["attendee", {"cn": "Alice\u0000", "partstat": "ACCEPTED"}, "cal-address", "mailto:alice@example.com"],
+        ["attendee", {"cn": "Bob"}, "cal-address", "mailto:bob@example.com"]
+      ],
+      []
+    ]
+  ]
+]

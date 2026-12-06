@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<icalendar xmlns="urn:ietf:params:xml:ns:icalendar-2.0">
+  <vcalendar>
+    <properties>
+      <prodid><text>-//icalendar//control characters in parameters//EN</text></prodid>
+      <version><text>2.0</text></version>
+    </properties>
+    <components>
+      <vevent>
+        <properties>
+          <uid><text>control-chars-in-parameter</text></uid>
+          <dtstart><date-time>2025-01-01T10:00:00</date-time></dtstart>
+          <summary><text>Meeting</text></summary>
+          <attendee>
+            <parameters>
+              <cn><text>Mallory&#x7f;</text></cn>
+              <partstat><text>ACCEPTED</text></partstat>
+            </parameters>
+            <cal-address>mailto:mallory@example.com</cal-address>
+          </attendee>
+          <attendee>
+            <parameters>
+              <cn><text>Bob</text></cn>
+            </parameters>
+            <cal-address>mailto:bob@example.com</cal-address>
+          </attendee>
+        </properties>
+      </vevent>
+    </components>
+  </vcalendar>
+</icalendar>
