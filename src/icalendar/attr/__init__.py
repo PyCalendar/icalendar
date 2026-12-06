@@ -1794,10 +1794,12 @@ def get_start_end_duration_with_validation(
         )
         raise InvalidCalendar(msg)
 
-    # Issue #1796 documents real-world VEVENTs containing DTSTART, DTEND, and DURATION.
-    # Follow its explicit resolution rules: use a non-negative DURATION; when
-    # DURATION is negative and the explicit end is >= DTSTART, use the end.
-    # Reject conflicting non-negative values rather than silently choosing one.
+    # RFC 5545 3.6.1 forbids DTEND and DURATION in the same VEVENT. Issue #1796
+    # reports calendars that carry both and asks for them to be read as best we
+    # can instead of being rejected outright. So both are accepted when they
+    # describe the same end (DURATION stays the effective value). They are still
+    # rejected when they disagree: nothing in the component says which end was
+    # meant, so returning either one would be picking a value at random.
     if duration is not None and end is not None:
         end_name = "DTEND" if end_property == "DTEND" else "DUE"
         if duration < timedelta(0) and start is not None and end >= start:
@@ -1805,11 +1807,10 @@ def get_start_end_duration_with_validation(
         elif start is None:
             msg = f"Cannot validate both {end_name} and DURATION without DTSTART."
             raise InvalidCalendar(msg)
+        elif end != normalize_pytz(start + duration):
+            msg = f"{end_name} and DURATION specify different end times."
+            raise InvalidCalendar(msg)
         else:
-            expected_end = normalize_pytz(start + duration)
-            if end != expected_end:
-                msg = f"{end_name} and DURATION specify different end times."
-                raise InvalidCalendar(msg)
             end = None
 
     return start, end, duration
