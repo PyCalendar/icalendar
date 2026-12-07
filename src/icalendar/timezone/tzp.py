@@ -155,7 +155,7 @@ class TZP:
             _unclean_id
         ):
             return
-        definition = timezone_component.to_ical()
+        definition = timezone_component.to_jcal()
         if self.__tz_definitions.get(_id) != definition:
             self.__tz_cache[_id] = timezone_component.to_tz(self, lookup_tzid=False)
             self.__tz_definitions[_id] = definition
