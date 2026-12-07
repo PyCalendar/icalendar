@@ -71,7 +71,7 @@ The configuration file, :file:`.pre-commit-config.yaml`, is compatible with :pro
 AI prompt automation
 ''''''''''''''''''''
 
-To comply with the :ref:`artificial-intelligence-policy`, you must include AI prompts in your commit messages.
+To comply with the `AI policy <https://pycal.org/ai-policy/>`__, you must include AI prompts in your commit messages.
 You can automate this by using the :program:`ai-prompt-auto-commit` hooks.
 
 If you use :program:`Claude Code`, recording is automatic, once the repository is prepared.
