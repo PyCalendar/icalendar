@@ -63,3 +63,20 @@ def test_parse_jcal_value_uses_the_matching_parser(
     for parser in unused_parsers:
         monkeypatch.setattr(parser, "parse_jcal_value", fail)
     assert vDDDTypes.parse_jcal_value(value) == expected
+
+
+def test_from_ical_unknown_timezone(tzp):
+    """An unknown timezone falls back to a date."""
+    result = vDDDTypes.from_ical("20010101", timezone="Invalid/Timezone")
+    assert result == date(2001, 1, 1)
+    assert type(result) is date
+
+
+def test_dts():
+    """The dts property returns a list containing the original object."""
+    value = vDDDTypes(date(2001, 1, 1))
+    result = value.dts
+
+    assert isinstance(result, list)
+    assert len(result) == 1
+    assert result[0] is value
