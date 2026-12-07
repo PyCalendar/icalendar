@@ -65,6 +65,41 @@ def test_param_vGeo():
     assert obj.params["SOME_PARAM"] == "VALUE"
 
 
+@pytest.mark.parametrize(
+    "geo",
+    [
+        "37.386013;-122.082932",
+        "37",
+        "nonsense",
+    ],
+)
+def test_vGeo_rejects_string(geo):
+    """The constructor must reject strings instead of silently misparsing them."""
+    with pytest.raises(ValueError):
+        vGeo(geo)
+
+
+@pytest.mark.parametrize(
+    "rule",
+    [
+        "DAILY",
+        "nonsense",
+        "FREQ=DAILY;INVALID",
+        "FREQ=DAILY;;COUNT=5",
+    ],
+)
+def test_vRecur_rejects_invalid_string(rule):
+    """Invalid recurrence rules must not be silently ignored."""
+    with pytest.raises(ValueError):
+        vRecur(rule)
+
+
+def test_vRecur_accepts_trailing_semicolon():
+    """A trailing semicolon must remain supported (issue #157)."""
+    recur = vRecur("FREQ=DAILY;")
+    assert recur.to_ical() == b"FREQ=DAILY"
+
+
 def test_param_vInt():
     obj = vInt("87", params={"SOME_PARAM": "VALUE"})
     assert isinstance(obj, vInt)
@@ -152,3 +187,20 @@ def test_param_vUri():
     obj = vUri("WWW.WESBITE.COM", params={"SOME_PARAM": "VALUE"})
     assert isinstance(obj, vUri)
     assert obj.params["SOME_PARAM"] == "VALUE"
+
+
+@pytest.mark.parametrize(
+    ("property_name", "value"),
+    [
+        ("GEO", "37.386013;-122.082932"),
+        ("RRULE", "DAILY"),
+    ],
+)
+def test_event_rejects_invalid_property_strings(property_name, value):
+    """Invalid property strings must not be silently accepted by Event.add."""
+    from icalendar import Event
+
+    event = Event()
+
+    with pytest.raises(ValueError):
+        event.add(property_name, value)

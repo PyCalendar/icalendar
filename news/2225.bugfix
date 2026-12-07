@@ -1,0 +1,1 @@
+Reject string inputs to vGeo that would otherwise be misinterpreted as coordinates, and reject malformed recurrence rule parts in vRecur instead of silently ignoring them. Preserve support for trailing semicolons in recurrence rules. @josemmiranda04

@@ -258,17 +258,31 @@ class vRecur(CaselessDict):
     def from_ical(cls, ical: str):
         if isinstance(ical, cls):
             return ical
+
+        def validate_part(part: str) -> tuple[str, str]:
+            """Validate and split a recurrence rule part."""
+            if part.count("=") != 1:
+                raise ValueError(f"Invalid recurrence rule part: {part!r}")
+
+            key, vals = part.split("=", 1)
+            if not key:
+                raise ValueError(f"Invalid recurrence rule part: {part!r}")
+
+            return key, vals
+
         try:
             recur = cls()
-            for pairs in ical.split(";"):
-                try:
-                    key, vals = pairs.split("=")
-                except ValueError:
-                    # E.g. incorrect trailing semicolon, like (issue #157):
-                    # FREQ=YEARLY;BYMONTH=11;BYDAY=1SU;
+            parts = ical.split(";")
+
+            for index, pairs in enumerate(parts):
+                if not pairs and index == len(parts) - 1 and recur:
+                    # Preserve support for a trailing semicolon (issue #157).
                     continue
+
+                key, vals = validate_part(pairs)
                 key = cls._normalize_key(key)
                 recur[key] = cls.parse_type(key, vals)
+
             return cls(recur)
         except ValueError:
             raise
