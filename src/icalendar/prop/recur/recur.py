@@ -269,15 +269,15 @@ class vRecur(CaselessDict):
                     continue
                 key = cls._normalize_key(key)
                 recur[key] = cls.parse_type(key, vals)
-            if ical.strip() and not recur:
-                # A non-empty rule that yields no valid part must not be
-                # parsed silently into an empty rule.
-                raise ValueError(f"Error in recurrence rule: {ical}")
-            return cls(recur)
         except ValueError:
             raise
         except Exception as e:
             raise ValueError(f"Error in recurrence rule: {ical}") from e
+        if ical.strip() and not recur:
+            # A non-empty rule that yields no valid part must not be
+            # parsed silently into an empty rule.
+            raise ValueError(f"Error in recurrence rule: {ical}")
+        return cls(recur)
 
     @classmethod
     def examples(cls) -> list[Self]:
