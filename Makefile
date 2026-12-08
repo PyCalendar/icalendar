@@ -211,6 +211,7 @@ changes-draft: dev  ## Create a draft of the change log
 .PHONY: changes
 changes: dev  ## Create the final change log
 	@test -n "$(VERSION)" || (echo "VERSION is not set. Run 'export VERSION=x.y.z' first." && exit 1)
+	@find src docs -not -path "src/icalendar/tests*" -type f \( -iname \*.py -o -iname \*.rst \) -exec perl -i -pe "s/:: 0\.0\.0/:: $$VERSION/g" {} \;
 	$(TOWNCRIERPATH) build --version ${VERSION} --yes
 
 .PHONY: new-version
