@@ -111,7 +111,7 @@ class Timezone(Component):
             # constructing the timezone requires UTC transition times.
             # here we construct local times without tzinfo, the offset to UTC
             # gets subtracted in to_tz().
-            transtimes = [dt.replace(tzinfo=None) for dt in rrule]
+            transtimes = list(rrule)
 
         # or rdates
         elif "RDATE" in component:
@@ -122,6 +122,22 @@ class Timezone(Component):
             transtimes = [dtstart] + [leaf.dt for tree in rdates for leaf in tree.dts]
         else:
             transtimes = [dtstart]
+
+        # A dtstart or rdate in a timezone can carry a timezone if it has a
+        # UTC "Z" suffix. That is not allowed in RFC 5545, but some clients
+        # (e.g. Thunderbird when importing airline .ics files) write it.
+        # We read the digits as the local time, as dateutil's tzical does for
+        # the zoneinfo provider, so that both providers agree on such files.
+        # When we hand the values to pytz as ``_utc_transition_times``, they
+        # must be naive: tz-aware values raise
+        # "can't compare offset-naive and offset-aware datetimes" in
+        # ``DstTzInfo.localize()`` there.
+        transtimes = [
+            transtime.replace(tzinfo=None)
+            if getattr(transtime, "tzinfo", None) is not None
+            else transtime
+            for transtime in transtimes
+        ]
 
         transitions = [
             (transtime, offsetfrom, offsetto, tzname) for transtime in set(transtimes)
