@@ -356,7 +356,7 @@ To remove a dependency, use the following command.
 Sync dependencies
 '''''''''''''''''
 
-After managing dependencies, check which packages would be synced using :code:`uv sync` with the ``--dry-run`` argument.
+After managing dependencies, check which packages would be synced using :command:`uv sync` with the ``--dry-run`` argument.
 Optionally set the Python version with the ``--python`` argument.
 
 ..  code-block:: shell

@@ -4,7 +4,7 @@
 # https://www.man7.org/linux/man-pages/man1/bash.1.html
 SHELL:=bash
 .ONESHELL:
-.SHELLFLAGS:=-xeu -o pipefail -O inherit_errexit -c
+.SHELLFLAGS:=-eu -o pipefail -O inherit_errexit -c
 .DELETE_ON_ERROR:
 .DEFAULT_GOAL   = help
 MAKEFLAGS		+= --warn-undefined-variables
