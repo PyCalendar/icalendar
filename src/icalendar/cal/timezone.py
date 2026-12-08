@@ -16,6 +16,7 @@ from icalendar.attr import (
 )
 from icalendar.cal.component import Component
 from icalendar.cal.examples import get_example
+from icalendar.error import TooManyTimezoneTransitions
 from icalendar.prop import vUTCOffset
 from icalendar.timezone import TZP, tzp
 from icalendar.timezone.tzid import tzid_from_tzinfo
@@ -133,6 +134,15 @@ class Timezone(Component):
             is_dst = 1
         return is_dst, transitions
 
+    def _check_rrules(self) -> None:
+        """Check that the RRULEs of all STANDARD and DAYLIGHT components repeat yearly.
+
+        Raises:
+            TooManyTimezoneTransitions: If an RRULE does not have ``FREQ=YEARLY``.
+        """
+        for observance in self.standard + self.daylight:
+            observance.check_rrules()
+
     @staticmethod
     def _make_unique_tzname(tzname: str, tznames: set[str]) -> str:
         """Make a unique tzname and add it to ``tznames``.
@@ -182,6 +192,7 @@ class Timezone(Component):
             tz = tzp.timezone(self.tz_name)
             if tz is not None:
                 return tz
+        self._check_rrules()
         return tzp.create_timezone(self)
 
     @property
@@ -205,6 +216,7 @@ class Timezone(Component):
         - transition_info = [(TZOFFSETTO, dts_offset, tzname)]
 
         """
+        self._check_rrules()
         zone = self.tz_name
         transitions = []
         dst = {}
@@ -494,6 +506,25 @@ class TimezoneStandard(Component):
     exdates = exdates_property
     rrules = rrules_property
 
+    def check_rrules(self) -> None:
+        """Check that the RRULEs of this component are suitable for a timezone.
+
+        Timezones created from a VTIMEZONE expand its RRULE from DTSTART,
+        so only an RRULE with ``FREQ=YEARLY`` is accepted, see
+        :meth:`~icalendar.prop.recur.recur.vRecur.is_suitable_for_timezone`.
+
+        Raises:
+            TooManyTimezoneTransitions: If an RRULE does not have ``FREQ=YEARLY``.
+
+        ..  versionadded:: 0.0.0
+        """
+        for rrule in self.rrules:
+            if not rrule.is_suitable_for_timezone():
+                raise TooManyTimezoneTransitions(
+                    f"Expected FREQ=YEARLY in the RRULE of {self.name},"
+                    f" got {rrule.to_ical().decode()!r}."
+                )
+
 
 class TimezoneDaylight(Component):
     """
@@ -515,6 +546,7 @@ class TimezoneDaylight(Component):
     rdates = rdates_property
     exdates = exdates_property
     rrules = rrules_property
+    check_rrules = TimezoneStandard.check_rrules
 
 
 __all__ = ["Timezone", "TimezoneDaylight", "TimezoneStandard"]

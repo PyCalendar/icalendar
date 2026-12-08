@@ -165,6 +165,30 @@ class ComponentStartMissing(IncompleteAlarmInformation):
     """
 
 
+class RestrictedCalendar(ValueError):
+    """The calendar is valid, but icalendar restricts processing it.
+
+    Some valid calendars exhaust memory or CPU when they are processed.
+    icalendar restricts them so that untrusted input cannot take down an
+    application. Where a restriction has a limit, the limit can be adjusted
+    in :mod:`icalendar.config`.
+
+    ..  versionadded:: 0.0.0
+    """
+
+
+class TooManyTimezoneTransitions(RestrictedCalendar):
+    """An RRULE of a VTIMEZONE produces too many transitions.
+
+    Timezones created from a VTIMEZONE expand its RRULE from DTSTART.
+    A STANDARD or DAYLIGHT component repeats yearly, so an RRULE such as
+    ``FREQ=SECONDLY`` produces far more transitions than a timezone needs
+    and exhausts memory and CPU.
+
+    ..  versionadded:: 0.0.0
+    """
+
+
 class FeatureWillBeRemovedInFutureVersion(DeprecationWarning):
     """This feature will be removed in a future version."""
 
@@ -478,5 +502,7 @@ __all__ = [
     "InvalidToken",
     "JCalParsingError",
     "LocalTimezoneMissing",
+    "RestrictedCalendar",
+    "TooManyTimezoneTransitions",
     "XCalParsingError",
 ]
