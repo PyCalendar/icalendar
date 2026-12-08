@@ -98,19 +98,39 @@ Release versions
 ..  seealso::
     :doc:`/reference/versions-branches`
 
+.. _plan-releases:
+
+Plan releases
+-------------
+
+For all releases, it's critical to communicate the release plan.
+
+#.  Open a new issue to create and collect sub-issues, create a checklist of other tasks, and collect feedback.
+#.  Create a `new milestone <https://github.com/PyCalendar/icalendar/milestones/new>`__ for the new release.
+    Add issues and pull requests to the milestone.
+#.  Draft a release announcement.
+#.  For major releases only, ensure that every ``*.breaking`` news fragment has an entry in the :doc:`../how-to/upgrade`.
+
+
 .. _new-releases:
 
 New releases
 ------------
 
 This section explains how to create a new release on `PyPI <https://pypi.org/project/icalendar/>`_.
-It includes both final releases—major, minor, and patch—and pre-releases, and follows `PEP 440 <https://peps.python.org/pep-0440/>`_.
+It includes both final releases—major, minor, and patch—and pre-releases, and follows :pep:`440`.
 
 The examples were used for the 8.0.0 release of icalendar, a major release.
 Adjust the examples for the current release as needed.
 
 Since collaborators and maintainers have write access to the repository, they can start the release process.
 However, only people with ``Environments/Configure PyPI`` access can approve an automated release to PyPI.
+
+#.  Install :ref:`prerequisites <development-prerequisites>`.
+
+    ..  note::
+
+        The :program:`Make` commands in this guide install dependencies and the build environment as specified in the file :file:`pyproject.toml`.
 
 #.  Update the Windows to Olson mapping in the :mod:`~icalendar.timezone.windows_to_olson` module.
 
@@ -482,6 +502,8 @@ However, only people with ``Environments/Configure PyPI`` access can approve an 
 
                 This is included in v8.0.0a1 (alpha).
 
+#.  Publish the release announcement.
+
 
 .. _backport-releases:
 
@@ -552,6 +574,8 @@ A backport release cherry-picks specific commits onto a ``*.x`` stable branch to
 
         This is fixed in v7.3.3.
 
+#.  Publish the release announcement.
+
 
 .. _security-releases:
 
@@ -574,7 +598,8 @@ A security release follows the :ref:`backport-releases` process, with an embargo
 #.  Release the fix as a backport patch and as the next ``main`` release simultaneously.
 
 #.  After PyPI confirms the release, publish the GHSA.
-    Coordinate the public announcement with the docs maintainer.
+
+#.  Publish the release announcement.
 
 
 Links
