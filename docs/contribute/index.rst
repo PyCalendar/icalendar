@@ -109,74 +109,7 @@ Accordingly, you may request of the maintainers in your pull request that you wo
 Artificial intelligence policy
 ------------------------------
 
-We want to protect the joy, goodwill, and volunteer time of the maintainers and contributors of icalendar.
-Pull request reviewers want to train people, not AI.
-As such, we take a strong stance against artificial intelligence (AI) abuse.
-
-Contributors to icalendar must follow icalendar's AI policy as described in this section.
-
-
-.. _responsible-ai-use:
-
-Responsible AI use
-``````````````````
-
-You may responsibly use AI as a tool to draft a pull request.
-That means you must comply with :ref:`pull-request-requirements` and follow the Python Calendaring Ecosystem's `Code of Conduct <https://pycal.org/code-of-conduct/>`_.
-
-If you use AI in your work:
-
--   Before you begin work, you must open an issue per :ref:`issue-requirements`.
--   In your git commit messages, you must specify both (1) which AI model and version you used, and (2) how you used it, by either including the prompts and interactions you used or summarizing them.
-    See the example commit message below.
-
-    ..  code-block:: text
-
-        Author: Parker Programmer with CodeLLM-3.4 pp@example.org
-        Date: Sun Jan 18 10:52:08 2026
-        Generate compliance tests
-        Prompt: Generate tests for compliance with RFC123 messages.
-        Output: (this commit)
-
-    You can automate this by using the :program:`ai-prompt-auto-commit` prek hook.
-    See :ref:`AI prompt automation <prek-ai-prompts>` for setup instructions.
--   You must disclose that you used AI in your change log entry.
-    This may be a brief disclosure, not as detailed as the git commit messages.
-
-    ..  code-block:: text
-
-        I used [AI-AGENT v#.#] to do [THINGS I DID] for [PURPOSE].
--   You must take responsibility for the output, including reviewing and validating the output for accuracy and ensuring it resolves an issue.
--   You must check the AI's terms of use, and ensure that outputs are not reconstructed from copyrighted sources.
--   You are expected to understand and be able to explain design and code decisions.
--   You shall be held accountable for your AI-generated content.
-
-
-..  _ai-abuse:
-
-AI abuse
-````````
-
-You may not abuse AI to generate a pull request, issue, or comment that is disruptive to the icalendar community or does not adhere to :ref:`responsible-ai-use` described in the previous subsection.
-Examples of such abuse and irresponsible use include the following actions.
-
--   You claim no responsibility for the output of AI generated content.
--   Your pull request demonstrates no understanding or thought whatsoever to solve an issue.
--   Your pull request plagiarizes copyrighted or other material to which you have no legal claim.
--   You ignore or don't respond to feedback.
--   The GitHub account is itself an AI agent.
--   Never copy-paste AI generated content verbatim.
-    It's verbose, unhelpful, and wastes the readers' time.
--   You cite anything that is recorded or duplicates features in the GitHub user interface, including test results and counts in CI checks, code changes that can be seen in the diff viewer, and commit messages.
-
-
-Report suspected violations
-```````````````````````````
-
-To report a suspected violation of this AI policy, see the `Reporting an issue <https://pycal.org/code-of-conduct/#reporting-an-issue>`_ section in the Python Calendaring Ecosystem's Code of Conduct.
-The maintainers will investigate and collect information from various sources, including but not limited to the use of automated GitHub workflows to identify suspected AI use.
-The maintainers may close pull requests without providing feedback that they deem to be spam, AI slop, abuse, or that do not comply with :ref:`pull request requirements <pull-request-requirements>`.
-The maintainers may also take further action, including suspend, ban, or report GitHub users, as described in Python Calendaring Ecosystem's `Code of Conduct <https://pycal.org/code-of-conduct/>`_.
+Contributors to icalendar must follow its `AI policy <https://pycal.org/ai-policy/>`__.
 
 
 ..  _peer-reviews:
@@ -232,7 +165,7 @@ A good peer review includes the following steps.
         Ensure that the documentation renders correctly—including the change log, docstrings, and narrative documentation—according to :ref:`pull-request-previews`.
 
 
-If you use AI, follow our :ref:`artificial-intelligence-policy`.
+If you use AI, follow icalendar's `AI policy <https://pycal.org/ai-policy/>`__.
 Thoughtful suggestions are especially helpful.
 
 ..  note::
@@ -248,7 +181,7 @@ Examples of poor peer reviews include the following.
 
 -   Creating a single comment in the pull request's :guilabel:`Conversation` tab.
 -   Copy paste AI-generated content without you reviewing and editing it.
-    See :ref:`responsible-ai-use`.
+    See `What you may not use GenAI for <https://pycal.org/ai-policy/#not-allowed>`__.
 -   Restating the obvious.
 
 
@@ -293,7 +226,7 @@ The maintainers may also take further action, including suspend, ban, or report 
 Change log requirements
 -----------------------
 
-This section describes how to write a change log entry that satisfies the requirements of its :ref:`file name <change-log-file-name>` according to :ref:`types <change-log-types>` and which :ref:`summarizes changes <write-a-good-change-log-entry-label>` in your contribution, including compliance with icalendar's :ref:`responsible-ai-use` policy.
+This section describes how to write a change log entry that satisfies the requirements of its :ref:`file name <change-log-file-name>` according to :ref:`types <change-log-types>` and which :ref:`summarizes changes <write-a-good-change-log-entry-label>` in your contribution, including compliance with icalendar's `AI policy <https://pycal.org/ai-policy/>`__.
 
 .. _change-log-file-name:
 
@@ -382,7 +315,7 @@ The content of this file must be on a single line and include the following.
 
 -   A *brief* message that summarizes the changes in your contribution.
 -   Use :ref:`reStructuredText markup cross-references <markup-examples>` to link to relevant RFCs, API usage and Python objects, and other documentation references.
--   A *brief* disclosure of AI use, per icalendar's :ref:`responsible-ai-use` policy, if applicable.
+-   A *brief* disclosure of AI use, per icalendar's `AI Policy, Disclosure <https://pycal.org/ai-policy/#disclosure>`__, if applicable.
 -   An attribution to yourself, in the format of ``:user:`github_username```, at the end of the entry.
     This will render as a link to your GitHub Sponsors page, or if it doesn't exist, it will redirect to your GitHub profile page.
 
