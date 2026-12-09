@@ -102,7 +102,7 @@ dev = [
   "towncrier>=25.8.0",
   "tox",
   "tox-uv",
-  "zizmor==1.32.0",  # Sync with .github/workflows/zizmor.yml
+  "zizmor==1.33.1",  # Sync with .github/workflows/zizmor.yml
 ]
 
 test = [
@@ -116,7 +116,7 @@ test = [
 ]
 
 formatting = [
-    "ruff==0.15.2", # also update .pre-commit-config.yaml
+    "ruff==0.17.6", # also update .pre-commit-config.yaml
     "prek",
 ]
 
