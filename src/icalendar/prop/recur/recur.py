@@ -275,7 +275,7 @@ class vRecur(CaselessDict):
             parts = ical.split(";")
 
             for index, pairs in enumerate(parts):
-                if not pairs and index == len(parts) - 1 and recur:
+                if not pairs and index == len(parts) - 1 and index > 0:
                     # Preserve support for a trailing semicolon (issue #157).
                     continue
 
