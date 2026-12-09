@@ -11,7 +11,7 @@ MAKEFLAGS		+= --warn-undefined-variables
 MAKEFLAGS		+= --no-builtin-rules
 
 # Set maximum supported Python version.
-PYTHON_VERSION_MAX = "3.14"
+PYTHON_VERSION_MAX = "3.15"
 
 # You can set these variables from the command line.
 SPHINXOPTS      ?=

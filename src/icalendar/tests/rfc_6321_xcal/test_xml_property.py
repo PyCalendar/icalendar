@@ -272,21 +272,6 @@ def test_xml_property_to_xcal_and_back_is_equal():
     assert str(copy.XML[1]) == '<ns0:x xmlns:ns0="http://example.com/b" ns0:a="1" />'
 
 
-@pytest.fixture(params=["py310", "py311"])
-def declared_encoding(request, monkeypatch):
-    """Use the regex for the declared encoding of Python 3.10 and of Python 3.11+.
-
-    Python 3.10 has no possessive quantifiers, so it uses a simpler regex.
-    Both are tested where they can be compiled.
-    """
-    if request.param == "py310":
-        monkeypatch.setattr(
-            prop_xml, "_DECLARED_ENCODING", prop_xml._DECLARED_ENCODING_PY310
-        )
-    elif sys.version_info < (3, 11):
-        pytest.skip("Possessive quantifiers need Python 3.11 or later.")
-
-
 @pytest.mark.parametrize(
     "declaration",
     [
@@ -300,7 +285,7 @@ def declared_encoding(request, monkeypatch):
     ],
 )
 def test_xml_property_to_xcal_ignores_the_declared_encoding(
-    declaration, declared_encoding
+    declaration
 ):
     """The text is already decoded, so the encoding of its declaration is ignored."""
     event = Event()
@@ -311,7 +296,7 @@ def test_xml_property_to_xcal_ignores_the_declared_encoding(
 
 @pytest.mark.parametrize("whitespace", [" ", "\t", "\n"])
 def test_xml_property_to_xcal_with_long_whitespace_in_the_declaration(
-    whitespace, declared_encoding
+    whitespace
 ):
     """A long run of whitespace in the XML declaration is parsed in linear time.
 
@@ -332,7 +317,7 @@ def test_xml_property_to_xcal_with_long_whitespace_in_the_declaration(
 
 @pytest.mark.parametrize("whitespace", [" ", "\t", "\n"])
 def test_xml_property_to_xcal_with_long_whitespace_around_the_encoding(
-    whitespace, declared_encoding
+    whitespace
 ):
     """Long runs of whitespace around the attributes are parsed in linear time.
 
