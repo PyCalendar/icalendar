@@ -754,8 +754,8 @@ Registration:
 
 .. seealso::
 
-    `Registered Link Relation Types
-    <https://www.iana.org/assignments/link-relations/link-relations.xhtml>`_.
+    `Link Relations
+    <https://www.iana.org/assignments/link-relations>`_.
 
 
 Examples:

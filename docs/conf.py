@@ -116,18 +116,25 @@ templates_path = ["_templates"]
 linkcheck_ignore = [
     # Ignore pages that require authentication
     r"https://app.readthedocs.org/dashboard/icalendar/users/create/",
+    r"https://coveralls.io/github/PyCalendar/icalendar",
     r"https://docutils.sourceforge.io/rst.html",
     r"https://github.com/PyCalendar/icalendar/fork",
     r"https://github.com/PyCalendar/icalendar/issues/new",
+    r"https://github.com/PyCalendar/icalendar/milestones/new",
+    r"https://github.com/PyCalendar/icalendar/security/advisories/new",
     r"https://github.com/PyCalendar/icalendar/settings/",
     r"https://groups.google.com/g/icalendar-coc/",
     r"https://pypi.org/manage/project/icalendar/collaboration/",
     r"https://pypi.org/manage/project/icalendar/settings/publishing/",
+    r"https://stackoverflow.com/questions/",
     # Ignore specific anchors
     r"https://github.com/actions/python-versions#support-policy",
+    r"https://github.com/pre-commit/pre-commit-hooks#debug-statements",
     r"https://github.com/PyCalendar/icalendar/blob/7ca9db18c0847d1530520e01baf75f8ab8f4fa06/pyproject.toml#L32",
     r"https://github.com/PyCalendar/icalendar/blob/main/CODE_OF_CONDUCT.md#enforcement",
     r"https://github.com/PyCalendar/icalendar/blob/main/README.rst#related-projects",
+    r"https://github.com/tiran/defusedxml/blob/c7445887f5e1bcea470a16f61369d29870cfcfe1/README.md#python-xml-libraries",
+    r"https://matrix.to/",
     r"https://up-for-grabs.net/#/filters",
     # Ignore links that are unstable
     r"https://www.unicode.org/cldr/cldr-aux/charts/29/supplemental/zone_tzid.html",
