@@ -284,9 +284,7 @@ def test_xml_property_to_xcal_and_back_is_equal():
         '<?xml version="1.0"\tencoding = "ISO-8859-1"\nstandalone="yes"?>',
     ],
 )
-def test_xml_property_to_xcal_ignores_the_declared_encoding(
-    declaration
-):
+def test_xml_property_to_xcal_ignores_the_declared_encoding(declaration):
     """The text is already decoded, so the encoding of its declaration is ignored."""
     event = Event()
     event.add("XML", f'{declaration}<a xmlns="urn:x">café €</a>')
@@ -295,9 +293,7 @@ def test_xml_property_to_xcal_ignores_the_declared_encoding(
 
 
 @pytest.mark.parametrize("whitespace", [" ", "\t", "\n"])
-def test_xml_property_to_xcal_with_long_whitespace_in_the_declaration(
-    whitespace
-):
+def test_xml_property_to_xcal_with_long_whitespace_in_the_declaration(whitespace):
     """A long run of whitespace in the XML declaration is parsed in linear time.
 
     The regex that removes the declared encoding used to retry the whitespace
@@ -316,9 +312,7 @@ def test_xml_property_to_xcal_with_long_whitespace_in_the_declaration(
 
 
 @pytest.mark.parametrize("whitespace", [" ", "\t", "\n"])
-def test_xml_property_to_xcal_with_long_whitespace_around_the_encoding(
-    whitespace
-):
+def test_xml_property_to_xcal_with_long_whitespace_around_the_encoding(whitespace):
     """Long runs of whitespace around the attributes are parsed in linear time.
 
     The run before ``version`` is not followed by ``encoding``, and the run
