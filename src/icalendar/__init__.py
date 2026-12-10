@@ -19,6 +19,7 @@ from icalendar.cal import (
     Todo,
 )
 from icalendar.enums import (
+    ACTION,
     BUSYTYPE,
     CLASS,
     CUTYPE,
@@ -34,10 +35,12 @@ from icalendar.enums import (
 )
 from icalendar.error import (
     BrokenCalendarProperty,
+    CalendarDecodeError,
     ComponentEndMissing,
     ComponentStartMissing,
     FeatureWillBeRemovedInFutureVersion,
     GloballyUniqueTZIDGuessed,
+    ICalDecodeError,
     ICalParsingError,
     IncompleteAlarmInformation,
     IncompleteComponent,
@@ -103,6 +106,7 @@ from icalendar.timezone import is_utc, use_pytz, use_zoneinfo
 from .version import __version__, __version_tuple__, version, version_tuple
 
 __all__ = [
+    "ACTION",
     "BUSYTYPE",
     "CLASS",
     "CUTYPE",
@@ -124,6 +128,7 @@ __all__ = [
     "Available",
     "BrokenCalendarProperty",
     "Calendar",
+    "CalendarDecodeError",
     "Component",
     "ComponentEndMissing",
     "ComponentFactory",
@@ -133,6 +138,7 @@ __all__ = [
     "FeatureWillBeRemovedInFutureVersion",
     "FreeBusy",
     "GloballyUniqueTZIDGuessed",
+    "ICalDecodeError",
     "ICalParsingError",
     "Image",
     "IncompleteAlarmInformation",
