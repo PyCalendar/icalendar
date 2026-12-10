@@ -14,4 +14,3 @@ How to guides
     custom-components
     jcal
     cli
-    fuzz-testing
