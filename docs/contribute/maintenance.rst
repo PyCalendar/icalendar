@@ -618,21 +618,31 @@ This section contains useful links for maintainers and collaborators.
 Updating Python versions
 ------------------------
 
-When adding support for a new Python version, or removing support for an old one, the following files need to be updated:
+When adding support for a new Python version, or removing support for an old one, update the following files.
+Update this list as needed.
 
-:file:`.github/workflows/tests.yml` and :file:`.github/workflows/documentation.yml`
-    Upgrade Python versions.
-:file:`.github/workflows/*.py`
-    Add or remove the Python version from the test matrix.
-:file:`tox.ini`
-    Update the ``envlist`` to include or remove the Python version.
-:file:`pyproject.toml`
-    Update the ``requires-python`` line and the ``classifiers`` list.
+:file:`.github/workflows/documentation.yml`
+    Bump ``python-version`` keys.
+:file:`.github/workflows/generate_matrix.py`
+    Bump ``PYTHON_MINOR_VERSION_MIN`` and ``PYTHON_MINOR_VERSION_MAX`` variables, and ``python_version`` key.
+:file:`.github/workflows/ruff.yml`
+    Bump ``python-version`` key.
+:file:`.github/workflows/test_generate_matrix.py`
+    Bump ``CASES_ALL`` and ``CASES_MIN`` variables.
+:file:`.github/workflows/tests.yml`
+    Bump ``name`` of Python version and ``python-version`` keys.
+:file:`docs/contribute/development.rst`
+    Bump Python version ``3.xx`` in narrative text and code blocks.
+:file:`docs/contribute/maintenance.rst`
+    Bump Python versions for compatibility.
 :file:`docs/reference/versions-branches.rst`
     Update the compatibility information.
-:file:`docs/contribute/maintenance.rst`
-    Update this list if any new files need to be modified.
-`Branch Protection Rules <https://github.com/PyCalendar/icalendar/settings/branch_protection_rules>`_
-    Update the branch protection rules so that they match the required test names.
-
-Remember to write tests that completely cover the changes, and update any documentation that mentions supported Python versions.
+:file:`Makefile`
+    Bump ``PYTHON_VERSION_MAX`` variable.
+:file:`tox.ini`
+    Update ``envlist`` for supported Python versions.
+    Set ``basepython`` for the minimum Python version.
+:file:`pyproject.toml`
+    Update ``requires-python`` key, ``classifiers`` list, and ``target-version`` under the ``tool.ruff`` table.
+Tests
+    Write tests that completely cover the changes.
