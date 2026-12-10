@@ -1,5 +1,5 @@
 # icalendar documentation build configuration file
-import datetime
+import datetime as dt
 import os
 import sys
 from pathlib import Path
@@ -11,7 +11,7 @@ SRC = HERE.parent / "src"
 sys.path.insert(0, str(SRC))  # update docs from icalendar source for livehtml
 
 project = "icalendar"
-this_year = datetime.date.today().year  # noqa: DTZ011
+this_year = dt.date.today().year  # noqa: DTZ011
 copyright = f"{this_year}, Plone Foundation"  # noqa: A001
 
 extensions = [

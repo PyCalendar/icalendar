@@ -619,6 +619,7 @@ Updating Python versions
 ------------------------
 
 When adding support for a new Python version, or removing support for an old one, update the following files.
+When searching for Python versions, use both the dotted and undotted forms, such as ``3.14`` and ``314``.
 Update this list as needed.
 
 :file:`.github/workflows/documentation.yml`
@@ -646,3 +647,5 @@ Update this list as needed.
     Update ``requires-python`` key, ``classifiers`` list, and ``target-version`` under the ``tool.ruff`` table.
 Tests
     Write tests that completely cover the changes.
+Code
+    Search for instances of :code:`sys.version_info` where there may be conditional imports.
