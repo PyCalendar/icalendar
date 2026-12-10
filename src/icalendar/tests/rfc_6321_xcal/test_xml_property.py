@@ -20,7 +20,6 @@ https://github.com/PyCalendar/icalendar/pull/1958#discussion_r4324499271
 
 import base64
 import re
-import sys
 import time
 import xml.etree.ElementTree as ET
 from io import BytesIO
@@ -42,7 +41,6 @@ from icalendar import (
 )
 from icalendar.parser.xcal.adapter import ElementAdapter
 from icalendar.parser.xcal.property import XCalPropertyParser
-from icalendar.prop import xml as prop_xml
 
 XML = '<a xmlns="http://example.com/ns">text</a>'
 XML_BASE64 = base64.b64encode(XML.encode()).decode()
