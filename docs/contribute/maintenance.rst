@@ -28,20 +28,6 @@ Maintainers need the following permissions.
     This Google Group is used for managing `Code of Conduct <https://pycal.org/code-of-conduct/>`_ infringement reports.
     ``Manager``\ s may manage and moderate messages, whereas ``Owner``\ s may also manage members.
     Management is performed through `Google Groups icalendar-coc settings <https://groups.google.com/g/icalendar-coc/settings>`_.
-``Registered`` access to the `OSS Fuzz issue tracker <https://issues.oss-fuzz.com/issues?q=icalendar>`_ for icalendar.
-    icalendar contributors use this issue tracker for managing :doc:`../how-to/fuzz-testing` issues that arise from time to time.
-    New issues do not get immediately disclosed to the public, and require that you register with a Google Account.
-    Add your Google Account's email address to `google/oss-fuzz <https://github.com/google/oss-fuzz/blob/master/projects/icalendar/project.yaml>`_, and create a pull request, to request the following access:
-
-    -   instant notification about fuzzing errors
-    -   undisclosed fuzzing issues
-
-    Existing issues will be disclosed after some time to the public.
-
-    .. seealso::
-
-        -   `Discussion about how to be added to OSS Fuzz <https://github.com/PyCalendar/icalendar/pull/574#issuecomment-1790554766>`_
-        -   :issue:`562`
 Maintainer in :file:`pyproject.toml`
     Maintainers should be mentioned with or without email address in the :file:`pyproject.toml` file's `maintainers' section <https://github.com/PyCalendar/icalendar/blob/7ca9db18c0847d1530520e01baf75f8ab8f4fa06/pyproject.toml#L32>`_.
 Coveralls
