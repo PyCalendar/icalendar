@@ -9,7 +9,6 @@ datatypes?
 defusedxml
 dicts
 [Dd]ocstrings?
-fuzzer
 GHSAs?
 Hanoka
 icalendar(\.[a-z]+)+
