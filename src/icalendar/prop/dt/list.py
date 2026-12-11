@@ -42,6 +42,13 @@ class vDDDLists:
             # NOTE: no support for multiple timezones here!
             params["TZID"] = tzid
         self.params = Parameters(params)
+        if (
+            vddd
+            and "VALUE" not in self.params
+            and all(dt.params.get("VALUE") == "PERIOD" for dt in vddd)
+        ):
+            # RDATE defaults to DATE-TIME, so a list of periods needs VALUE=PERIOD (#2235).
+            self.params["VALUE"] = "PERIOD"
         self.dts = vddd
 
     def to_ical(self):

@@ -155,7 +155,10 @@ def test_a_comma_separated_period_list_round_trips():
         ],
     )
     ical = event.to_ical()
-    assert b"19970101T000000/19970102T000000,19970705T120000/19970706T000000" in ical
+    assert event["RDATE"].to_ical() == (
+        b"19970101T000000/19970102T000000,19970705T120000/19970706T000000"
+    )
+    assert event["RDATE"].params["VALUE"] == "PERIOD"
     parsed = Event.from_ical(ical)
     assert parsed["RDATE"].dts[0].dt[0] == datetime(1997, 1, 1)
 
