@@ -25,7 +25,7 @@ class TestValueParameterEncoding:
         """Test that adding EXDATE with datetime.date sets VALUE=DATE."""
         ev = Event()
         ev.add("UID", "test-value-param-date")
-        ev.add("DTSTAMP", dt.datetime.now(dt.timezone.utc))
+        ev.add("DTSTAMP", dt.datetime.now(dt.UTC))
         ev.add("SUMMARY", "EXDATE test")
         ev.add("DTSTART", dt.date(2022, 1, 1))
         ev.add("RRULE", {"FREQ": "WEEKLY"})
@@ -38,7 +38,7 @@ class TestValueParameterEncoding:
         """Test that adding RDATE with datetime.date sets VALUE=DATE."""
         ev = Event()
         ev.add("UID", "test-rdate-date")
-        ev.add("DTSTAMP", dt.datetime.now(dt.timezone.utc))
+        ev.add("DTSTAMP", dt.datetime.now(dt.UTC))
         ev.add("DTSTART", dt.date(2022, 1, 1))
         ev.add("RDATE", dt.date(2022, 1, 15))
 
@@ -49,7 +49,7 @@ class TestValueParameterEncoding:
         """Test that DTSTART with datetime.date sets VALUE=DATE."""
         ev = Event()
         ev.add("UID", "test-dtstart-date")
-        ev.add("DTSTAMP", dt.datetime.now(dt.timezone.utc))
+        ev.add("DTSTAMP", dt.datetime.now(dt.UTC))
         ev.add("DTSTART", dt.date(2022, 1, 1))
 
         ical_str = ev.to_ical().decode()
@@ -59,10 +59,10 @@ class TestValueParameterEncoding:
         """Test that DTSTART with datetime.datetime doesn't set VALUE (default DATE-TIME)."""
         ev = Event()
         ev.add("UID", "test-dtstart-datetime")
-        ev.add("DTSTAMP", dt.datetime.now(dt.timezone.utc))
+        ev.add("DTSTAMP", dt.datetime.now(dt.UTC))
         ev.add(
             "DTSTART",
-            dt.datetime(2022, 1, 1, 10, 0, 0, tzinfo=dt.timezone.utc),
+            dt.datetime(2022, 1, 1, 10, 0, 0, tzinfo=dt.UTC),
         )
 
         ical_str = ev.to_ical().decode()
@@ -75,7 +75,7 @@ class TestValueParameterEncoding:
         """Test that EXDATE list with datetime.date objects sets VALUE=DATE."""
         ev = Event()
         ev.add("UID", "test-exdate-list")
-        ev.add("DTSTAMP", dt.datetime.now(dt.timezone.utc))
+        ev.add("DTSTAMP", dt.datetime.now(dt.UTC))
         ev.add("DTSTART", dt.date(2022, 1, 1))
         ev.add("RRULE", {"FREQ": "DAILY"})
         # Add dates individually - lists are handled by vDDDLists
@@ -157,9 +157,7 @@ END:VCALENDAR"""
 
         # Should be parsed as datetime
         assert isinstance(dtstart.dt, dt.datetime)
-        assert dtstart.dt == dt.datetime(
-            2022, 1, 1, 10, 0, 0, tzinfo=dt.timezone.utc
-        )
+        assert dtstart.dt == dt.datetime(2022, 1, 1, 10, 0, 0, tzinfo=dt.UTC)
 
 
 class TestValueParameterRoundTrip:
@@ -170,7 +168,7 @@ class TestValueParameterRoundTrip:
         # Create event with date
         ev1 = Event()
         ev1.add("UID", "test-roundtrip")
-        ev1.add("DTSTAMP", dt.datetime.now(dt.timezone.utc))
+        ev1.add("DTSTAMP", dt.datetime.now(dt.UTC))
         ev1.add("DTSTART", dt.date(2022, 1, 1))
         ev1.add("EXDATE", dt.date(2022, 1, 8))
 
@@ -205,7 +203,7 @@ class TestExplicitValueParameter:
         """Test that explicitly provided VALUE parameter is used."""
         ev = Event()
         ev.add("UID", "test-explicit-value")
-        ev.add("DTSTAMP", dt.datetime.now(dt.timezone.utc))
+        ev.add("DTSTAMP", dt.datetime.now(dt.UTC))
         # Explicitly set VALUE=DATE
         ev.add("DTSTART", dt.date(2022, 1, 1), parameters={"VALUE": "DATE"})
 
@@ -216,7 +214,7 @@ class TestExplicitValueParameter:
         """Test that other parameters are preserved when VALUE is added."""
         ev = Event()
         ev.add("UID", "test-params-preserved")
-        ev.add("DTSTAMP", dt.datetime.now(dt.timezone.utc))
+        ev.add("DTSTAMP", dt.datetime.now(dt.UTC))
         ev.add(
             "DTSTART",
             dt.datetime(2022, 1, 1, 10, 0, 0),

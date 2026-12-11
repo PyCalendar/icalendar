@@ -75,7 +75,7 @@ def test_vtime_multiple_timezones(calendars):
 
 
 def test_vtime_with_tzinfo_object(tzp):
-    tz = dt.timezone.utc
+    tz = dt.UTC
 
     parsed = vTime.from_ical("083000", timezone=tz)
 

@@ -156,15 +156,11 @@ lookup = (
                                         dt.timedelta(days=-1, seconds=61200): (
                                             dt.datetime(1983, 10, 30, 21, 0),
                                             {
-                                                dt.timedelta(
-                                                    days=-1, seconds=54000
-                                                ): {"America/Sitka"},
-                                                dt.timedelta(
-                                                    days=-1, seconds=57600
-                                                ): (
-                                                    dt.datetime(
-                                                        1984, 4, 29, 21, 0
-                                                    ),
+                                                dt.timedelta(days=-1, seconds=54000): {
+                                                    "America/Sitka"
+                                                },
+                                                dt.timedelta(days=-1, seconds=57600): (
+                                                    dt.datetime(1984, 4, 29, 21, 0),
                                                     {
                                                         dt.timedelta(
                                                             days=-1, seconds=57600
@@ -184,9 +180,7 @@ lookup = (
                                 ),
                             },
                         ),
-                        dt.timedelta(days=-1, seconds=61200): {
-                            "America/Dawson_Creek"
-                        },
+                        dt.timedelta(days=-1, seconds=61200): {"America/Dawson_Creek"},
                     },
                 ),
             },
@@ -216,15 +210,13 @@ lookup = (
                                         dt.timedelta(days=-1, seconds=64800): (
                                             dt.datetime(2010, 4, 5, 0, 0),
                                             {
-                                                dt.timedelta(
-                                                    days=-1, seconds=64800
-                                                ): {
+                                                dt.timedelta(days=-1, seconds=64800): {
                                                     "America/Mazatlan",
                                                     "Mexico/BajaSur",
                                                 },
-                                                dt.timedelta(
-                                                    days=-1, seconds=68400
-                                                ): {"America/Bahia_Banderas"},
+                                                dt.timedelta(days=-1, seconds=68400): {
+                                                    "America/Bahia_Banderas"
+                                                },
                                             },
                                         ),
                                     },
@@ -267,18 +259,16 @@ lookup = (
                                         dt.timedelta(days=-1, seconds=61200): (
                                             dt.datetime(2010, 11, 7, 21, 0),
                                             {
-                                                dt.timedelta(
-                                                    days=-1, seconds=61200
-                                                ): {
+                                                dt.timedelta(days=-1, seconds=61200): {
                                                     "America/Denver",
                                                     "America/Shiprock",
                                                     "MST7MDT",
                                                     "Navajo",
                                                     "US/Mountain",
                                                 },
-                                                dt.timedelta(
-                                                    days=-1, seconds=64800
-                                                ): {"America/North_Dakota/Beulah"},
+                                                dt.timedelta(days=-1, seconds=64800): {
+                                                    "America/North_Dakota/Beulah"
+                                                },
                                             },
                                         ),
                                         dt.timedelta(days=-1, seconds=64800): {
@@ -314,12 +304,8 @@ lookup = (
                                         dt.timedelta(days=-1, seconds=64800): (
                                             dt.datetime(1973, 11, 25, 18, 0),
                                             {
-                                                dt.timedelta(
-                                                    days=-1, seconds=64800
-                                                ): (
-                                                    dt.datetime(
-                                                        1973, 12, 5, 21, 0
-                                                    ),
+                                                dt.timedelta(days=-1, seconds=64800): (
+                                                    dt.datetime(1973, 12, 5, 21, 0),
                                                     {
                                                         dt.timedelta(
                                                             days=-1, seconds=64800
@@ -531,9 +517,9 @@ lookup = (
                                                         ): {"America/Belize"},
                                                     },
                                                 ),
-                                                dt.timedelta(
-                                                    days=-1, seconds=68400
-                                                ): {"America/Guatemala"},
+                                                dt.timedelta(days=-1, seconds=68400): {
+                                                    "America/Guatemala"
+                                                },
                                             },
                                         ),
                                         dt.timedelta(days=-1, seconds=68400): {
@@ -568,12 +554,8 @@ lookup = (
                                         dt.timedelta(days=-1, seconds=64800): (
                                             dt.datetime(1991, 10, 27, 18, 0),
                                             {
-                                                dt.timedelta(
-                                                    days=-1, seconds=64800
-                                                ): (
-                                                    dt.datetime(
-                                                        2000, 10, 29, 15, 0
-                                                    ),
+                                                dt.timedelta(days=-1, seconds=64800): (
+                                                    dt.datetime(2000, 10, 29, 15, 0),
                                                     {
                                                         dt.timedelta(
                                                             days=-1, seconds=64800
@@ -589,9 +571,7 @@ lookup = (
                                                         },
                                                     },
                                                 ),
-                                                dt.timedelta(
-                                                    days=-1, seconds=68400
-                                                ): {
+                                                dt.timedelta(days=-1, seconds=68400): {
                                                     "America/Indiana/Knox",
                                                     "America/Knox_IN",
                                                     "US/Indiana-Starke",
@@ -627,12 +607,8 @@ lookup = (
                                         dt.timedelta(days=-1, seconds=68400): (
                                             dt.datetime(1974, 1, 6, 15, 0),
                                             {
-                                                dt.timedelta(
-                                                    days=-1, seconds=68400
-                                                ): (
-                                                    dt.datetime(
-                                                        1979, 4, 29, 21, 0
-                                                    ),
+                                                dt.timedelta(days=-1, seconds=68400): (
+                                                    dt.datetime(1979, 4, 29, 21, 0),
                                                     {
                                                         dt.timedelta(
                                                             days=-1, seconds=68400
@@ -773,9 +749,10 @@ lookup = (
                                                         ): {"America/Grand_Turk"},
                                                     },
                                                 ),
-                                                dt.timedelta(
-                                                    days=-1, seconds=72000
-                                                ): {"America/Jamaica", "Jamaica"},
+                                                dt.timedelta(days=-1, seconds=72000): {
+                                                    "America/Jamaica",
+                                                    "Jamaica",
+                                                },
                                             },
                                         ),
                                     },
@@ -804,12 +781,12 @@ lookup = (
                                         dt.timedelta(days=-1, seconds=68400): (
                                             dt.datetime(2007, 11, 4, 15, 0),
                                             {
-                                                dt.timedelta(
-                                                    days=-1, seconds=64800
-                                                ): {"America/Indiana/Tell_City"},
-                                                dt.timedelta(
-                                                    days=-1, seconds=68400
-                                                ): {"America/Indiana/Vincennes"},
+                                                dt.timedelta(days=-1, seconds=64800): {
+                                                    "America/Indiana/Tell_City"
+                                                },
+                                                dt.timedelta(days=-1, seconds=68400): {
+                                                    "America/Indiana/Vincennes"
+                                                },
                                             },
                                         ),
                                         dt.timedelta(days=-1, seconds=72000): {
@@ -841,12 +818,8 @@ lookup = (
                                         dt.timedelta(days=-1, seconds=72000): (
                                             dt.datetime(1974, 1, 6, 18, 0),
                                             {
-                                                dt.timedelta(
-                                                    days=-1, seconds=68400
-                                                ): (
-                                                    dt.datetime(
-                                                        1974, 4, 28, 15, 0
-                                                    ),
+                                                dt.timedelta(days=-1, seconds=68400): (
+                                                    dt.datetime(1974, 4, 28, 15, 0),
                                                     {
                                                         dt.timedelta(
                                                             days=-1, seconds=68400
@@ -882,9 +855,7 @@ lookup = (
                                                         },
                                                     },
                                                 ),
-                                                dt.timedelta(
-                                                    days=-1, seconds=72000
-                                                ): {
+                                                dt.timedelta(days=-1, seconds=72000): {
                                                     "America/New_York",
                                                     "EST5EDT",
                                                     "US/Eastern",
@@ -915,12 +886,8 @@ lookup = (
                                         dt.timedelta(days=-1, seconds=72000): (
                                             dt.datetime(1977, 6, 12, 18, 0),
                                             {
-                                                dt.timedelta(
-                                                    days=-1, seconds=72000
-                                                ): (
-                                                    dt.datetime(
-                                                        1980, 4, 6, 18, 0
-                                                    ),
+                                                dt.timedelta(days=-1, seconds=72000): (
+                                                    dt.datetime(1980, 4, 6, 18, 0),
                                                     {
                                                         dt.timedelta(
                                                             days=-1, seconds=72000
@@ -1145,9 +1112,9 @@ lookup = (
                                                         ): {"America/Martinique"},
                                                     },
                                                 ),
-                                                dt.timedelta(
-                                                    days=-1, seconds=75600
-                                                ): {"America/Barbados"},
+                                                dt.timedelta(days=-1, seconds=75600): {
+                                                    "America/Barbados"
+                                                },
                                             },
                                         ),
                                         dt.timedelta(days=-1, seconds=75600): {
@@ -1160,9 +1127,7 @@ lookup = (
                                 },
                             },
                         ),
-                        dt.timedelta(days=-1, seconds=75600): {
-                            "America/Glace_Bay"
-                        },
+                        dt.timedelta(days=-1, seconds=75600): {"America/Glace_Bay"},
                     },
                 ),
                 dt.timedelta(days=-1, seconds=75600): (
@@ -1206,9 +1171,7 @@ lookup = (
                             "America/Santiago",
                             "Chile/Continental",
                         },
-                        dt.timedelta(days=-1, seconds=75600): {
-                            "America/Punta_Arenas"
-                        },
+                        dt.timedelta(days=-1, seconds=75600): {"America/Punta_Arenas"},
                     },
                 ),
                 dt.timedelta(days=-1, seconds=75600): (
@@ -1223,15 +1186,12 @@ lookup = (
                                         dt.timedelta(days=-1, seconds=75600): (
                                             dt.datetime(1985, 11, 3, 0, 0),
                                             {
-                                                dt.timedelta(
-                                                    days=-1, seconds=75600
-                                                ): {"America/Cayenne", "Etc/GMT+3"},
-                                                dt.timedelta(
-                                                    days=-1, seconds=79200
-                                                ): (
-                                                    dt.datetime(
-                                                        1988, 10, 16, 15, 0
-                                                    ),
+                                                dt.timedelta(days=-1, seconds=75600): {
+                                                    "America/Cayenne",
+                                                    "Etc/GMT+3",
+                                                },
+                                                dt.timedelta(days=-1, seconds=79200): (
+                                                    dt.datetime(1988, 10, 16, 15, 0),
                                                     {
                                                         dt.timedelta(
                                                             days=-1, seconds=75600
@@ -1345,9 +1305,10 @@ lookup = (
                                         dt.timedelta(days=-1, seconds=79200): (
                                             dt.datetime(1996, 1, 2, 0, 0),
                                             {
-                                                dt.timedelta(
-                                                    days=-1, seconds=75600
-                                                ): {"America/Godthab", "America/Nuuk"},
+                                                dt.timedelta(days=-1, seconds=75600): {
+                                                    "America/Godthab",
+                                                    "America/Nuuk",
+                                                },
                                                 dt.timedelta(0): {
                                                     "America/Danmarkshavn"
                                                 },
@@ -1364,12 +1325,8 @@ lookup = (
                                         dt.timedelta(days=-1, seconds=75600): (
                                             dt.datetime(1990, 3, 4, 21, 0),
                                             {
-                                                dt.timedelta(
-                                                    days=-1, seconds=72000
-                                                ): (
-                                                    dt.datetime(
-                                                        1990, 10, 16, 0, 0
-                                                    ),
+                                                dt.timedelta(days=-1, seconds=72000): (
+                                                    dt.datetime(1990, 10, 16, 0, 0),
                                                     {
                                                         dt.timedelta(
                                                             days=-1, seconds=72000
@@ -1385,12 +1342,8 @@ lookup = (
                                                         },
                                                     },
                                                 ),
-                                                dt.timedelta(
-                                                    days=-1, seconds=75600
-                                                ): (
-                                                    dt.datetime(
-                                                        1991, 3, 1, 15, 0
-                                                    ),
+                                                dt.timedelta(days=-1, seconds=75600): (
+                                                    dt.datetime(1991, 3, 1, 15, 0),
                                                     {
                                                         dt.timedelta(
                                                             days=-1, seconds=72000
@@ -1541,18 +1494,16 @@ lookup = (
                                                         ),
                                                     },
                                                 ),
-                                                dt.timedelta(
-                                                    days=-1, seconds=79200
-                                                ): {"America/Argentina/San_Luis"},
+                                                dt.timedelta(days=-1, seconds=79200): {
+                                                    "America/Argentina/San_Luis"
+                                                },
                                             },
                                         ),
                                     },
                                 ),
                             },
                         ),
-                        dt.timedelta(days=-1, seconds=79200): {
-                            "America/Montevideo"
-                        },
+                        dt.timedelta(days=-1, seconds=79200): {"America/Montevideo"},
                     },
                 ),
             },
@@ -1576,9 +1527,7 @@ lookup = (
                                 },
                             },
                         ),
-                        dt.timedelta(days=-1, seconds=82800): {
-                            "America/Scoresbysund"
-                        },
+                        dt.timedelta(days=-1, seconds=82800): {"America/Scoresbysund"},
                     },
                 ),
                 dt.timedelta(days=-1, seconds=82800): {"Atlantic/Cape_Verde"},
@@ -1593,9 +1542,7 @@ lookup = (
                         dt.timedelta(days=-1, seconds=82800): (
                             dt.datetime(1982, 3, 29, 0, 0),
                             {
-                                dt.timedelta(days=-1, seconds=82800): {
-                                    "Etc/GMT+1"
-                                },
+                                dt.timedelta(days=-1, seconds=82800): {"Etc/GMT+1"},
                                 dt.timedelta(0): {"Atlantic/Azores"},
                             },
                         ),
@@ -1626,9 +1573,7 @@ lookup = (
                                             dt.datetime(1980, 4, 6, 15, 0),
                                             {
                                                 dt.timedelta(0): (
-                                                    dt.datetime(
-                                                        1981, 3, 29, 18, 0
-                                                    ),
+                                                    dt.datetime(1981, 3, 29, 18, 0),
                                                     {
                                                         dt.timedelta(0): (
                                                             dt.datetime(
@@ -1710,9 +1655,7 @@ lookup = (
                                                                 ): {"Atlantic/Madeira"},
                                                             },
                                                         ),
-                                                        dt.timedelta(
-                                                            seconds=3600
-                                                        ): {
+                                                        dt.timedelta(seconds=3600): {
                                                             "Atlantic/Faeroe",
                                                             "Atlantic/Faroe",
                                                         },
@@ -1767,9 +1710,7 @@ lookup = (
                                             dt.datetime(1976, 3, 28, 21, 0),
                                             {
                                                 dt.timedelta(seconds=3600): (
-                                                    dt.datetime(
-                                                        1976, 9, 26, 21, 0
-                                                    ),
+                                                    dt.datetime(1976, 9, 26, 21, 0),
                                                     {
                                                         dt.timedelta(0): (
                                                             dt.datetime(
@@ -1786,9 +1727,7 @@ lookup = (
                                                                 ): {"Portugal"},
                                                             },
                                                         ),
-                                                        dt.timedelta(
-                                                            seconds=3600
-                                                        ): (
+                                                        dt.timedelta(seconds=3600): (
                                                             dt.datetime(
                                                                 1977, 4, 3, 18, 0
                                                             ),
@@ -1988,9 +1927,7 @@ lookup = (
                                                 },
                                             },
                                         ),
-                                        dt.timedelta(seconds=7200): {
-                                            "Europe/Tirane"
-                                        },
+                                        dt.timedelta(seconds=7200): {"Europe/Tirane"},
                                     },
                                 ),
                                 dt.timedelta(seconds=7200): {"Europe/Madrid"},
@@ -2027,13 +1964,9 @@ lookup = (
                                             dt.datetime(1974, 7, 8, 0, 0),
                                             {
                                                 dt.timedelta(seconds=7200): (
-                                                    dt.datetime(
-                                                        1975, 4, 13, 18, 0
-                                                    ),
+                                                    dt.datetime(1975, 4, 13, 18, 0),
                                                     {
-                                                        dt.timedelta(
-                                                            seconds=7200
-                                                        ): (
+                                                        dt.timedelta(seconds=7200): (
                                                             dt.datetime(
                                                                 1977, 4, 3, 18, 0
                                                             ),
@@ -2151,9 +2084,7 @@ lookup = (
                                                                 ): {"EET"},
                                                             },
                                                         ),
-                                                        dt.timedelta(
-                                                            seconds=10800
-                                                        ): (
+                                                        dt.timedelta(seconds=10800): (
                                                             dt.datetime(
                                                                 1975, 10, 12, 18, 0
                                                             ),
@@ -2193,13 +2124,9 @@ lookup = (
                                                     },
                                                 ),
                                                 dt.timedelta(seconds=10800): (
-                                                    dt.datetime(
-                                                        1996, 3, 15, 21, 0
-                                                    ),
+                                                    dt.datetime(1996, 3, 15, 21, 0),
                                                     {
-                                                        dt.timedelta(
-                                                            seconds=7200
-                                                        ): (
+                                                        dt.timedelta(seconds=7200): (
                                                             dt.datetime(
                                                                 2008, 8, 29, 18, 0
                                                             ),
@@ -2212,9 +2139,7 @@ lookup = (
                                                                 ): {"Asia/Hebron"},
                                                             },
                                                         ),
-                                                        dt.timedelta(
-                                                            seconds=10800
-                                                        ): {
+                                                        dt.timedelta(seconds=10800): {
                                                             "Asia/Jerusalem",
                                                             "Asia/Tel_Aviv",
                                                             "Israel",
@@ -2223,9 +2148,7 @@ lookup = (
                                                 ),
                                             },
                                         ),
-                                        dt.timedelta(seconds=10800): {
-                                            "Asia/Amman"
-                                        },
+                                        dt.timedelta(seconds=10800): {"Asia/Amman"},
                                     },
                                 ),
                                 dt.timedelta(seconds=10800): {
@@ -2299,9 +2222,7 @@ lookup = (
                                 dt.timedelta(seconds=10800): (
                                     dt.datetime(1998, 3, 29, 15, 0),
                                     {
-                                        dt.timedelta(seconds=7200): {
-                                            "Europe/Vilnius"
-                                        },
+                                        dt.timedelta(seconds=7200): {"Europe/Vilnius"},
                                         dt.timedelta(seconds=10800): (
                                             dt.datetime(2000, 3, 26, 21, 0),
                                             {
@@ -2326,9 +2247,7 @@ lookup = (
                                         dt.timedelta(seconds=7200): {
                                             "Europe/Simferopol"
                                         },
-                                        dt.timedelta(seconds=10800): {
-                                            "Europe/Minsk"
-                                        },
+                                        dt.timedelta(seconds=10800): {"Europe/Minsk"},
                                     },
                                 ),
                                 dt.timedelta(seconds=14400): (
@@ -2391,9 +2310,7 @@ lookup = (
                                         dt.timedelta(seconds=10800): {
                                             "Europe/Volgograd"
                                         },
-                                        dt.timedelta(seconds=14400): {
-                                            "Europe/Saratov"
-                                        },
+                                        dt.timedelta(seconds=14400): {"Europe/Saratov"},
                                     },
                                 ),
                                 dt.timedelta(seconds=18000): (
@@ -2403,29 +2320,25 @@ lookup = (
                                             dt.datetime(1991, 3, 31, 18, 0),
                                             {
                                                 dt.timedelta(seconds=10800): (
-                                                    dt.datetime(
-                                                        1991, 9, 29, 18, 0
-                                                    ),
+                                                    dt.datetime(1991, 9, 29, 18, 0),
                                                     {
-                                                        dt.timedelta(
-                                                            seconds=7200
-                                                        ): {"Europe/Ulyanovsk"},
-                                                        dt.timedelta(
-                                                            seconds=10800
-                                                        ): {"Europe/Samara"},
+                                                        dt.timedelta(seconds=7200): {
+                                                            "Europe/Ulyanovsk"
+                                                        },
+                                                        dt.timedelta(seconds=10800): {
+                                                            "Europe/Samara"
+                                                        },
                                                     },
                                                 ),
                                                 dt.timedelta(seconds=14400): (
-                                                    dt.datetime(
-                                                        2016, 3, 27, 18, 0
-                                                    ),
+                                                    dt.datetime(2016, 3, 27, 18, 0),
                                                     {
-                                                        dt.timedelta(
-                                                            seconds=10800
-                                                        ): {"Europe/Kirov"},
-                                                        dt.timedelta(
-                                                            seconds=14400
-                                                        ): {"Europe/Astrakhan"},
+                                                        dt.timedelta(seconds=10800): {
+                                                            "Europe/Kirov"
+                                                        },
+                                                        dt.timedelta(seconds=14400): {
+                                                            "Europe/Astrakhan"
+                                                        },
                                                     },
                                                 ),
                                             },
@@ -2434,16 +2347,14 @@ lookup = (
                                             dt.datetime(1992, 9, 27, 18, 0),
                                             {
                                                 dt.timedelta(seconds=10800): (
-                                                    dt.datetime(
-                                                        1994, 9, 25, 18, 0
-                                                    ),
+                                                    dt.datetime(1994, 9, 25, 18, 0),
                                                     {
-                                                        dt.timedelta(
-                                                            seconds=10800
-                                                        ): {"Asia/Yerevan"},
-                                                        dt.timedelta(
-                                                            seconds=14400
-                                                        ): {"Asia/Tbilisi"},
+                                                        dt.timedelta(seconds=10800): {
+                                                            "Asia/Yerevan"
+                                                        },
+                                                        dt.timedelta(seconds=14400): {
+                                                            "Asia/Tbilisi"
+                                                        },
                                                     },
                                                 ),
                                                 dt.timedelta(seconds=14400): {
@@ -2477,9 +2388,7 @@ lookup = (
                                             "Indian/Kerguelen",
                                             "Indian/Maldives",
                                         },
-                                        dt.timedelta(seconds=21600): {
-                                            "Asia/Karachi"
-                                        },
+                                        dt.timedelta(seconds=21600): {"Asia/Karachi"},
                                     },
                                 ),
                                 dt.timedelta(seconds=21600): {"Indian/Chagos"},
@@ -2504,9 +2413,7 @@ lookup = (
                                     "Asia/Ashgabat",
                                     "Asia/Ashkhabad",
                                 },
-                                dt.timedelta(seconds=21600): {
-                                    "Asia/Yekaterinburg"
-                                },
+                                dt.timedelta(seconds=21600): {"Asia/Yekaterinburg"},
                             },
                         ),
                         dt.timedelta(seconds=21600): (
@@ -2520,16 +2427,14 @@ lookup = (
                                             dt.datetime(1991, 9, 30, 0, 0),
                                             {
                                                 dt.timedelta(seconds=14400): (
-                                                    dt.datetime(
-                                                        2004, 10, 31, 18, 0
-                                                    ),
+                                                    dt.datetime(2004, 10, 31, 18, 0),
                                                     {
-                                                        dt.timedelta(
-                                                            seconds=18000
-                                                        ): {"Asia/Aqtobe"},
-                                                        dt.timedelta(
-                                                            seconds=21600
-                                                        ): {"Asia/Qostanay"},
+                                                        dt.timedelta(seconds=18000): {
+                                                            "Asia/Aqtobe"
+                                                        },
+                                                        dt.timedelta(seconds=21600): {
+                                                            "Asia/Qostanay"
+                                                        },
                                                     },
                                                 ),
                                                 dt.timedelta(seconds=18000): {
@@ -2537,9 +2442,7 @@ lookup = (
                                                 },
                                             },
                                         ),
-                                        dt.timedelta(seconds=21600): {
-                                            "Asia/Samarkand"
-                                        },
+                                        dt.timedelta(seconds=21600): {"Asia/Samarkand"},
                                     },
                                 ),
                             },
@@ -2608,9 +2511,7 @@ lookup = (
                                 dt.timedelta(seconds=21600): (
                                     dt.datetime(1991, 9, 9, 15, 0),
                                     {
-                                        dt.timedelta(seconds=18000): {
-                                            "Asia/Dushanbe"
-                                        },
+                                        dt.timedelta(seconds=18000): {"Asia/Dushanbe"},
                                         dt.timedelta(seconds=21600): (
                                             dt.datetime(1992, 1, 19, 18, 0),
                                             {
@@ -2618,16 +2519,14 @@ lookup = (
                                                     "Asia/Tashkent"
                                                 },
                                                 dt.timedelta(seconds=21600): (
-                                                    dt.datetime(
-                                                        2005, 3, 27, 15, 0
-                                                    ),
+                                                    dt.datetime(2005, 3, 27, 15, 0),
                                                     {
-                                                        dt.timedelta(
-                                                            seconds=21600
-                                                        ): {"Asia/Almaty"},
-                                                        dt.timedelta(
-                                                            seconds=25200
-                                                        ): {"Asia/Omsk"},
+                                                        dt.timedelta(seconds=21600): {
+                                                            "Asia/Almaty"
+                                                        },
+                                                        dt.timedelta(seconds=25200): {
+                                                            "Asia/Omsk"
+                                                        },
                                                     },
                                                 ),
                                             },
@@ -2681,9 +2580,7 @@ lookup = (
                                 dt.timedelta(seconds=28800): (
                                     dt.datetime(1995, 5, 28, 18, 0),
                                     {
-                                        dt.timedelta(seconds=25200): {
-                                            "Asia/Barnaul"
-                                        },
+                                        dt.timedelta(seconds=25200): {"Asia/Barnaul"},
                                         dt.timedelta(seconds=28800): (
                                             dt.datetime(2002, 5, 2, 0, 0),
                                             {
@@ -2691,16 +2588,14 @@ lookup = (
                                                     "Asia/Tomsk"
                                                 },
                                                 dt.timedelta(seconds=28800): (
-                                                    dt.datetime(
-                                                        2010, 3, 28, 15, 0
-                                                    ),
+                                                    dt.datetime(2010, 3, 28, 15, 0),
                                                     {
-                                                        dt.timedelta(
-                                                            seconds=25200
-                                                        ): {"Asia/Novokuznetsk"},
-                                                        dt.timedelta(
-                                                            seconds=28800
-                                                        ): {"Asia/Krasnoyarsk"},
+                                                        dt.timedelta(seconds=25200): {
+                                                            "Asia/Novokuznetsk"
+                                                        },
+                                                        dt.timedelta(seconds=28800): {
+                                                            "Asia/Krasnoyarsk"
+                                                        },
                                                     },
                                                 ),
                                             },
@@ -2743,13 +2638,9 @@ lookup = (
                                             dt.datetime(1978, 3, 22, 21, 0),
                                             {
                                                 dt.timedelta(seconds=28800): (
-                                                    dt.datetime(
-                                                        1981, 4, 1, 21, 0
-                                                    ),
+                                                    dt.datetime(1981, 4, 1, 21, 0),
                                                     {
-                                                        dt.timedelta(
-                                                            seconds=28800
-                                                        ): (
+                                                        dt.timedelta(seconds=28800): (
                                                             dt.datetime(
                                                                 1986, 5, 4, 21, 0
                                                             ),
@@ -2810,9 +2701,9 @@ lookup = (
                                                                 },
                                                             },
                                                         ),
-                                                        dt.timedelta(
-                                                            seconds=32400
-                                                        ): {"Asia/Irkutsk"},
+                                                        dt.timedelta(seconds=32400): {
+                                                            "Asia/Irkutsk"
+                                                        },
                                                     },
                                                 ),
                                                 dt.timedelta(seconds=32400): {
@@ -2853,9 +2744,7 @@ lookup = (
                                 dt.timedelta(seconds=32400): (
                                     dt.datetime(2015, 8, 15, 15, 0),
                                     {
-                                        dt.timedelta(seconds=30600): {
-                                            "Asia/Pyongyang"
-                                        },
+                                        dt.timedelta(seconds=30600): {"Asia/Pyongyang"},
                                         dt.timedelta(seconds=32400): {
                                             "Asia/Jayapura",
                                             "Asia/Tokyo",
@@ -2877,12 +2766,8 @@ lookup = (
                                 dt.timedelta(seconds=32400): (
                                     dt.datetime(2014, 10, 27, 0, 0),
                                     {
-                                        dt.timedelta(seconds=28800): {
-                                            "Asia/Chita"
-                                        },
-                                        dt.timedelta(seconds=32400): {
-                                            "Asia/Yakutsk"
-                                        },
+                                        dt.timedelta(seconds=28800): {"Asia/Chita"},
+                                        dt.timedelta(seconds=32400): {"Asia/Yakutsk"},
                                     },
                                 ),
                                 dt.timedelta(seconds=36000): {"Asia/Khandyga"},
@@ -3027,16 +2912,14 @@ lookup = (
                                                     "Asia/Sakhalin"
                                                 },
                                                 dt.timedelta(seconds=43200): (
-                                                    dt.datetime(
-                                                        2014, 10, 26, 18, 0
-                                                    ),
+                                                    dt.datetime(2014, 10, 26, 18, 0),
                                                     {
-                                                        dt.timedelta(
-                                                            seconds=36000
-                                                        ): {"Asia/Magadan"},
-                                                        dt.timedelta(
-                                                            seconds=39600
-                                                        ): {"Asia/Srednekolymsk"},
+                                                        dt.timedelta(seconds=36000): {
+                                                            "Asia/Magadan"
+                                                        },
+                                                        dt.timedelta(seconds=39600): {
+                                                            "Asia/Srednekolymsk"
+                                                        },
                                                     },
                                                 ),
                                             },
@@ -3070,9 +2953,7 @@ lookup = (
                                 dt.timedelta(seconds=43200): (
                                     dt.datetime(1999, 1, 1, 18, 0),
                                     {
-                                        dt.timedelta(seconds=39600): {
-                                            "Pacific/Kosrae"
-                                        },
+                                        dt.timedelta(seconds=39600): {"Pacific/Kosrae"},
                                         dt.timedelta(seconds=43200): {
                                             "Etc/GMT-12",
                                             "Pacific/Funafuti",

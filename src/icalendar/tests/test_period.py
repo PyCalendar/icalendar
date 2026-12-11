@@ -101,9 +101,7 @@ def test_tzid_is_part_of_the_period_values(calendars, tzp):
     """The TZID should be set in the datetime."""
     event = list(calendars.period_with_timezone.walk("VEVENT"))[0]
     start, end = event["RDATE"].dts[0].dt
-    assert start == tzp.localize(
-        dt.datetime(2023, 12, 13, 12), "America/Vancouver"
-    )
+    assert start == tzp.localize(dt.datetime(2023, 12, 13, 12), "America/Vancouver")
     assert end == tzp.localize(dt.datetime(2023, 12, 13, 15), "America/Vancouver")
 
 

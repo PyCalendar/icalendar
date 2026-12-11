@@ -142,7 +142,7 @@ def test_param_vRecur():
 
 
 def test_param_vDatetime():
-    dt_ = dt.datetime(2025, 3, 16, 14, 30, 0, tzinfo=dt.timezone.utc)
+    dt_ = dt.datetime(2025, 3, 16, 14, 30, 0, tzinfo=dt.UTC)
     obj = vDatetime(dt_, params={"SOME_PARAM": "VALUE"})
     assert isinstance(obj, vDatetime)
     assert obj.params["SOME_PARAM"] == "VALUE"

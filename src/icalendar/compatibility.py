@@ -16,10 +16,7 @@ from typing import ParamSpec, TypeGuard, TypeVar
 P = ParamSpec("P")
 R = TypeVar("R")
 
-if sys.version_info >= (3, 11):
-    from typing import Self
-else:
-    from typing_extensions import Self
+from typing import Self
 
 if sys.version_info >= (3, 13):
     from typing import TypeIs

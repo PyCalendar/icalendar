@@ -512,7 +512,7 @@ def single_utc_property(name: str, docs: str) -> property:
         for item in items:
             try:
                 values.append(_decode_single_utc_value(name, item))
-            except (InvalidCalendar, ValueError):  # noqa: PERF203
+            except (InvalidCalendar, ValueError):
                 # Report the decoded value as before, or the raw item
                 # when it cannot be decoded.
                 if isinstance(item, (vText, vUnknown)):

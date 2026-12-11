@@ -162,11 +162,7 @@ def test_america_new_york_with_pytz(calendars, tzp, pytz_only):
     ny_transition_times = []
     ny_transition_info = []
     for num, date in enumerate(tz_new_york._utc_transition_times):
-        if (
-            dt.datetime(1967, 4, 30, 7, 0)
-            <= date
-            <= dt.datetime(2037, 11, 1, 6, 0)
-        ):
+        if dt.datetime(1967, 4, 30, 7, 0) <= date <= dt.datetime(2037, 11, 1, 6, 0):
             ny_transition_times.append(date)
             ny_transition_info.append(tz_new_york._transition_info[num])
     assert tz._utc_transition_times[:142] == ny_transition_times
