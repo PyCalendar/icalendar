@@ -43,15 +43,7 @@ The :program:`Make` commands may invoke :program:`Sphinx`, :program:`uv`, :progr
 Help
 ''''
 
-To get help and see descriptions of the ``make`` commands, use the following command.
-
-.. code-block:: shell
-
-    make help
-
-Alternatively, the :file:`Makefile` file at the root of the repository contains all available commands.
-
-All commands except the "clean" commands will create a Python virtual environment, and install requirements.
+.. include:: ../../_include/make-help.inc
 
 
 .. _make-livehtml:

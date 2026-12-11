@@ -100,6 +100,28 @@ def test_vRecur_accepts_trailing_semicolon():
     assert recur.to_ical() == b"FREQ=DAILY"
 
 
+def test_vRecur_string_requires_freq():
+    """A recurrence rule string passed to the constructor must contain FREQ."""
+    with pytest.raises(ValueError, match="FREQ"):
+        vRecur("COUNT=10")
+
+
+@pytest.mark.parametrize("rule", ["FREQ=DAILY", "FREQ=DAILY;"])
+def test_vRecur_string_with_freq(rule):
+    """A recurrence rule string with FREQ is accepted by the constructor."""
+    assert vRecur(rule) == {"FREQ": ["DAILY"]}
+
+
+def test_vRecur_from_ical_accepts_partial_rule():
+    """from_ical() still parses partial rules without FREQ, as RFC 7529 tests use."""
+    assert vRecur.from_ical("BYMONTH=10") == {"BYMONTH": [10]}
+
+
+def test_vRecur_keywords_accept_partial_rule():
+    """Keyword arguments do not require FREQ."""
+    assert vRecur(BYMONTH=10).to_ical() == b"BYMONTH=10"
+
+
 def test_param_vInt():
     obj = vInt("87", params={"SOME_PARAM": "VALUE"})
     assert isinstance(obj, vInt)
@@ -194,6 +216,7 @@ def test_param_vUri():
     [
         ("GEO", "37.386013;-122.082932"),
         ("RRULE", "DAILY"),
+        ("RRULE", "COUNT=10"),
     ],
 )
 def test_event_rejects_invalid_property_strings(property_name, value):
