@@ -49,6 +49,22 @@ class vGeo:
             >>> geo
             (37.386013, -122.082932)
 
+        A string is parsed like the serialized value:
+
+        ..  code-block:: pycon
+
+            >>> vGeo('37.386013;-122.082932').to_ical()
+            '37.386013;-122.082932'
+
+        Invalid strings raise ``ValueError``:
+
+        ..  code-block:: pycon
+
+            >>> vGeo('37')
+            Traceback (most recent call last):
+                ...
+            ValueError: Expected 'float;float' , got: 37
+
         Add a geographic location to an event:
 
         ..  code-block:: pycon
@@ -77,6 +93,11 @@ class vGeo:
         /,
         params: dict[str, Any] | None = None,
     ) -> None:
+        if isinstance(geo, str):
+            # A string is parsed as the serialized ``latitude;longitude``
+            # value, like :meth:`from_ical` does. Invalid strings raise
+            # ``ValueError`` instead of silently misparsing.
+            geo = vGeo.from_ical(geo)
         try:
             latitude, longitude = (geo[0], geo[1])
             latitude = float(latitude)
