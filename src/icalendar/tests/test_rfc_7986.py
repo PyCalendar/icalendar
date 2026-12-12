@@ -12,8 +12,6 @@ import pytest
 
 from icalendar import Calendar, Event, Journal, Todo, vText, vUri
 
-UTC = UTC
-
 
 @pytest.fixture
 def calendar() -> Calendar:

@@ -11,17 +11,15 @@ import functools
 import sys
 import warnings
 from collections.abc import Callable
-from typing import ParamSpec, TypeGuard, TypeVar
-
-P = ParamSpec("P")
-R = TypeVar("R")
-
-from typing import Self
+from typing import ParamSpec, Self, TypeGuard, TypeVar
 
 if sys.version_info >= (3, 13):
     from typing import TypeIs
 else:
     from typing_extensions import TypeIs
+
+P = ParamSpec("P")
+R = TypeVar("R")
 
 
 def deprecate_for_version_9(func: Callable[P, R]) -> Callable[P, R]:

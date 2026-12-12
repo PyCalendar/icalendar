@@ -11,8 +11,6 @@ from icalendar import Event, is_utc
 from icalendar.error import InvalidCalendar
 from icalendar.prop import vDDDTypes, vText, vUnknown
 
-UTC = UTC
-
 
 def _events_by_uid(cal):
     """Map UID to event for the issue 1795 fixture calendar."""

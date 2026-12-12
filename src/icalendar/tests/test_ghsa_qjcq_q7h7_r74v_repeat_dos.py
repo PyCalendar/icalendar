@@ -13,8 +13,6 @@ from icalendar import Alarm
 from icalendar.alarms import Alarms
 from icalendar.prop.integer import vInt
 
-UTC = UTC
-
 
 def _repeating_alarm(repeat: int) -> Alarm:
     a = Alarm()
