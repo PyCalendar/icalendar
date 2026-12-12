@@ -198,9 +198,37 @@ class vRecur(CaselessDict):
     def __init__(
         self, *args: Any, params: dict[str, Any] | None = None, **kwargs: Any
     ) -> None:
+        """Create a recurrence rule.
+
+        Parameters:
+            args: A recurrence rule string, or the arguments of :class:`dict`.
+                A string must contain ``FREQ``.
+            params: Property parameters.
+            kwargs: Recurrence rule parts.
+
+        Raises:
+            ValueError: If a recurrence rule string is invalid or lacks ``FREQ``,
+                or if both ``BYDAY`` and ``BYWEEKDAY`` are specified.
+
+        Example:
+            .. code-block:: pycon
+
+                >>> from icalendar.prop import vRecur
+                >>> vRecur("FREQ=DAILY;COUNT=10")
+                vRecur({'FREQ': ['DAILY'], 'COUNT': [10]})
+                >>> vRecur("COUNT=10")
+                Traceback (most recent call last):
+                  ...
+                ValueError: The recurrence rule must contain FREQ: 'COUNT=10'
+        """
         if args and isinstance(args[0], str):
             # we have a string as an argument.
-            args = (self.from_ical(args[0]),) + args[1:]
+            recur = self.from_ical(args[0])
+            # A complete recurrence rule requires FREQ (RFC 5545, section 3.3.10).
+            # from_ical() still accepts partial rules, such as "BYMONTH=10".
+            if "FREQ" not in recur:
+                raise ValueError(f"The recurrence rule must contain FREQ: {args[0]!r}")
+            args = (recur,) + args[1:]
         for k, v in kwargs.items():
             if not isinstance(v, SEQUENCE_TYPES):
                 kwargs[k] = [v]
@@ -258,17 +286,31 @@ class vRecur(CaselessDict):
     def from_ical(cls, ical: str):
         if isinstance(ical, cls):
             return ical
+
+        def validate_part(part: str) -> tuple[str, str]:
+            """Validate and split a recurrence rule part."""
+            if part.count("=") != 1:
+                raise ValueError(f"Invalid recurrence rule part: {part!r}")
+
+            key, vals = part.split("=", 1)
+            if not key:
+                raise ValueError(f"Invalid recurrence rule part: {part!r}")
+
+            return key, vals
+
         try:
             recur = cls()
-            for pairs in ical.split(";"):
-                try:
-                    key, vals = pairs.split("=")
-                except ValueError:
-                    # E.g. incorrect trailing semicolon, like (issue #157):
-                    # FREQ=YEARLY;BYMONTH=11;BYDAY=1SU;
+            parts = ical.split(";")
+
+            for index, pairs in enumerate(parts):
+                if not pairs and index == len(parts) - 1 and index > 0:
+                    # Preserve support for a trailing semicolon (issue #157).
                     continue
+
+                key, vals = validate_part(pairs)
                 key = cls._normalize_key(key)
                 recur[key] = cls.parse_type(key, vals)
+
             return cls(recur)
         except ValueError:
             raise
