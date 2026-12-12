@@ -1,0 +1,1680 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Plone Foundation
+# This file is distributed under the same license as the icalendar package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: icalendar \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-04 07:59+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: de\n"
+"Language-Team: de <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: 2b940ef66df94a97b5495aafd8b3fe0a
+msgid "Event attendees"
+msgstr ""
+
+#: 0f6ab7b7143a4cf097081072babb9bc3
+msgid ""
+"This chapter explains how to work with attendee information in iCalendar "
+"files using the icalendar library. Each attendee is a "
+":class:`~icalendar.prop.cal_address.vCalAddress`. The components that "
+"support attendees are :class:`~icalendar.cal.event.Event`, "
+":class:`~icalendar.cal.todo.Todo`, "
+":class:`~icalendar.cal.journal.Journal`, and "
+":class:`~icalendar.cal.alarm.Alarm`. The examples below use "
+":class:`~icalendar.cal.event.Event`, but the same attendee API applies to"
+" each of these components."
+msgstr ""
+
+#: b362408451824443a5f7bbb82cce4d8a
+msgid ":attr:`Event.attendees <icalendar.cal.event.Event.attendees>`"
+msgstr ""
+
+#: ef9685acbe9d4892be2bb8c03560c979
+msgid "Assign attendees to an event"
+msgstr ""
+
+#: a5b1ee5b06b547cba74751cb7051cca3
+msgid ""
+"Assign a single email string to "
+":attr:`~icalendar.cal.event.Event.attendees` to set one attendee. The "
+"string is converted to a :class:`~icalendar.prop.cal_address.vCalAddress`"
+" object."
+msgstr ""
+
+#: f3faf0d2782346a6b2b45cd4033bea77
+msgid ""
+"Assign a list of email strings to set several attendees at once. A plain "
+"email address receives a ``mailto:`` prefix, while an address that "
+"already starts with ``mailto:`` is kept as is."
+msgstr ""
+
+#: 385aafa802b14039bfe2ae5de2ae0cd2
+msgid ""
+"You can also pass attendee strings when creating the event with "
+":meth:`Event.new <icalendar.cal.event.Event.new>`. This is equivalent to "
+"assigning them afterward."
+msgstr ""
+
+#: 171a62f2c30c4f249c86419df34d6f8a
+msgid ""
+"An attendee may carry parameters defined by :rfc:`5545#section-3.8.4.1`, "
+"such as ``CN``, ``ROLE``, and ``RSVP``. Create such an attendee with "
+":meth:`vCalAddress.new <icalendar.prop.cal_address.vCalAddress.new>`, "
+"whose Python keyword arguments ``cn``, ``role``, and ``rsvp`` set those "
+"RFC parameters."
+msgstr ""
+
+#: e4ba9ff2a51541eb9151a94ebdc8796e
+msgid ""
+"Apart from the email, all parameters are optional. Use the enumerations "
+"defined in :mod:`icalendar.enums` to ensure valid values."
+msgstr ""
+
+#: 89f4b8a3b02d4cf69d44d5b78cfc32c6
+msgid ""
+"Assign the attendee to the event. Assigning a new value replaces any "
+"attendees that were set before."
+msgstr ""
+
+#: e8007b02fc564c84b53de55bc8b3230d
+msgid "Access attendee information"
+msgstr ""
+
+#: aa29fb5003b1466493d9a03d1ef5ed02
+msgid ""
+"After parsing an iCalendar file with :meth:`Calendar.from_ical "
+"<icalendar.cal.calendar.Calendar.from_ical>`, access any of its events."
+msgstr ""
+
+#: e60384fd19f84cf295c7404de79e8da1
+msgid ""
+"Events can have multiple attendees. Access them using the "
+":attr:`~icalendar.cal.event.Event.attendees` property."
+msgstr ""
+
+#: f8e6d9a36029473889ddbdfe95749b00
+msgid ""
+"The standard parameters of each attendee can be accessed as attributes. "
+"The following example prints the email, common name, participation "
+"status, role, and RSVP requirement of each attendee."
+msgstr ""
+
+#: 623becf3b55e41b5b99444b349b02888
+msgid "All parameters can also be accessed using dictionary syntax."
+msgstr ""
+
+#: 62f91aec2491453e8f7dbf40dc8c74ee
+msgid "Command line interface"
+msgstr ""
+
+#: 5f42dbe1dce440f8b4c77244b61714f6
+msgid ""
+"This chapter describes how to use the command line interface (CLI) for "
+"icalendar."
+msgstr ""
+
+#: b3b05e101fd641f89c891efc5120a4ef
+msgid "The CLI consists of the ``icalendar`` command followed by arguments."
+msgstr ""
+
+#: 17809a1f154542a484185a20440c2820
+msgid "Help"
+msgstr ""
+
+#: 4fc69c5d0149470f823df43db56a235e
+msgid "To get information about all the commands, use the ``-h`` option."
+msgstr ""
+
+#: 195fd84cff2e4bd3ab92418ee2c1e801 87d89113e66f47f5832278b6e3541020
+msgid "Read calendar from file"
+msgstr ""
+
+#: 140f06b10cc14131b1a4c72c911f2680
+msgid ""
+"To view a readable summary of an event file that is in iCalendar format, "
+"pass the path of the iCalendar file to icalendar."
+msgstr ""
+
+#: 9d891bdd72d34781bc8006c32f6605e4
+msgid "The following is example output."
+msgstr ""
+
+#: 6332b28007684cd0b1fe6bc72592e131 db6a78144d7144dcad7718294fe74dd6
+msgid "Read calendar from URL"
+msgstr ""
+
+#: 7bde1e41e80b4c8cb70e052c83601b52
+msgid "Download the :file:`.ics` file first, then pass it to icalendar."
+msgstr ""
+
+#: 4e52357084204fc7a70efb6a0d4c58c8
+msgid "Shell-based mail client"
+msgstr ""
+
+#: cdf20f8ddf474c01b8139e17a78728bf
+msgid ""
+"To use icalendar in terminal-based mail clients such as mutt, add a new "
+"MIME type as the root user as shown."
+msgstr ""
+
+#: 69b169c6efc34e9ebb5c893d72ef6e31
+msgid "Configure"
+msgstr ""
+
+#: 1fd7c59822bf4395af1febfdf66b67ac
+msgid ""
+"Use :mod:`icalendar.config` to adjust runtime behavior, such as the cap "
+"on ``VALARM`` ``REPEAT`` expansion."
+msgstr ""
+
+#: b475bb0d363d4e998ac6b322c83cd20b
+msgid "Custom components"
+msgstr ""
+
+#: 2cdb9fdd2bf242cd93e3b95ff7118b29
+msgid "This chapter describes how to use custom components in icalendar."
+msgstr ""
+
+#: 9b1f60461f3f468fafbf0e7133076c16
+msgid ""
+"icalendar automatically handles X-components and IANA-components not in "
+":rfc:`5545`."
+msgstr ""
+
+#: 254f44288769454ba3a7e50c5c83a5c1
+msgid ":rfc:`5545` defines two custom component types."
+msgstr ""
+
+#: e62095e5928640e88b27d120396a1894
+msgid "X-Components"
+msgstr ""
+
+#: 7e23a75cca67450eb7ad74e3067079b1
+msgid "Vendor-specific components, for example, ``X-MYAPP-SETTINGS``."
+msgstr ""
+
+#: 3cbf07c94150429ebcb4216bd17789e1
+msgid "IANA-Components"
+msgstr ""
+
+#: e477ceb3c9f54a47a628939b1b9e2ffc
+msgid "IANA-registered components, but not in :rfc:`5545`."
+msgstr ""
+
+#: 499ffc0d554f4b36b174a70853fe41b8
+msgid ""
+"icalendar preserves all custom components through dynamic component "
+"creation using "
+":class:`~icalendar.cal.component_factory.ComponentFactory`."
+msgstr ""
+
+#: 0381089ebc6e4aff8599a3940e209e13
+msgid "Parse custom components"
+msgstr ""
+
+#: f8670e896dd7482bbf25d5ab1120ffd1
+msgid ""
+"Parse custom components using either :meth:`Component.from_ical() "
+"<icalendar.cal.component.Component.from_ical>` or "
+":meth:`Calendar.from_ical() <icalendar.cal.calendar.Calendar.from_ical>`."
+msgstr ""
+
+#: 382e2169cefc4f6daa89693b492ffcd3
+msgid "``Component.from_ical()``"
+msgstr ""
+
+#: b1d1286d716641bf974756068e6f2ce3
+msgid ""
+"Parse any component type, including custom ones. The following example "
+"shows how to parse a component, then display its name and ``SUMMARY``."
+msgstr ""
+
+#: 17bd328ec0084c8dadd76610b838ad4c
+msgid "``Calendar.from_ical()``"
+msgstr ""
+
+#: b540907e31964e0ea5067152ea8e1248
+msgid ""
+"Parse a calendar containing custom components. The following example "
+"shows how to parse a component, get its subcomponents, then display its "
+"name and ``UID``."
+msgstr ""
+
+#: 92962fdb1c594038930b7e4ceaca9cac
+msgid "Access custom components"
+msgstr ""
+
+#: 3ad6de9fa2314e38b10580de9c66f07c
+msgid ""
+"Custom components work exactly like standard components. The following "
+"example shows how to access a custom component to display its name and "
+"other attributes."
+msgstr ""
+
+#: c475fa60c7244046a8b86c86afe2b906
+msgid "Round-trip preservation"
+msgstr ""
+
+#: 2729c943762b4b85b439f8b69eaf8a3b
+msgid ""
+"Custom components are fully preserved during round-trip parsing. The "
+"following example demonstrates this feature."
+msgstr ""
+
+#: 77fc5152e80d4844bfc9a6ff94b3ad71
+msgid "Which ``from_ical()``?"
+msgstr ""
+
+#: d23f7643a08b415aa2f6e4cf9994265c
+msgid "Use ``Component.from_ical()`` for standalone components and fragments."
+msgstr ""
+
+#: 2dc3e6f1075e4ab8bbe578c7427a42ab
+msgid ""
+"Use ``Calendar.from_ical()`` for complete iCalendar files. It also "
+"handles timezones."
+msgstr ""
+
+#: d89f26e520084304ba03f3e4b4640a65
+msgid "The following example shows the different usage of both methods."
+msgstr ""
+
+#: 9b26b82128c446948f1a1874664fbf43
+msgid "Register custom component classes"
+msgstr ""
+
+#: 1c234c37566441e1a79286c1fa6405d8
+msgid ""
+"Register custom component classes with special behavior. The following "
+"example shows how to create and register a custom component with "
+"validation and helper methods."
+msgstr ""
+
+#: 91cf160caf8f4de5b83a627fa372857e
+msgid "After registration, parsing ``BEGIN:X-ACME`` uses your custom class:"
+msgstr ""
+
+#: ad2d59754b56453c943ac122422a8aa6
+msgid ":rfc:`5545` compliance"
+msgstr ""
+
+#: fbd303b14ba64b4e92f6dc0b72bfccd6
+msgid ""
+"The icalendar library is fully compliant with :rfc:`5545` requirements "
+"for custom components."
+msgstr ""
+
+#: 78c66b40ffda401cb7fb772ef96a4b4b
+msgid "Preserves unknown components"
+msgstr ""
+
+#: ec71c20af1414b68b4eece7a0928b5c9
+msgid "Custom components are never dropped."
+msgstr ""
+
+#: 055e6d851b094019ba3401b8e2e98e8b
+msgid "Maintains data integrity"
+msgstr ""
+
+#: 53e5b20da87248fbbd7b06c640c6c8e8
+msgid "All properties and subcomponents are preserved."
+msgstr ""
+
+#: 89b833e3b05641a2a44c2504b97c058a
+msgid "Round-trip safe"
+msgstr ""
+
+#: 9a113f1452f04af5a92b6780fdb4e8a5
+msgid "Parse to serialize, and back to parse, produces equivalent results."
+msgstr ""
+
+#: 3d395e16daff4fe2bd52be7a2f1faf65
+msgid "No special handling"
+msgstr ""
+
+#: 26d2ba6d6fb74637b7ef979f9379c2aa
+msgid "X-components and IANA-components are treated identically."
+msgstr ""
+
+#: 5dee6756918b4a3a9d5dcdca6345ac8a
+msgid ""
+"icalendar implements a permissive approach. Rather than rejecting unknown"
+" components, it preserves them while making them accessible through the "
+"same API as standard components."
+msgstr ""
+
+#: 9e3b2482ad424e93a075898b822e38a1
+msgid "Nested custom components"
+msgstr ""
+
+#: 4ab8264dcb5d413c829bb91d2004f68d
+msgid "Custom components can contain standard components, and vice versa."
+msgstr ""
+
+#: eb87846cf7634b9191605a14de949ca1
+msgid "Use cases"
+msgstr ""
+
+#: 262510764ac44f409b8110728334e607
+msgid ""
+"Custom components extend the functionality beyond icalendar's core. Use "
+"cases include the following:"
+msgstr ""
+
+#: e2d8454535d04ac1bd5af8f2dee89009
+msgid "vendor extensions and proprietary features"
+msgstr ""
+
+#: 898039353fc44492b786e865e1b38c29
+msgid "experimental or draft component types"
+msgstr ""
+
+#: 140c6fdb510843b694ec5edfda9f9f01
+msgid "legacy system support"
+msgstr ""
+
+#: f59e88a6685649afb825925ab8785942
+msgid "data preservation during round-trips"
+msgstr ""
+
+#: 233852c2b2634b99a03244a187eb0080
+msgid ""
+"The following example shows how to add a feature for a calendar, where an"
+" application supports dark mode in its theme."
+msgstr ""
+
+#: 483d17048ab2478d85329adae92348fb
+msgid "Related content"
+msgstr ""
+
+#: 1d90a6a0d82f4d9c91cc4c449a7a8084
+msgid ":class:`~icalendar.cal.component.Component`"
+msgstr ""
+
+#: d65687e35bbe47efbbe7249b9ba1feea
+msgid "Base component class"
+msgstr ""
+
+#: 8ebb26951c1746ea925a8e4df543685d
+msgid ":class:`icalendar.cal.component_factory.ComponentFactory`"
+msgstr ""
+
+#: 42df232300ac4c8e8b405e0e7ba9355b
+msgid "Component factory"
+msgstr ""
+
+#: 3731f3b7e6be45259f7226e83eb4829f
+msgid ":meth:`Component.from_ical <icalendar.cal.component.Component.from_ical>`"
+msgstr ""
+
+#: 9e8532386a2a41c5a004af824500b217
+msgid "Parse components"
+msgstr ""
+
+#: eea22d3c6d3448f5a2b51b2fb0ef7236
+msgid ":meth:`Calendar.from_ical <icalendar.cal.calendar.Calendar.from_ical>`"
+msgstr ""
+
+#: b9afd301f382442da0168ad43a46425b
+msgid "Parse calendars"
+msgstr ""
+
+#: 2fa6d39134b44dafba32166cb2e418cd
+msgid ":rfc:`5545`"
+msgstr ""
+
+#: 3fe30216a48648e99390082ca7ca2875
+msgid "iCalendar specification"
+msgstr ""
+
+#: a6bdd3053fd3414aaa0f23baaca2eecd
+msgid "Fuzz testing"
+msgstr ""
+
+#: 378e12e6da2a4017a228b5a915f33f33
+msgid "This chapter describes how to perform automated fuzz testing."
+msgstr ""
+
+#: 31cfbfade3c54347b21d00f33675044a
+msgid ""
+"`Fuzz testing or fuzzing <https://en.wikipedia.org/wiki/Fuzzing>`_ is an "
+"automated software testing technique that involves providing invalid, "
+"unexpected, or random data as inputs to a computer program. The program "
+"is then monitored for exceptions such as crashes, failing built-in code "
+"assertions, or potential memory leaks."
+msgstr ""
+
+#: 447e3c6056c847a3b8db323844acb4d6
+msgid ""
+"icalendar uses `OSS-Fuzz`_ and `GitHub Actions "
+"<https://github.com/PyCalendar/icalendar/actions/workflows/cifuzz.yml>`_ "
+"for fuzz testing."
+msgstr ""
+
+#: f71e0dc92b5b4b2cadceca076b33b506
+msgid "Identify uncaught fuzzing errors"
+msgstr ""
+
+#: 6f9d8734d1e345a08f778f8076cc0b29
+msgid ""
+"Occasionally, fuzz testing creates uncaught errors for which icalendar "
+"needs a test case."
+msgstr ""
+
+#: 095d88c3a27344ff826a5eeb2b0311c1
+msgid ""
+"In a GitHub Actions log, calendars are printed out as base64-encoded "
+"lines of text with a leading timestamp. A sample log file is available at"
+" :download:`fuzz-testing-log.txt`. The following examples come from that "
+"log file. For simplicity, the timestamp is omitted."
+msgstr ""
+
+#: a198ee9bf7914a32b49bf3c802ba7bfd
+msgid ""
+"A typical calendar example consists of a start and end delimiter "
+"surrounding the base64 encoded calendar as shown."
+msgstr ""
+
+#: 0f8a54a5e754403eba8bd77a748a73c9
+msgid "To decode this calendar, use the following command."
+msgstr ""
+
+#: eaa46159a6444120969ab3c2472c1fb8
+msgid ""
+"Observe all kinds of random data in the output that the fuzzer generates,"
+" and which may trigger errors."
+msgstr ""
+
+#: ca629de7559f4ada823c2c23c656deba
+msgid ""
+"When fuzz testing fails, it appears as an error in the log file. To "
+"identify uncaught fuzzing errors for which icalendar needs a test case, "
+"look for a start delimiter, followed by the base64-encoded calendar, and "
+"finally a line with an error code followed by the text ``libFuzzer: fuzz "
+"target exited``."
+msgstr ""
+
+#: 27659369ff8d4209b2a5be146056984f
+msgid "Create a fuzz test case"
+msgstr ""
+
+#: ad22484200134d51b36b014821fac531
+msgid ""
+"To create the fuzz test case locally, use the following template, filling"
+" in the ``<base64>`` string and adding a descriptive ``<filename>``."
+msgstr ""
+
+#: 7fa6347fec5e40f4a5f848b080ac64d1
+msgid "Then, you can run the tests and see that the error is reproduced."
+msgstr ""
+
+#: fdaf6179fb7046f99182f17935f402ef
+msgid "Ignore valid errors. Fix invalid errors."
+msgstr ""
+
+#: 3c2cd6e3ad4247f69cf586f88f8e8fb3
+msgid "Reproduction example"
+msgstr ""
+
+#: a04560284e7f4f629353b22e93fb3f60
+msgid ""
+"In the sample log file :download:`fuzz-testing-log.txt`, find the fuzz "
+"test error by searching for the string ``libFuzzer: fuzz target exited``."
+" Copy the immediately preceding base64-encoded calendar."
+msgstr ""
+
+#: 351797b9304e4231be29f56fd046d233
+msgid ""
+"The log shows the Python traceback, usually a few hundred lines above "
+"this calendar."
+msgstr ""
+
+#: 4ddcab5ca5b744e5a344501eea961915
+msgid ""
+"This provides a clue for how to write a test case. Generate the test case"
+" file by running the following command from the root of the repository, "
+"using the copied calendar."
+msgstr ""
+
+#: cf75ca5baf7a4f3592df7a93f4d7e8a8
+msgid "It should return the following output."
+msgstr ""
+
+#: 03f0f5e89f0845a59a72fe7cb214ae9a
+msgid "Next, run the tests."
+msgstr ""
+
+#: 483a283a1e754c26a9e27830bfffa0e4
+msgid "The output shows that the error is reproduced."
+msgstr ""
+
+#: 15e3cdf9252a4ddc9d3af80f8bc997e3
+msgid ""
+"Some tests cases point to code to fix. This one points to a valid error "
+"for a wrong month value. An empty month is invalid by the specification. "
+"As such, it is correct to have this error. Commit the test case and push "
+"it to a pull request, so that the error can be safely ignored during fuzz"
+" testing."
+msgstr ""
+
+#: 9d07f888680f4539b85913d607f8db66
+msgid "Reproduce fuzzing issues locally"
+msgstr ""
+
+#: cbcc58b49f7946cba4392a723153e618
+msgid ""
+"To reproduce fuzzing issues locally, install `OSS-Fuzz`_ locally, "
+"following its `setup instructions <https://google.github.io/oss-fuzz"
+"/advanced-topics/reproducing/#reproduce-using-local-source-checkout>`_."
+msgstr ""
+
+#: ba27f1fa1cbf41db86cc7535f1fb44c1
+msgid ""
+"Then, you can run the script "
+"``generate_python_test_cases_from_downloaded_clusterfuzz_test_cases.sh`` "
+"in ``scripts/`` to generate Python test cases from the downloaded fuzzer "
+"test cases."
+msgstr ""
+
+#: 4dea55c7900b45e6a5e1aece6bb4b86f
+msgid "How to guides"
+msgstr ""
+
+#: e300752ec9d9411c9935ee3572f7c764
+msgid "Install"
+msgstr ""
+
+#: b07ab9c116a94adf8383a9230adea4b9
+msgid ""
+"This chapter describes how to install icalendar as a Python package for "
+"use in your projects."
+msgstr ""
+
+#: 477cd923a46c4c6b87f8f6b101e1ff0f
+msgid "Python package with pip"
+msgstr ""
+
+#: 094295b1fb0f4a98ba0ac8bd992e1f05
+msgid "The following command will install the icalendar package with pip."
+msgstr ""
+
+#: ed97f1a8fe9744ab91812185a2d6a27b
+msgid ""
+"If installation is successful, you will be able to import the iCalendar "
+"package from a Python interpreter as shown."
+msgstr ""
+
+#: 963a65ba3c574686a1c5e7bccce2a19f
+msgid "Distribution packages"
+msgstr ""
+
+#: b5e95a01f3814608aef2c30f2762c715
+msgid ""
+"The icalendar package is also published in many Linux distributions. The "
+"following badge shows where it is available, and which versions are "
+"packaged."
+msgstr ""
+
+#: 286918c4f69642a8ac4239cdc9bc02fa
+msgid "Packaging status of icalendar across distributions"
+msgstr ""
+
+#: 2b935ec9699b41a1869244aafa48680f
+msgid ""
+"Repology is a service that tracks the availability and versions of "
+"packages across many Linux distributions. `View the packaging status of "
+"icalendar across distributions "
+"<https://repology.org/project/python%3Aicalendar/versions>`_."
+msgstr ""
+
+#: f3221a0d6ca045e39254c454717462aa
+msgid "Alpine Linux"
+msgstr ""
+
+#: 02e7cc0d4a604e2396de58323302fed8
+msgid ""
+"On Alpine Linux the `py3-icalendar "
+"<https://pkgs.alpinelinux.org/packages?name=py3-icalendar&branch=edge&repo=&arch=&origin=&flagged=&maintainer=>`_"
+" package can be installed using ``apk``:"
+msgstr ""
+
+#: 5f296a7148144c3bbaaa6d43a7913345
+msgid "Arch Linux"
+msgstr ""
+
+#: 75b0a127009f4bdda1881b64390171fc
+msgid ""
+"On Arch Linux and derivatives, the package is available in the community "
+"repository."
+msgstr ""
+
+#: 993525638d45484c86c67569314dd41f
+msgid "Debian or Ubuntu"
+msgstr ""
+
+#: 629e3ab7673946d4b09e62b7892edd74
+msgid ""
+"You can install the `python-icalendar <https://tracker.debian.org/pkg"
+"/python-icalendar>`_ package for Debian or its derivatives."
+msgstr ""
+
+#: e4cb4405ff0b4ae9a90e28fc49dcd9e3
+msgid "Fedora"
+msgstr ""
+
+#: 903aa005a3034044ad06cd11a5aa9278
+msgid ""
+"You can install the `python3-icalendar package "
+"<https://packages.fedoraproject.org/pkgs/python-"
+"icalendar/python3-icalendar/>`_ for Fedora or its derivatives."
+msgstr ""
+
+#: 96d2c5720ec2476b81dcbfa9adbccc27
+msgid "NixOS"
+msgstr ""
+
+#: 402ebb77f8754f0baf401df77cb27554
+msgid "You can install the icalendar package on NixOS using ``nix-env``:"
+msgstr ""
+
+#: 81ad16d664e74011a9ceb6ddd97dc72a
+msgid "jCal - RFC 7265"
+msgstr ""
+
+#: 8d8382e51ca84a49b7164392b346d29f
+msgid ""
+"This chapter describes how to read and write jCal files, and how to "
+"convert them between iCalendar files."
+msgstr ""
+
+#: 9618f2f5178c458886db6f35447cbf28
+msgid ""
+":rfc:`7265` specifies how to convert the iCalendar format to and from the"
+" jCal format, a JSON based representation."
+msgstr ""
+
+#: 9cebec982781410ab439e86346a8483b
+msgid "Read jCal input"
+msgstr ""
+
+#: 0ac66c949e25499aa78b2a790abc29a7
+msgid "The following jCal calendar contains one event."
+msgstr ""
+
+#: 1affd2368c8b44e9a27c57f67bf1fd91
+msgid ""
+"Use :meth:`~icalendar.cal.component.Component.from_jcal` to parse the "
+":class:`list` or JSON :class:`str`."
+msgstr ""
+
+#: c7b1719557574038a2f61fc05a26aa73
+msgid "After parsing the calendar, inspect it as shown."
+msgstr ""
+
+#: 1a5bbe5443b64d27938db48a978c1764
+msgid "Write jCal output"
+msgstr ""
+
+#: 2d6a7cda6dde47c5b682712aeb40a67f
+msgid ""
+"To convert a :class:`~icalendar.cal.calendar.Calendar` and any other "
+":class:`~icalendar.cal.component.Component` to jCal, use the "
+":meth:`~icalendar.cal.component.Component.to_jcal` method."
+msgstr ""
+
+#: 712decd62e784be7bbddc6b454583a70
+msgid ""
+"To directly generate JSON output and write it to a file or send it to a "
+"server, use :meth:`~icalendar.cal.component.Component.to_json`. "
+"Continuing from the earlier examples, the following commands write the "
+"jCal version of the calendar to a temporary file object, storing the "
+"number of bytes written in a temporary variable ``_``."
+msgstr ""
+
+#: fd94d461f3954a328d034e2d5afe0619
+msgid "Handle parsing errors"
+msgstr ""
+
+#: 44fc485f84494935b5a82d7042b851e6
+msgid ""
+"iCalendar files from a source might contain invalid property values. By "
+"default, event components use error-tolerant parsing, allowing you to "
+"work with partially valid calendar data."
+msgstr ""
+
+#: 89d37a1815fe4a4ebbde8c6a67422495 d200f3bf0009487d866ab3ef76144a82
+msgid ""
+"To avoid repetition, the code examples in this chapter use the following "
+"imports."
+msgstr ""
+
+#: fa35e8d8bb04458a83c82b0eea757faa
+msgid "Check for parsing errors"
+msgstr ""
+
+#: 932e4318a9dc4239b035f7dd8e1faf16
+msgid ""
+"When a component is parsed, any properties with invalid values are "
+"recorded in the ``errors`` attribute. This attribute is a list of tuples "
+"containing the property name and error information."
+msgstr ""
+
+#: 5b990c34efdb4a1691597fc64466cb41
+msgid ""
+"Errors are populated immediately after parsing, without needing to access"
+" the problematic properties."
+msgstr ""
+
+#: e92d1b03037446a395585655e35ee7ce
+msgid "Access broken properties"
+msgstr ""
+
+#: b43130cd10ad4c4b8be9c22af23420f5
+msgid ""
+"Properties that fail to parse are converted to "
+":class:`~icalendar.prop.broken.vBroken` instances. This preserves the raw"
+" value for inspection or round-trip serialization."
+msgstr ""
+
+#: f2d1cdedf1e94d49a68a1cdb650fe337
+msgid "The broken property includes metadata about the parsing failure."
+msgstr ""
+
+#: f51c3f4226664d7b811ccfc36b8b17d4
+msgid "Work with partially valid data"
+msgstr ""
+
+#: c3794b91a92142df846bfc31a0ec3b93
+msgid ""
+"One broken property does not prevent access to other valid properties in "
+"the same component."
+msgstr ""
+
+#: bc801f97dc8b497792d59fd0f4d8c7aa
+msgid "Round-trip serialization"
+msgstr ""
+
+#: a444d08c2aad4dd2a84a8ce2e6531d0d
+msgid ""
+"Broken properties preserve their raw values, so they serialize correctly "
+"with :meth:`Component.to_ical "
+"<icalendar.cal.component.Component.to_ical>`."
+msgstr ""
+
+#: b8509264db9e453bbef190861fc93ee6
+msgid "Handle errors programmatically"
+msgstr ""
+
+#: b2813c9c20ff469983f27f5ad3ba10ec
+msgid "You can iterate over errors to log or handle them."
+msgstr ""
+
+#: c58e2f4d55b646f3ba3a264dc0dc52ba
+msgid ""
+"To check if a specific property failed to parse, check if it is a "
+":class:`~icalendar.prop.broken.vBroken`."
+msgstr ""
+
+#: daa36359ea2e4bf08d348f356ad40fd5
+msgid "Catch broken property access"
+msgstr ""
+
+#: 6ffe3526f78b4c8395b927d6333f612a
+msgid ""
+"When you access a property descriptor like :attr:`event.DTSTART "
+"<icalendar.cal.event.Event.DTSTART>` on a broken property, a "
+":class:`~icalendar.error.BrokenCalendarProperty` is raised with the "
+"original parse error chained as ``__cause__``."
+msgstr ""
+
+#: b6800440c0834119bc2eecc916a5d31c
+msgid ""
+":class:`~icalendar.error.BrokenCalendarProperty` is a subclass of "
+":class:`~icalendar.error.InvalidCalendar`, so existing ``except "
+"InvalidCalendar`` handlers will still catch it."
+msgstr ""
+
+#: 6d24701c6a1e46288e3b72d3c8b9b817
+msgid "Parse calendars that are not UTF-8"
+msgstr ""
+
+#: c17c9d2726a14bce9bcfe6b190ec97bd
+msgid ""
+":rfc:`5545#section-3.1.4` sets the default character set encoding of "
+"iCalendar data to UTF-8. Some applications still export calendars in "
+"other encodings, such as ``cp1252``. If the data is not valid UTF-8, "
+":meth:`Calendar.from_ical <icalendar.cal.calendar.Calendar.from_ical>` "
+"raises an :class:`~icalendar.error.ICalDecodeError`."
+msgstr ""
+
+#: 913927bf90204ed1a3e3db5bec60cc96
+msgid ""
+"icalendar does not guess the encoding, because a wrong guess silently "
+"turns the text into different characters. If you know the encoding of the"
+" data, decode it yourself and pass the string."
+msgstr ""
+
+#: 8a4f073f28364166ab3ed330317fa216
+msgid ""
+"If you prefer the behavior of earlier versions of icalendar, which "
+"replaced the invalid bytes with the replacement character ``�``, decode "
+"the data with ``errors=\"replace\"``."
+msgstr ""
+
+#: 6605d2ef43d3472287fa107bab9258d8
+msgid "Upgrade guide"
+msgstr ""
+
+#: 9e5fb829614e4523bb4fc8297ab4afce
+msgid ""
+"This chapter describes how to upgrade icalendar to the latest version "
+"from previous versions. Its purpose is to help developers adapt their "
+"existing code."
+msgstr ""
+
+#: a3b5c70fa621497aac16c88f6c9cf36a
+msgid ""
+"This guide includes only breaking changes and deprecation notices. For a "
+"comprehensive list of new features and bug fixes, see the "
+":doc:`../reference/changelog`."
+msgstr ""
+
+#: e148c63d0e04442382f8e12c5ead4253
+msgid "8.0.0"
+msgstr ""
+
+#: 112910820e85430997bde702c0a211fd
+msgid "This section describes the major changes to icalendar in version 8.0.0."
+msgstr ""
+
+#: 75b2c081edb347d38c97d360d914a0a0 bbed56d8b3f14d679d2c39dba8f79976
+msgid "Breaking changes"
+msgstr ""
+
+#: 1b50b3cd71824f2298a69d0cc9aafc98
+msgid ""
+"This section describes the breaking changes in icalendar 8.0.0, and how "
+"to adapt your code to these changes."
+msgstr ""
+
+#: 383fca4e72f34422a43dc64732808439
+msgid "``Component.from_ical`` no longer reads files from a ``str`` path"
+msgstr ""
+
+#: 89e1ec60294744bc9f2f9aa8eff4482f
+msgid ""
+":meth:`Component.from_ical <icalendar.cal.component.Component.from_ical>`"
+" no longer reads a file when it is given a ``str`` that matches a path on"
+" the file system. ``str`` and ``bytes`` values are now always parsed as "
+"iCalendar data. This prevents untrusted input from causing unintended "
+"local file reads."
+msgstr ""
+
+#: d40df015cd4e4aff8fcc33d3281b86ae
+msgid "If your code passes a file path as a ``str``:"
+msgstr ""
+
+#: 8d2c3bdcbc4c485fb5eac25a012f5b11
+msgid "…then pass a :class:`pathlib.Path` instead."
+msgstr ""
+
+#: 1125f0ae1b1f45939d1141653eea9801
+msgid "``vBinary.obj`` removed"
+msgstr ""
+
+#: 2f59e0479c144e11af1fbf041f676adf
+msgid ""
+"``vBinary.obj`` corrupted data. Use :meth:`vBinary.bytes "
+"<icalendar.prop.binary.vBinary.bytes>` instead."
+msgstr ""
+
+#: b3b059cb1f3a460699feda9639b0ae10
+msgid "The example below shows how to correctly access binary data:"
+msgstr ""
+
+#: bf7ef3cb979e4873bb2ddb8ba10f0afc
+msgid ""
+"For backward compatibility, if corrupt data is acceptable and you need to"
+" get the bytes as a Unicode string, decode them with "
+"``errors=\"replace\"`` as shown in the following code:"
+msgstr ""
+
+#: 8e01575bdf204270bc5e4fb8dca664ff
+msgid "Functions removed from :mod:`icalendar.parser.string`"
+msgstr ""
+
+#: d82969ca3af7441086c4bf82a838c236
+msgid "These functions have been removed from :mod:`icalendar.parser.string`:"
+msgstr ""
+
+#: 60c665e700284727b222fe95dc11db61
+msgid "``escape_char``"
+msgstr ""
+
+#: 357752e2958343a1abbc786671086b02
+msgid "``escape_string``"
+msgstr ""
+
+#: 87cd7db002634e879d07d49298e9da7a
+msgid "``foldline``,"
+msgstr ""
+
+#: a32c4617cab74471a4686e285a4846a7
+msgid "``unescape_char``"
+msgstr ""
+
+#: 942d904e2dae4fc493e9416e18c6d181
+msgid "``unescape_string``"
+msgstr ""
+
+#: c2e593fb297d4e7fa68f274dfc148f54
+msgid "``Component.from_ical`` raises an error for data that is not UTF-8"
+msgstr ""
+
+#: da2654ac1afb4285ac0a7083a2fea3f0
+msgid ""
+":meth:`Component.from_ical <icalendar.cal.component.Component.from_ical>`"
+" used to replace bytes that are not valid UTF-8 with ``�``, which "
+"silently corrupted the text. It now raises an "
+":class:`~icalendar.error.ICalDecodeError` instead."
+msgstr ""
+
+#: 362745ca582b4696a1d70adb8145991c
+msgid ""
+"If you know the encoding of the data, decode it yourself and pass the "
+"string:"
+msgstr ""
+
+#: 607a2181a7f34556813a6d59ac031d73
+msgid ""
+"If you want the previous behavior, decode the data with "
+"``errors=\"replace\"``:"
+msgstr ""
+
+#: 1c6ab5d3235346ca91458c87f60b08c6
+msgid "See :doc:`parse-errors` for more information."
+msgstr ""
+
+#: 3babe3b4875e4eb9bdf95ca87d96f454
+msgid "Migrate from pre-commit to prek"
+msgstr ""
+
+#: 579f442069b5400dbe15de74897a0414
+msgid ""
+"icalendar now uses `prek <https://prek.j178.dev/>`_ instead of :program"
+":`pre-commit` to manage its Git hooks."
+msgstr ""
+
+#: 4a9ab15f7cc5423fae9a066975eebd17
+msgid ""
+"If you have an existing development environment with :program:`pre-"
+"commit` hooks installed, first back up any custom hooks. Then replace all"
+" hooks by running the following command once."
+msgstr ""
+
+#: bfd253b02f2e41c483510a1ee718dc73
+msgid "The ``-f`` option overwrites existing hook scripts in :file:`.git/hooks`."
+msgstr ""
+
+#: 1dc68d404817495e98cc6b02e932d56d
+msgid "7.0.0"
+msgstr ""
+
+#: 8a15adb878814b8c8e25ea51f2c045fe
+msgid "This section describes the major changes to icalendar in version 7.0.0."
+msgstr ""
+
+#: 0e5136707ae84cdfb4457aca546a5267
+msgid ""
+"Developers may be concerned about upgrading to a **new major** release. "
+"Upgrading from 6.x to 7.x should have **no complications for most "
+"developers**, because:"
+msgstr ""
+
+#: beb28888e28c416f9c3ac851bce7df24
+msgid "the core API stays compatible with 4.x"
+msgstr ""
+
+#: 2628640c909c4698a74e7ff6bc1263c8
+msgid ""
+"the breaking changes likely affect you only if you are an icalendar "
+"expert, not a normal user"
+msgstr ""
+
+#: eab4282272514a9faeb30a3962a05da3
+msgid ""
+"We still recommend checking out the new features and giving feedback in "
+"the repository."
+msgstr ""
+
+#: e01075cf851f4d7bb2021ba08f6a03e8
+msgid ""
+"This section describes the breaking changes in icalendar 7.0.0, and how "
+"to adapt your code to these changes."
+msgstr ""
+
+#: 69f0069070c24c438e1a7a0ad5a3bdcf
+msgid "Python 3.8 and 3.9 support"
+msgstr ""
+
+#: 872a69d9af1b4775ba0d32d2d0e5385c
+msgid "Python 3.8 and 3.9 have reached end of life."
+msgstr ""
+
+#: aa63e01d64ee453295b765ed0ceb0b06
+msgid "Support for Python 3.8 and 3.9 is removed in icalendar 7.0.0."
+msgstr ""
+
+#: c8599dd456d54600a3ef0b9ddde8567f
+msgid ""
+"`Status of Python versions "
+"<https://devguide.python.org/versions/#versions>`_"
+msgstr ""
+
+#: 62b9766bae114e6da035dad966558be6
+msgid ""
+"`GitHub Actions Python support policy <https://github.com/actions/python-"
+"versions#support-policy>`_"
+msgstr ""
+
+#: 1e64f7ccfd524c9ab0ba6f4bfb21238d
+msgid "``Component.decoded`` return type changed"
+msgstr ""
+
+#: 1a8ff91660484c0880751727b38adb23
+msgid ""
+"The method :meth:`Component.decoded "
+"<icalendar.cal.component.Component.decoded>` now returns a string instead"
+" of bytes for text properties."
+msgstr ""
+
+#: fa4dca6fa8054dc0a86026e8845a0cd8
+msgid "Property creation error change"
+msgstr ""
+
+#: 6aabbd96b7d84e9d9e8424b1e17b7327
+msgid ""
+"icalendar now correctly throws a ``TypeError`` for wrong types during "
+"property creation, instead of a ``ValueError``."
+msgstr ""
+
+#: a74b8ffceec94b51a9dbb6e494892b17
+msgid ""
+"If your code expects a ``ValueError`` when creating a property, then you "
+"should change your code to use ``TypeError``."
+msgstr ""
+
+#: b06b9d3f23e24a4a8c9ad45a91d09484
+msgid "Moved ``types_factory``"
+msgstr ""
+
+#: ed646f08e8a4469bb5669869a0f08096
+msgid ""
+"``types_factory`` was moved into :attr:`Component.types_factory "
+"<icalendar.cal.component.Component.types_factory>`."
+msgstr ""
+
+#: e7ad3c6c40c94b80a394cdfede835c35
+msgid "Adjust your imports from the old location of ``types_factory``:"
+msgstr ""
+
+#: 0c33d05f7c3940ef829d5199dfed11c8 448ae0b757634b2fb39c400e7689e8be
+#: 8f3d378aad384e4f965a766718cb3dae
+msgid "…to the new location."
+msgstr ""
+
+#: 5016c3c42e3e4aaeb11ac34225b2d922
+msgid "Moved ``components_factory``"
+msgstr ""
+
+#: e4232a6421dc4082ad1bfa9c6aba9265
+msgid ""
+"``components_factory`` was moved into "
+":attr:`Component.get_component_class "
+"<icalendar.cal.component.Component.get_component_class>`."
+msgstr ""
+
+#: e9cba1da50c34fdf88cf46d4ca2b82cb
+msgid "Adjust your imports from the old location of ``components_factory``:"
+msgstr ""
+
+#: b64399cb34d94c998d8cae2a1bc615ff
+msgid "Moved ``IncompleteComponent``"
+msgstr ""
+
+#: b4d521c3891b45c797898a37811bb4a1
+msgid ""
+"The error ``icalendar.cal.IncompleteComponent`` was moved to "
+":exc:`icalendar.error.IncompleteComponent`."
+msgstr ""
+
+#: d6d4e616162e45deb96de24437b05b5b
+msgid "Adjust your imports from the old location of ``IncompleteComponent``:"
+msgstr ""
+
+#: e36d9a19a44745b9b07a2dea0936557c
+msgid "Removed ``icalendar.UIDGenerator``"
+msgstr ""
+
+#: 332a6c8361f74a5d93adb474edce524a
+msgid ""
+"``icalendar.UIDGenerator`` was removed. Use the Python standard library's"
+" :mod:`uuid` module instead."
+msgstr ""
+
+#: eaef60b8ca7242f89d8648d590f83522
+msgid "6.0.0"
+msgstr ""
+
+#: ce00ed977fa34c5ba9f9ef6b2548cbbe
+msgid "This section describes the major changes to icalendar in version 6.0.0."
+msgstr ""
+
+#: 05693fe5116b49d9bc0b6929cedd695c
+msgid "Deprecations"
+msgstr ""
+
+#: 10e269823213441da9bcd84a7a29844f
+msgid ""
+"The following deprecation notice describes which features may be removed "
+"in a future major release of icalendar."
+msgstr ""
+
+#: 53fc07ad932746d4814d655cb0d8dd6b
+msgid "``pytz`` support"
+msgstr ""
+
+#: 81b7d60bf78149c8931ef8fc2695a45c
+msgid ""
+":mod:`zoneinfo` is the recommended replacement for `pytz "
+"<https://pypi.org/project/pytz/>`_. ``zoneinfo`` was added in Python 3.9,"
+" and is not available in Python 3.8."
+msgstr ""
+
+#: 3419a6feea6342d79145e7911ae8136c
+msgid ""
+"In icalendar 6.0.0a, full support for ``zoneinfo`` was added. ``pytz`` "
+"may still be used, but developers are encouraged to follow the advice of "
+"the maintainers of ``pytz`` and move to ``zoneinfo``."
+msgstr ""
+
+#: dde632181007412f9b720b22969978a2
+msgid "Usage"
+msgstr ""
+
+#: 0d3e76f923fd4b8c939e6bc34a0e8000
+msgid "This chapter describes how to use icalendar."
+msgstr ""
+
+#: 54dc2e2d74f54ffe93525cee9bd94b25
+msgid "Components"
+msgstr ""
+
+#: e2f2c68da80f46138e8c43a59439581c
+msgid ""
+"Components are case-insensitive Python dicts. The ``Calendar`` object is "
+"a component. The following example shows how to set two properties for "
+"it, then display them."
+msgstr ""
+
+#: d8ad0c12e4364008b41928322d82cbdf
+msgid ""
+"To add components to the calendar, create the :ref:`subcomponent "
+"<subcomponents>`, then add it via "
+":meth:`icalendar.cal.component.Component.add()`. The example above adds a"
+" string, but not a ``vText`` component."
+msgstr ""
+
+#: 8eaefe6775f54fd7a2673d614f7fbe21
+msgid ""
+"You can generate a string for a file with the "
+":meth:`icalendar.cal.component.Component.to_ical` method."
+msgstr ""
+
+#: b66a68d0ba4a41b687ee4d7c592e9e71
+msgid "The rendered view is easier to read."
+msgstr ""
+
+#: 4d0e5feb94d7401486c326d01ef75161
+msgid ""
+"You can define a function to display "
+":meth:`~icalendar.cal.component.Component.to_ical` output, as shown in "
+"the following example."
+msgstr ""
+
+#: 5718d8ac6b2d47cf804e08113023cd00
+msgid "You can set multiple properties, as shown in the following example."
+msgstr ""
+
+#: b9edfe0a62374e0dbec671881d808736
+msgid ""
+"If you don't want to care about whether a property value is a list or a "
+"single value, use the :meth:`icalendar.cal.component.Component.add()` "
+"method. It will automatically convert the property to a list of values if"
+" more than one value is added. Here is an example."
+msgstr ""
+
+#: d0d6d14e7824482594d493b79fcae6b5
+msgid ""
+"This example doesn't check for compliance, so you should look in the "
+":rfc:`5545` specification for legal properties for each component. You "
+"can also look in the :file:`icalendar/cal/calendar.py` file, where it is "
+"at least defined for each component."
+msgstr ""
+
+#: e1fb82448d7a47fb91ed3bf815b99cb8
+msgid ""
+"icalendar automatically handles custom components (X-components and IANA-"
+"components) without special configuration. See :doc:`custom-components` "
+"for details on working with vendor-specific or non-standard components."
+msgstr ""
+
+#: 385566c444da4bc59007ac7b8c05bcb2
+msgid "Subcomponents"
+msgstr ""
+
+#: e1db956e3afc40eaa9a34aab7615a118
+msgid ""
+"Any component can have subcomponents. For example, inside a calendar, "
+"there can be events. They can be arbitrarily nested."
+msgstr ""
+
+#: 498d48d9b7b2491e89007638a17b467a
+msgid "To demonstrate, first, make a new component."
+msgstr ""
+
+#: 1534806cc93e4f0dae0bcff816542e2a
+msgid "Then append it to a parent."
+msgstr ""
+
+#: 7992a62e0f9c421a81825563524d3a58
+msgid "Subcomponents are appended to the subcomponents property on the component."
+msgstr ""
+
+#: bbad308afb6f45c0a9b740fabce08cac
+msgid "Value types"
+msgstr ""
+
+#: d44bfe26b5ba45679828e0edd5487b4a
+msgid "Property values are UTF-8 encoded strings."
+msgstr ""
+
+#: d537199fe327424fb8fed9b6f9b642a5
+msgid ""
+"This is impractical if you want to use the data for further computation. "
+"The datetime format, for example, looks like `20050404T080000`. icalendar"
+" can parse and generate iCalendar formatted strings."
+msgstr ""
+
+#: 6446e791db72403fbd3c3814bf7abb96
+msgid ""
+"You can either use the :meth:`~icalendar.cal.component.Component.add()` "
+"method to do the work, or you can do it manually."
+msgstr ""
+
+#: 7c6ca20a034d4d619a040a62a49203df
+msgid ""
+"To add a datetime value, you can use Python's built in :mod:`datetime` "
+"types, and the set the encode parameter to ``True``, and it will convert "
+"to the type defined in the specification."
+msgstr ""
+
+#: ce3a3d5daf4a42a5895394b6e459a34f
+msgid ""
+"If that doesn't work satisfactorily for some reason, you can also do it "
+"manually."
+msgstr ""
+
+#: 8bb940b60b0f4bfe824da6fb882d5ff1
+msgid ""
+"In :file:`icalendar/prop.py`, all the iCalendar data types are defined. "
+"Each type has a class that can parse and encode the type."
+msgstr ""
+
+#: 7af2f2feabb440119e6b44859dfc5ae1
+msgid "Thus, to parse it manually, you would do the following."
+msgstr ""
+
+#: 37fa956686214e15966a1aa9e13badae
+msgid ""
+"To summarize, initialize the object with a Python built in type, then "
+"call the :meth:`~icalendar.cal.component.Component.to_ical` method on the"
+" object. That will return an iCal-encoded string."
+msgstr ""
+
+#: cc54346f1c86445fbfa9bd6aec917c19
+msgid ""
+"You can do it the other way around, too. To parse an encoded string, call"
+" the :meth:`~icalendar.cal.component.Component.from_ical` method, and it "
+"will return an instance of the corresponding Python type."
+msgstr ""
+
+#: 98cc70c3bfca462e8ed57237224f6b43
+msgid ""
+"You can also choose to use the "
+":meth:`icalendar.cal.component.Component.decoded` method, which will "
+"return a decoded value directly."
+msgstr ""
+
+#: 7f99ae6e0cd6404bb0145135e31f7a72
+msgid "Property parameters"
+msgstr ""
+
+#: 1184f7516daf4d0c9bb2252e8bf26736
+msgid ""
+"Property parameters are automatically added, depending on the input "
+"value. For example, for date or time related properties, the value type "
+"and timezone identifier, if applicable, are automatically added."
+msgstr ""
+
+#: 22ba6f1c2c5a48c5ac4a1a040834c401
+msgid ""
+"You can also add arbitrary property parameters by passing a parameters "
+"dictionary to the :meth:`~icalendar.cal.component.Component.add()` method"
+" as shown."
+msgstr ""
+
+#: 1a68555827b9403086ccdaa75b772c49
+msgid "Examples"
+msgstr ""
+
+#: d75cda1f301d430781083b857522b4b8
+msgid "This section describes how to use icalendar's essential features."
+msgstr ""
+
+#: 72bced83e4024bcd8871b655e97bb6f8
+msgid "Read a calendar from a local :file:`.ics` file and view its events."
+msgstr ""
+
+#: 51b7ded340c94c11bc222b5287841a1c
+msgid ""
+"To read a calendar from a URL, retrieve the data first, then parse it in "
+"icalendar."
+msgstr ""
+
+#: 216b3f12f15f4bb58d004708b6dba06b
+msgid "Modify content"
+msgstr ""
+
+#: bd49f409ba7f4988ba99e57f96e8722f
+msgid "After loading the example file, edit and save it."
+msgstr ""
+
+#: 974e61795a2c4c7b8a68f9b152cb7656
+msgid "iCalendar objects"
+msgstr ""
+
+#: 37b1859e4ef84af48117807390c7a7e6
+msgid ""
+"``icalendar`` supports the creation and parsing of all kinds of objects "
+"in the :rfc:`5545` iCalendar standard."
+msgstr ""
+
+#: b1b803b8f0a0481ca89d18413415d378
+msgid ""
+"For a complete list of all supported objects, see the :doc:`icalendar API"
+" reference guide <../reference/api/icalendar>`."
+msgstr ""
+
+#: b103b87f1b3440dfae4f9a59746b77e1
+msgid "Events"
+msgstr ""
+
+#: d71df1e94c134758ba415119bc2f6146
+msgid "Show events."
+msgstr ""
+
+#: fee932b4663045b884615fd56098a000
+msgid "Free/busy times"
+msgstr ""
+
+#: 3d2768cdddfa47138dabb47b7ee12d99
+msgid "Show free/busy times."
+msgstr ""
+
+#: 3595a5a9ae4540f995e7b46b108558ed
+msgid "To-do items"
+msgstr ""
+
+#: 6579db83e17348ddb74492c48c14f37b
+msgid "Show to-do items."
+msgstr ""
+
+#: 673bf601bab549dda1b7b0c146237d48
+msgid "Alarms"
+msgstr ""
+
+#: 9769a3f7040b4fe69a135a672c472e64
+msgid "Show alarms."
+msgstr ""
+
+#: 5e8393acd26e4e72a4ffba97d1fbe2f9
+msgid "Journal entries"
+msgstr ""
+
+#: 5a9b1d2a74b34784b04ce896f68a9ee5
+msgid "Show journal entries."
+msgstr ""
+
+#: cb3dbbb7072b4798b594ed96e58bfa89
+msgid "timezone implementations"
+msgstr ""
+
+#: 60b694c1744b468f925c82346734c27b
+msgid "You can localize your events to take place in different timezones."
+msgstr ""
+
+#: f6203586633541cfb600d65f72a0bf9e
+msgid ""
+"icalendar supports multiple timezone implementations, including "
+":mod:`zoneinfo`, `dateutil.tz "
+"<https://dateutil.readthedocs.io/en/latest/tz.html>`_, and `pytz "
+"<https://pypi.org/project/pytz/>`_. To demonstrate icalendar's "
+"flexibility, the following example creates an event that uses all of the "
+"timezone implementations with the same result."
+msgstr ""
+
+#: 76a7edaeb0044a13a58edba7de4773d9
+msgid "``zoneinfo`` default implementation"
+msgstr ""
+
+#: d66c5c4ba88e44cca8ec96b05b76f9b7
+msgid ""
+"Version 6 of icalendar switches the default timezone implementation from "
+"``pytz`` to :mod:`zoneinfo`. This only affects you if you parse icalendar"
+" objects with :meth:`from_ical "
+"<icalendar.cal.component.Component.from_ical>`. The functionality is "
+"extended and tested since 6.0.0 with both timezone implementations "
+"``pytz`` and :mod:`zoneinfo`."
+msgstr ""
+
+#: 69146c42c3f3449c901975c9055d8404
+msgid "Since 6.0.0 by default, :mod:`zoneinfo` timezones are created."
+msgstr ""
+
+#: c7ef036303554a949461d0787fca7e87
+msgid ""
+"To continue to receive ``pytz`` timezones in parsed results, you can "
+"receive all the latest updates, and switch back to earlier behavior."
+msgstr ""
+
+#: 32e24bd5a17b48a8b003bfbfcc96a7d2
+msgid "Complete recurring meeting"
+msgstr ""
+
+#: a773d6f8d9ef43f89ec275423cd74cfe
+msgid ""
+"This section shows how to create a complete and typical iCalendar file of"
+" a recurring meeting event, then add some properties to it, including a "
+"location, organizer, attendees, alarms, recurrence, and other properties."
+" This file can be loaded into any application that supports iCalendar "
+"files."
+msgstr ""
+
+#: 1c809c43ca2d431086322624645a759e
+msgid "Initialize the calendar."
+msgstr ""
+
+#: cff1530318684511aba1aada0c99d6d2
+msgid "Add some properties to be compliant with :rfc:`5545`."
+msgstr ""
+
+#: 4162d12f5fc94390a4adf478af2a03e4
+msgid "At least one subcomponent is required for a calendar to be compliant."
+msgstr ""
+
+#: d5c7c29394ab4d6195fa05b201b050a8
+msgid ""
+"Create a property with parameters. Notice that they are an attribute on "
+"the value."
+msgstr ""
+
+#: c0ba7ae3ff454d9081047f2917d45ad2
+msgid ""
+"Automatic encoding is not yet implemented for parameter values, so you "
+"must use the ``v*`` types which you can import from the icalendar "
+":mod:`icalendar.prop` module."
+msgstr ""
+
+#: 9b094fba1f494f8e948518ecb9646ab2
+msgid "Add the event to the calendar."
+msgstr ""
+
+#: c6894d7a1c124dd2ab69d43539791694
+msgid "By extending the event with subcomponents, you can create multiple alarms."
+msgstr ""
+
+#: ce16bf6cca8a45cf9dea4fd4c10063cb
+msgid ""
+"You can even add a recurrence, either from a dictionary or a string. Note"
+" that if you want to add the recurrence rule from a string, you must use "
+"the :class:`~icalendar.prop.recur.recur.vRecur` property. Otherwise the "
+"rule will be escaped, making it invalid."
+msgstr ""
+
+#: f422dc5a14f54336b8f94477e02d0169
+msgid "Write to disk."
+msgstr ""
+
+#: d402ada8b2ce43cb8a0104dc3d0c7198
+msgid "Print out the calendar."
+msgstr ""
+
+#: 96f7d29acfe84a9181a60a374e72c901
+msgid "Examples in source code"
+msgstr ""
+
+#: fa125f7b55cd432893b1dc6f064d0d0a
+msgid ""
+"The docstrings in the :mod:`icalendar` package API documentation provide "
+"other usage examples."
+msgstr ""
+
+#: d5a6f7300acf4ccd8f4eba9630b35898
+msgid ""
+"The `tests "
+"<https://github.com/PyCalendar/icalendar/tree/main/src/icalendar/tests>`_"
+" of icalendar also have more examples."
+msgstr ""
+
+#: b6bca43ad3b846bcadd89d72109d6652
+msgid "Miscellaneous examples"
+msgstr ""
+
+#: e3ea64562d6c45bc9a03779dee7e77db
+msgid ""
+"This section describes how to solve specific usage issues with icalendar."
+" Post your usage question to the `icalendar discussion Q&A category "
+"<https://github.com/PyCalendar/icalendar/discussions/categories/q-a>`_. "
+"You may :doc:`contribute answered questions to this section of the "
+"documentation <../contribute/documentation/index>` through a pull "
+"request, too."
+msgstr ""
+
+#: 6cb0ef4afb5f4e2fb4560b04c3fafcff
+msgid "Convert iCalendar to JSON"
+msgstr ""
+
+#: 5815950aca1a4d0c8283623a8f38ae97
+msgid ""
+"See the :doc:`jcal` documentation for how to convert iCalendar data to "
+"JSON."
+msgstr ""
+
+#: 193fcc5c9ad148a0b7053226e05daeac
+msgid "Print event information"
+msgstr ""
+
+#: 4f8b046763964d81a15c03aebb8b5371
+msgid ""
+"To print all events of an iCalendar, iterate through them and print each "
+"as shown."
+msgstr ""
+
+#: 80d5e104918a44b2bf34c331902b679a
+msgid ":attr:`Calendar.events <icalendar.cal.calendar.Calendar.events>`"
+msgstr ""
+
+#: f01a0d1d03154f69a0e1eeb32da30eaa
+msgid ":attr:`~icalendar.cal.component.Component.subcomponents`"
+msgstr ""
+
+#: 56d11d8e989744289a516ab7dd4d10d0
+msgid ":meth:`~icalendar.cal.component.Component.walk`"
+msgstr ""
+
+#: 0e30af0772a7450797075185a6349961
+msgid "Modify specific events"
+msgstr ""
+
+#: d18dc558a8034ea591c0ed367ee14dbc
+msgid ""
+"To find :attr:`~icalendar.cal.component.Component.subcomponents` that "
+"match specific requirements, use "
+":meth:`~icalendar.cal.component.Component.walk`."
+msgstr ""
+
+#: fcdfbeea41e74b59871acc067546b1ec
+msgid ""
+"The following example filters through all subcomponents of the calendar, "
+"and if they have a specific word ``Christmas`` in their summary, makes "
+"the summary uppercase."
+msgstr ""
+
+#: cb182396178446919d5237151f3d0ea2
+msgid "Add timezones to a calendar"
+msgstr ""
+
+#: 2724fe55ee884a119e354ca1770241ef
+msgid ""
+"Dates with times in icalendar can be timezone specific. ``UTC`` is such a"
+" timezone. Other examples are ``Europe/Berlin``, ``America/New_York``, "
+"and ``Asia/Tokyo``."
+msgstr ""
+
+#: 1b41353f2fc242e5bc1e583353bf4329
+msgid ""
+"The following example creates a calendar with an event in "
+"``Europe/Zurich``, and adds all needed timezones just before saving the "
+"calendar."
+msgstr ""
+
+#: dddc97954785473488b927b2feed61d3
+msgid ""
+"After running "
+":meth:`~icalendar.cal.calendar.Calendar.add_missing_timezones`, the "
+"calendar now contains all needed timezones and can be saved as a file "
+"with :meth:`~icalendar.cal.component.Component.to_ical`."
+msgstr ""
+

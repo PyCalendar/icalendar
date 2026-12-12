@@ -132,6 +132,7 @@ docs = [
     "sphinx-design<0.8.0 ; python_full_version < '3.11'",
     "sphinx-design==0.8.0 ; python_full_version >= '3.11'",
     "sphinx-icalendar>=0.1.1",
+    "sphinx-intl>=2.4.0",
     "sphinx-issues>=5.0.1",
     "sphinx-llms-txt>=0.7.1",
     "sphinx-notfound-page>=1.1.0",
