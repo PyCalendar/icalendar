@@ -120,11 +120,11 @@ To run all tests in all environments, run the following command.
 
     make test
 
-The following command shows how to run tests in Python 3.14.
+The following command shows how to run tests in Python 3.15.
 
 ..  code-block:: shell
 
-    make test TOX_ENV=py314
+    make test TOX_ENV=py315
 
 .. seealso::
 
@@ -297,13 +297,13 @@ The following command will check all first-level dependencies in :file:`pyprojec
 
 ..  code-block:: shell
 
-    make dep-check PYTHON_VERSION=3.14
+    make dep-check PYTHON_VERSION=3.15
 
 Alternatively, you can use uv commands.
 
 ..  code-block:: shell
 
-    uv tree --all-groups --outdated --depth=1 --python-version 3.14
+    uv tree --all-groups --outdated --depth=1 --python-version 3.15
 
 Run either of the previous commands once per supported Python version as declared in the ``requires-python`` table in :file:`pyproject.toml` and the version matrix generator function in :file:`.github/workflows/generate_matrix.py`.
 You can use the output to compare against :file:`pyproject.toml` and determine which, if any, requirements should be updated.
@@ -361,13 +361,13 @@ Optionally set the Python version with the ``--python`` argument.
 
 ..  code-block:: shell
 
-    uv sync --all-groups --python=3.14 --dry-run
+    uv sync --all-groups --python=3.15 --dry-run
 
 If the output matches what you expect, then synchronize the lockfile and virtual environment to align with their declaration in :file:`pyproject.toml`.
 
 ..  code-block:: shell
 
-    uv sync --all-groups --python=3.14
+    uv sync --all-groups --python=3.15
 
 ..  seealso::
 

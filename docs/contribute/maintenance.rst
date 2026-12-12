@@ -28,20 +28,6 @@ Maintainers need the following permissions.
     This Google Group is used for managing `Code of Conduct <https://pycal.org/code-of-conduct/>`_ infringement reports.
     ``Manager``\ s may manage and moderate messages, whereas ``Owner``\ s may also manage members.
     Management is performed through `Google Groups icalendar-coc settings <https://groups.google.com/g/icalendar-coc/settings>`_.
-``Registered`` access to the `OSS Fuzz issue tracker <https://issues.oss-fuzz.com/issues?q=icalendar>`_ for icalendar.
-    icalendar contributors use this issue tracker for managing :doc:`../how-to/fuzz-testing` issues that arise from time to time.
-    New issues do not get immediately disclosed to the public, and require that you register with a Google Account.
-    Add your Google Account's email address to `google/oss-fuzz <https://github.com/google/oss-fuzz/blob/master/projects/icalendar/project.yaml>`_, and create a pull request, to request the following access:
-
-    -   instant notification about fuzzing errors
-    -   undisclosed fuzzing issues
-
-    Existing issues will be disclosed after some time to the public.
-
-    .. seealso::
-
-        -   `Discussion about how to be added to OSS Fuzz <https://github.com/PyCalendar/icalendar/pull/574#issuecomment-1790554766>`_
-        -   :issue:`562`
 Maintainer in :file:`pyproject.toml`
     Maintainers should be mentioned with or without email address in the :file:`pyproject.toml` file's `maintainers' section <https://github.com/PyCalendar/icalendar/blob/7ca9db18c0847d1530520e01baf75f8ab8f4fa06/pyproject.toml#L32>`_.
 Coveralls
@@ -609,7 +595,7 @@ Links
 
 This section contains useful links for maintainers and collaborators.
 
--   To remove private information from an iCalendar file for bug reports, use `icalendar-anonymizer <https://github.com/PyCalendar/icalendar-anonymizer>`_ either through its `website <https://icalendar-anonymizer.com/>`_ or `install it locally <https://docs.icalendar-anonymizer.com/latest/installation.html>`_.
+-   To remove private information from an iCalendar file for bug reports, use `icalendar-anonymizer <https://github.com/PyCalendar/icalendar-anonymizer>`_ either through its `website <https://icalendar-anonymizer.com/>`_ or `install it locally <https://docs.icalendar-anonymizer.com/latest/how-to/install.html>`_.
 -   `Python Calendaring Ecosystem <https://pycal.org/>`_
 -   `Future of icalendar, looking for maintainer #360 <https://github.com/PyCalendar/icalendar/discussions/360>`_
 -   `Comment on the Plone tests running with icalendar <https://github.com/PyCalendar/icalendar/pull/447#issuecomment-1277643634>`_
@@ -618,21 +604,37 @@ This section contains useful links for maintainers and collaborators.
 Updating Python versions
 ------------------------
 
-When adding support for a new Python version, or removing support for an old one, the following files need to be updated:
+When adding support for a new Python version, or removing support for an old one, update the following files.
+When searching for Python versions, use both the dotted and undotted forms, such as ``3.14`` and ``314``.
+Update this list as needed.
 
-:file:`.github/workflows/tests.yml` and :file:`.github/workflows/documentation.yml`
-    Upgrade Python versions.
-:file:`.github/workflows/*.py`
-    Add or remove the Python version from the test matrix.
-:file:`tox.ini`
-    Update the ``envlist`` to include or remove the Python version.
-:file:`pyproject.toml`
-    Update the ``requires-python`` line and the ``classifiers`` list.
+:file:`.github/workflows/documentation.yml`
+    Bump ``python-version`` keys.
+:file:`.github/workflows/generate_matrix.py`
+    Bump ``PYTHON_MINOR_VERSION_MIN`` and ``PYTHON_MINOR_VERSION_MAX`` variables, and ``python_version`` key.
+:file:`.github/workflows/ruff.yml`
+    Bump ``python-version`` key.
+:file:`.github/workflows/test_generate_matrix.py`
+    Bump ``CASES_ALL`` and ``CASES_MIN`` variables.
+:file:`.github/workflows/tests.yml`
+    Bump ``name`` of Python version and ``python-version`` keys.
+:file:`docs/contribute/development.rst`
+    Bump Python version ``3.xx`` in narrative text and code blocks.
+:file:`docs/contribute/maintenance.rst`
+    Bump Python versions for compatibility.
 :file:`docs/reference/versions-branches.rst`
     Update the compatibility information.
-:file:`docs/contribute/maintenance.rst`
-    Update this list if any new files need to be modified.
-`Branch Protection Rules <https://github.com/PyCalendar/icalendar/settings/branch_protection_rules>`_
-    Update the branch protection rules so that they match the required test names.
-
-Remember to write tests that completely cover the changes, and update any documentation that mentions supported Python versions.
+:file:`Makefile`
+    Bump ``PYTHON_VERSION_MAX`` variable.
+:file:`tox.ini`
+    Update ``envlist`` for supported Python versions.
+    Set ``basepython`` for the minimum Python version.
+:file:`pyproject.toml`
+    Update ``requires-python`` key, ``classifiers`` list, and ``target-version`` under the ``tool.ruff`` table.
+Rulesets
+    Jump to the ``main`` branch's `protection rules <https://github.com/PyCalendar/icalendar/settings/rules/21082635>`_, or navigate to :menuselection:`Settings --> Rulesets --> branch: require status checks: main`.
+    Under :guilabel:`Automated verification`, :guilabel:`Require status`, update the :guilabel:`Required status checks` so that they match the required test names.
+Tests
+    Write tests that completely cover the changes.
+Code
+    Search for instances of :code:`sys.version_info` where there may be conditional imports.

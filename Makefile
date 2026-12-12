@@ -11,13 +11,15 @@ MAKEFLAGS		+= --warn-undefined-variables
 MAKEFLAGS		+= --no-builtin-rules
 
 # Set maximum supported Python version.
-PYTHON_VERSION_MAX = "3.14"
+PYTHON_VERSION_MAX = "3.15"
 
 # You can set these variables from the command line.
-SPHINXOPTS      ?=
-PAPER           ?=
-VERSION			?=
 PYTHON_VERSION  ?= $(PYTHON_VERSION_MAX)
+SPHINXOPTS      ?=
+VALEOPTS        ?=
+# icalendar version
+VERSION			?=
+ZIZMOROPTS      ?=
 
 # Internal variables.
 RUFFPATH        = "$(realpath .venv/bin/ruff)"
@@ -26,12 +28,8 @@ SPHINXBUILD     = "$(realpath .venv/bin/sphinx-build)"
 TOWNCRIERPATH   = "$(realpath .venv/bin/towncrier)"
 DOCS_DIR        = ./docs/
 BUILDDIR        = ../_build
-PAPEROPT_a4     = -D latex_paper_size=a4
-PAPEROPT_letter = -D latex_paper_size=letter
-ALLSPHINXOPTS   = -W -d $(BUILDDIR)/doctrees $(PAPEROPT_$(PAPER)) $(SPHINXOPTS) .
+ALLSPHINXOPTS   = -W -d $(BUILDDIR)/doctrees $(SPHINXOPTS) .
 VALEFILES       := $(shell find $(DOCS_DIR) -type f -name "*.rst" -print)  # Also add `src` for docstrings.
-VALEOPTS        ?=
-ZIZMOROPTS      ?=
 
 # Add the following 'help' target to your Makefile
 # And add help text after each target name starting with '\#\#'

@@ -49,7 +49,7 @@ Documentation
 Community
 `````````
 
--   Join the `Python Calendaring Ecosystem (PyCal) space <https://matrix.to/#/%23pycal:chat.pycal.org>`_ via `Matrix <https://matrix.org/>`_ to access all community channels.
+-   Join the `Python Calendaring Ecosystem (PyCal) space <https://matrix.to/#/#pycal:chat.pycal.org>`_ via `Matrix <https://matrix.org/>`_ to access all community channels.
 -   Create or comment on a topic in `Discussions <https://github.com/PyCalendar/icalendar/discussions>`_.
 -   Write a blog post about icalendar.
 -   Star or watch us on `GitHub <https://github.com/PyCalendar/icalendar>`_.
@@ -197,7 +197,7 @@ Follow the templates guidance as much as practical.
 
 It might be helpful to include an iCalendar file to help reproduce your issue and to use in a test to ensure a bug fix actually resolves your issue.
 To remove private information from an iCalendar file, use :program:`icalendar-anonymizer`, either through its `website <https://icalendar-anonymizer.com/>`_ or install it locally.
-See icalendar-anonymizer's `Installation <https://docs.icalendar-anonymizer.com/latest/installation.html>`_ and documentation for details.
+See icalendar-anonymizer's `Installation <https://docs.icalendar-anonymizer.com/latest/how-to/install.html>`_ and documentation for details.
 
 Anyone may comment on an issue.
 Discussion of the issue helps collaborators understand its importance and how to resolve it.

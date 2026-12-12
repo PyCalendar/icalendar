@@ -1,4 +1,4 @@
-"""UID values from :rfc:`9253`."""
+"""UID values from :rfc:`9253#section-7`."""
 
 import uuid
 from typing import ClassVar
@@ -11,7 +11,7 @@ from .text import vText
 class vUid(vText):
     """A UID of a component.
 
-    This is defined in :rfc:`9253`, Section 7.
+    This is defined in :rfc:`9253#section-7`.
     """
 
     default_value: ClassVar[str] = "UID"
