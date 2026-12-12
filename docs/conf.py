@@ -71,6 +71,7 @@ html_js_files = [
 html_static_path = ["_static"]
 html_theme = "pydata_sphinx_theme"
 html_theme_options = {
+    "announcement": "Until further notice, maintainers alone are unable to respond to the high volume of new pull requests.<br>See <a href='https://icalendar.readthedocs.io/en/latest/contribute/index.html#peer-reviews'>Peer reviews</a> instead of opening a new pull request.",  # noqa: E501
     "icon_links": [
         {
             "name": "GitHub",
@@ -121,6 +122,7 @@ linkcheck_ignore = [
     r"https://github.com/PyCalendar/icalendar/settings/",
     r"https://groups.google.com/g/icalendar-coc/",
     r"https://pypi.org/manage/project/icalendar/collaboration/",
+    r"https://pypi.org/manage/project/icalendar/settings/publishing/",
     # Ignore specific anchors
     r"https://github.com/actions/python-versions#support-policy",
     r"https://github.com/PyCalendar/icalendar/blob/7ca9db18c0847d1530520e01baf75f8ab8f4fa06/pyproject.toml#L32",
