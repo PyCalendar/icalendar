@@ -1,0 +1,1 @@
+Added explicit ``None`` return annotations to parameter setters and deleters; AI (OpenAI GPT-6) helped prepare the changes and contribution documentation. :user:`rajneeshchaurasia47-ctrl`
