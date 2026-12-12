@@ -174,7 +174,10 @@ class Todo(Component):
     )
 
     def _get_start_end_duration(self):
-        """Verify the calendar validity and return the right attributes."""
+        """Verify the calendar validity and return the right attributes.
+
+        :meta private:
+        """
         return get_start_end_duration_with_validation(self, "DTSTART", "DUE", "VTODO")
 
     @property
@@ -203,7 +206,17 @@ class Todo(Component):
 
     @start.setter
     def start(self, start: date | datetime | None):
-        """Set the start."""
+        """Set the start of the VTODO.
+
+        Sets the ``DTSTART`` property. Pass ``None`` to remove it.
+
+        Parameters:
+            start: Required. The start as :class:`datetime.date` or
+                :class:`datetime.datetime`, or ``None`` to remove ``DTSTART``.
+
+        See also:
+            :attr:`end`, :attr:`duration`
+        """
         self.DTSTART = start
 
     @property
@@ -217,7 +230,17 @@ class Todo(Component):
 
     @end.setter
     def end(self, end: date | datetime | None):
-        """Set the end."""
+        """Set the end of the VTODO.
+
+        Sets the ``DUE`` property. Pass ``None`` to remove it.
+
+        Parameters:
+            end: Required. The end as :class:`datetime.date` or
+                :class:`datetime.datetime`, or ``None`` to remove ``DUE``.
+
+        See also:
+            :attr:`start`, :attr:`duration`
+        """
         self.DUE = end
 
     @property

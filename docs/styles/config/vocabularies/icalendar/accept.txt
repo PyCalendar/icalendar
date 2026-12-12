@@ -1,11 +1,16 @@
+# Remove dunder methods after converting to MyST, and make them inline literals in links in contribute/style.rst
+__init__
+__new__
 Args
 backported
+contentline
+datatypes?
 (?i)datetime
 defusedxml
 dicts
 [Dd]ocstrings?
 fuzzer
-Hacktoberfest
+GHSAs?
 Hanoka
 icalendar(\.[a-z]+)+
 iCal
@@ -18,11 +23,13 @@ Nicco
 Params
 Penner
 (?i)Plone
+prek
 Python
 python\-icalendar
 Repology
 recur.recur
 reformats
+retag(ged|ging|s)?
 RFCs?
 SARIF
 sphinx_copybutton
@@ -33,6 +40,7 @@ src
 (?i)subpackages?
 subtyping
 towncrier
+tox's
 (?i)Traceback
 (?i)unescaped
 uv
