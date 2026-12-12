@@ -2,7 +2,8 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any, ClassVar
+from datetime import date, datetime
+from typing import TYPE_CHECKING, Any, ClassVar, TypeAlias
 from xml.etree.ElementTree import Element, SubElement
 
 from icalendar.caselessdict import CaselessDict
@@ -45,7 +46,31 @@ def _contains_part_separator(value: str) -> bool:
     return ";" in value or "," in value
 
 
-class vRecur(CaselessDict):
+RecurValue: TypeAlias = int | str | date | datetime
+"""The Python type of a single recurrence rule-part value.
+
+Rule parts are stored in their parsed Python form:
+
+- ``int`` for the numeric parts — ``COUNT``, ``INTERVAL``, ``BYSECOND``,
+  ``BYMINUTE``, ``BYHOUR``, ``BYWEEKNO``, ``BYMONTHDAY``, ``BYYEARDAY``
+  and ``BYSETPOS`` (:class:`~icalendar.prop.integer.vInt` subclasses) as
+  well as ``BYMONTH`` (:class:`~icalendar.prop.recur.month.vMonth`, an
+  ``int`` subclass)
+- ``str`` for the text parts — ``FREQ``
+  (:class:`~icalendar.prop.recur.frequency.vFrequency`), ``WKST`` and
+  ``BYDAY`` (:class:`~icalendar.prop.recur.weekday.vWeekday`), ``SKIP``
+  (:class:`~icalendar.prop.recur.skip.vSkip`), ``RSCALE`` and unknown
+  parts (:class:`~icalendar.prop.text.vText`) — all ``str`` subclasses
+- ``date`` or ``datetime`` for ``UNTIL``, which is kept as a raw
+  date/time value
+
+Values are usually stored as a ``list`` of these, one item per value of
+the rule part, so that a rule part can repeat. A single (non-list)
+value is also accepted, e.g. when a value is assigned directly.
+"""
+
+
+class vRecur(CaselessDict[RecurValue | list[RecurValue]]):
     """Recurrence definition.
 
     The dateutil spelling ``byweekday`` is accepted as an alias for the
@@ -233,7 +258,7 @@ class vRecur(CaselessDict):
         """
         return type(self)(self) if "BYWEEKDAY" in self else self
 
-    def to_ical(self):
+    def to_ical(self) -> bytes:
         result = []
         for key, vals in self._normalized().sorted_items():
             typ = self.types.get(key, vText)
@@ -248,14 +273,24 @@ class vRecur(CaselessDict):
         return b";".join(result)
 
     @classmethod
-    def parse_type(cls, key, values):
+    def parse_type(cls, key: str, values: str) -> list[RecurValue]:
+        """Parse the comma-separated values of one rule part.
+
+        Parameters:
+            key: The rule part name, e.g. ``BYDAY`` (also accepts the
+                dateutil spelling ``BYWEEKDAY``).
+            values: The comma-separated values of the rule part.
+
+        Returns:
+            The parsed values, one list item per value in ``values``.
+        """
         # integers
         key = cls._normalize_key(key)
         parser = cls.types.get(key, vText)
         return [parser.from_ical(v) for v in values.split(",")]
 
     @classmethod
-    def from_ical(cls, ical: str):
+    def from_ical(cls, ical: str) -> Self:
         if isinstance(ical, cls):
             return ical
         try:

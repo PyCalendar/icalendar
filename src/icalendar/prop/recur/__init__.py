@@ -2,11 +2,12 @@
 
 from .frequency import vFrequency
 from .month import vMonth
-from .recur import vRecur
+from .recur import RecurValue, vRecur
 from .skip import vSkip
 from .weekday import vWeekday
 
 __all__ = [
+    "RecurValue",
     "vFrequency",
     "vMonth",
     "vRecur",

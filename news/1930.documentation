@@ -1,0 +1,1 @@
+Added type hints to :class:`~icalendar.prop.vRecur` so type checkers know the expected values: ``int``, ``str``, ``date`` or ``datetime`` (:data:`~icalendar.prop.recur.RecurValue`), usually wrapped in a ``list``. I used the Z.ai coding agent (GLM) to assist with this change; I reviewed and validated the output locally. :user:`Daronely`
