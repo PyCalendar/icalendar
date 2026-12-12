@@ -109,6 +109,22 @@ def _get_rdates(
             >>> event.rdates
             [(datetime.datetime(2025, 4, 28, 16, 5), None)]
 
+        Set a period with a start and an end. ``VALUE=PERIOD`` is added automatically.
+
+        .. code-block:: pycon
+
+            >>> from datetime import timedelta, timezone
+            >>> event = Event()
+            >>> start = datetime(2025, 6, 12, 12, tzinfo=timezone.utc)
+            >>> event.rdates = [(start, start + timedelta(hours=1))]
+            >>> print(event.to_ical().decode())
+            BEGIN:VEVENT
+            RDATE;VALUE=PERIOD:20250612T120000Z/20250612T130000Z
+            END:VEVENT
+
+        You can also pass a single :class:`~icalendar.prop.dt.period.vPeriod`
+        to :meth:`Component.add <icalendar.cal.component.Component.add>`.
+
     .. note::
 
         Modifying the returned list does not change the RDATE value. Assign to

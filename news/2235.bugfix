@@ -1,0 +1,1 @@
+Lists of periods set through :attr:`Event.rdates <icalendar.cal.event.Event.rdates>` or :meth:`Component.add <icalendar.cal.component.Component.add>` now serialize with ``VALUE=PERIOD``, as :rfc:`5545#section-3.8.5.2` requires. I used AI (Claude Opus 5.5 in Antigravity) to assist me with this change. :user:`TONYSTARK-EDITH`
