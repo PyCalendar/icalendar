@@ -42,6 +42,7 @@ def test_from_ical_form_3():
         "20010101T000000A",
         "20010101-000000",
         "200101011T00000",  # T is at index 9 instead of 8
+        "20011301T000000",  # Invalid month
     ],
 )
 def test_from_ical_invalid_datetime_raises_parsing_error(value):
