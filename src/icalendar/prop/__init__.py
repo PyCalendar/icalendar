@@ -78,7 +78,7 @@ from .uri import vUri
 from .xml import vXml
 from .xml_reference import vXmlReference
 
-VPROPERTY: TypeAlias = (
+type VPROPERTY = (
     vAdr
     | vBoolean
     | vBroken
