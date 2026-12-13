@@ -89,3 +89,22 @@ def test_ical_value_with_duration():
     """ical_value property returns the start/duration tuple."""
     value = (datetime(2000, 1, 1), timedelta(days=31))
     assert vPeriod(value).ical_value == value
+
+
+def test_from_jcal_timezoned(tzp):
+    """Both period endpoints are localized when parsing jCal."""
+    period = vPeriod.from_jcal(
+        [
+            "rdate",
+            {"tzid": "Europe/Copenhagen"},
+            "period",
+            ["2000-01-01T10:00:00", "2000-01-01T12:00:00"],
+        ]
+    )
+
+    start = tzp.localize(datetime(2000, 1, 1, 10), "Europe/Copenhagen")
+    end = tzp.localize(datetime(2000, 1, 1, 12), "Europe/Copenhagen")
+
+    assert period.start == start
+    assert period.end == end
+    assert period.duration == timedelta(hours=2)
