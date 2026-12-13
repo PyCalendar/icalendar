@@ -32,7 +32,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        python-version: ['3.11', '3.14']
+        python-version: ['3.12', '3.15']
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -61,5 +61,5 @@ jobs:
         run: make vale VALEOPTS="--minAlertLevel='warning'" PYTHONVERSION=${{ matrix.python-version }}
 
       - name: Check for broken links
-        if: ${{ matrix.python-version == '3.14' }}
+        if: ${{ matrix.python-version == '3.15' }}
         run: make linkcheckbroken PYTHONVERSION=${{ matrix.python-version }}
