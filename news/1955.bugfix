@@ -1,0 +1,1 @@
+Fixed calendars with the same local ``TZID`` incorrectly reusing an earlier calendar's timezone definition. AI-assisted: Codex (gpt-6.1-sol; gpt-6.1-terra for the update to main) reproduced the issue, wrote the fix and regression tests, and ran the tests. @vera-rubin
