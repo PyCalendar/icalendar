@@ -12,17 +12,16 @@ from icalendar.parser.xcal.wrapper import from_xcal_wrapper
 
 
 class vBoolean(int):
-    """An iCalendar boolean value.
+    """An iCalendar BOOLEAN value.
 
-    Converts between iCalendar ``BOOLEAN`` value types and Python boolean values.
-    Conforming with :rfc:`5545#section-3.3.2`, iCalendar boolean values are
-    represented as ``TRUE`` or ``FALSE``. Values parsed from iCalendar text are case
+    Converts between iCalendar BOOLEAN value types and Python boolean values.
+    Conforming with :rfc:`5545#section-3.3.2`, iCalendar BOOLEAN values are
+    represented as TRUE or FALSE. Values parsed from iCalendar text are case
     insensitive.
 
     Parameters:
         args: Positional parameters forwarded to :class:`int`, such as
-            ``True``, ``False``, ``1``, or ``0``. Use
-            :meth:`from_ical` to parse ``"TRUE"`` and ``"FALSE"``.
+            ``True``, ``False``, ``1``, or ``0``. Use :meth:`from_ical` to parse TRUE and FALSE.
         kwargs: Keyword parameters forwarded to :class:`int`.
         params: iCalendar property parameters associated with the value.
 
