@@ -1,0 +1,2 @@
+Added tests for the single-value forms of ``related_to`` and for lists of ``vUid``, ``vXmlReference``, and ``vUri`` in ``links`` and ``related_to`` of the component factory methods.
+I used Claude Opus 5.5 to write this entry in English. :user:`ali33600`
