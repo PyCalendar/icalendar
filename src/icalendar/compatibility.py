@@ -8,15 +8,9 @@ Members will be added and removed without deprecation warnings.
 """
 
 import functools
-import sys
 import warnings
 from collections.abc import Callable
-from typing import ParamSpec, Self, TypeGuard, TypeVar
-
-if sys.version_info >= (3, 13):
-    from typing import TypeIs
-else:
-    from typing_extensions import TypeIs
+from typing import ParamSpec, Self, TypeGuard, TypeIs, TypeVar
 
 P = ParamSpec("P")
 R = TypeVar("R")

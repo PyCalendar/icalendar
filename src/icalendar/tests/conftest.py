@@ -423,7 +423,7 @@ def calendar_with_resources(tzp):
 
 
 @pytest.fixture(scope="module")
-def tzp(tzp_name) -> Generator[TZP, None, None]:
+def tzp(tzp_name) -> Generator[TZP]:
     """The timezone provider."""
     _tzp.use(tzp_name)
     yield _tzp
