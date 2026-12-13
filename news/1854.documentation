@@ -1,0 +1,1 @@
+Documented how to compute the occurrences of a :class:`~icalendar.prop.recur.recur.vRecur` with dateutil's ``rrulestr()``, and that ``byweekday`` is serialized as BYDAY. I used Claude Opus 5.5 to find the open documentation task, write the example, and run the tests. :user:`guptuv`

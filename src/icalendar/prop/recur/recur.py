@@ -131,6 +131,31 @@ class vRecur(CaselessDict):
             >>> event.add('RRULE', 'FREQ=DAILY;COUNT=10')
             >>> event.rrules
             [vRecur({'FREQ': ['DAILY'], 'COUNT': [10]})]
+
+        To compute the occurrences, convert the rule with ``rrulestr()`` from
+        `dateutil <https://dateutil.readthedocs.io/en/stable/rrule.html>`_.
+        Pass the start of the first occurrence as ``dtstart``.
+
+        .. code-block:: pycon
+
+            >>> from datetime import datetime
+            >>> from dateutil.rrule import rrulestr
+            >>> recur = vRecur.from_ical('FREQ=WEEKLY;BYDAY=MO,WE;COUNT=3')
+            >>> rule = rrulestr(recur.to_ical().decode(), dtstart=datetime(2026, 1, 5, 9))
+            >>> for occurrence in rule:
+            ...     print(occurrence)
+            2026-01-05 09:00:00
+            2026-01-07 09:00:00
+            2026-01-12 09:00:00
+
+        dateutil calls the BYDAY rule part ``byweekday``.
+        icalendar accepts ``byweekday`` as an alias and serializes it as BYDAY,
+        so the result can still be passed to ``rrulestr()``.
+
+        .. code-block:: pycon
+
+            >>> vRecur(freq='weekly', byweekday=['MO', 'WE']).to_ical()
+            b'FREQ=WEEKLY;BYDAY=MO,WE'
     """
 
     default_value: ClassVar[str] = "RECUR"
