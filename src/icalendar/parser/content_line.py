@@ -131,6 +131,9 @@ class Contentline(str):
         encoding: The encoding to use when decoding the value. Default is ``utf-8``.
         strict: Whether to raise an error if the value contains unescaped new line characters.
 
+    Returns:
+        A new :class:`~icalendar.parser.content_line.Contentline` instance.
+
     Raises:
         ValueError: If the value contains ``\n``.
 
