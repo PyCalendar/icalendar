@@ -9,7 +9,7 @@ from icalendar import Parameters, prop, vDDDLists, vDDDTypes
 from icalendar.tests.data import PARAMETER_NAMES
 
 
-def test_all_propeties_are_exported(v_prop_name):
+def test_all_properties_are_exported(v_prop_name):
     """icalendar.prop should export all these properties."""
     assert v_prop_name in prop.__all__
     assert v_prop_name in icalendar.__all__
