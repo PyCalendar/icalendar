@@ -35,12 +35,36 @@ class HasToIcal(Protocol):
         ...
 
 
+_UNSAFE_PARAM_CHARS = re.compile(r"[\x00-\x08\x0a-\x1f\x7f]")
+"""Match the CONTROL characters that :rfc:`5545#section-3.2` forbids in a
+parameter value.
+
+``SAFE-CHAR`` and ``QSAFE-CHAR`` both exclude CONTROL, which
+:rfc:`5545#section-3.1` defines as ``%x00-08 / %x0A-1F / %x7F``.
+HTAB (``%x09``) is allowed and kept.
+"""
+
+
+def _escape_param_value(value: str) -> str:
+    """Escape a single parameter value so that it can be parsed again.
+
+    :meta private:
+
+    :rfc:`6868` escaping runs first so that line breaks become ``^n``.
+    The remaining matches of :data:`_UNSAFE_PARAM_CHARS` have no escaped
+    form and are removed. A parser would otherwise reject the whole
+    content line and drop the property.
+    """
+    return _UNSAFE_PARAM_CHARS.sub("", _rfc_6868_escape(value))
+
+
 def param_value(
     value: Sequence[str] | str | HasToIcal, always_quote: bool = False
 ) -> str:
     """Convert a parameter value to its iCalendar representation.
 
-    Applies :rfc:`6868` escaping and optionally quotes the value according
+    Applies :rfc:`6868` escaping, removes CONTROL characters that cannot be
+    escaped, and optionally quotes the value according
     to :rfc:`5545` parameter value formatting rules.
 
     Parameters:
@@ -53,10 +77,10 @@ def param_value(
         The formatted parameter value, escaped and quoted as needed.
     """
     if isinstance(value, SEQUENCE_TYPES):
-        return q_join(map(_rfc_6868_escape, value), always_quote=always_quote)
+        return q_join(map(_escape_param_value, value), always_quote=always_quote)
     if isinstance(value, str):
-        return dquote(_rfc_6868_escape(value), always_quote=always_quote)
-    return dquote(_rfc_6868_escape(value.to_ical().decode(DEFAULT_ENCODING)))
+        return dquote(_escape_param_value(value), always_quote=always_quote)
+    return dquote(_escape_param_value(value.to_ical().decode(DEFAULT_ENCODING)))
 
 
 # Could be improved
