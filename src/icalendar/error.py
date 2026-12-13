@@ -265,7 +265,7 @@ class JCalParsingError(InvalidCalendar):
     def reraise_with_path_added(
         cls,
         *path_components: int | str,
-    ) -> Generator[None]:
+    ) -> Generator[None, None, None]:
         """Automatically re-raise the exception with path components added.
 
         Raises:
