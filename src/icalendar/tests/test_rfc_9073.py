@@ -11,6 +11,8 @@ from icalendar import (
     PROXIMITY,
     RELTYPE,
     RESOURCE_TYPE,
+    Calendar,
+    Event,
     Location,
     Participant,
     Resource,
@@ -18,24 +20,6 @@ from icalendar import (
     vText,
     vUri,
 )
-
-
-@pytest.mark.parametrize(
-    "name",
-    [
-        "PARTICIPANT_TYPE",
-        "RESOURCE_TYPE",
-        "PROXIMITY",
-        "Participant",
-        "Location",
-        "Resource",
-    ],
-)
-def test_public_names_importable(name):
-    """All RFC 9073 public names are importable from the top-level package."""
-    import icalendar
-
-    assert hasattr(icalendar, name)
 
 
 def test_reltype_snooze():
@@ -55,6 +39,12 @@ def test_order_parameter_on_prop_types(prop_cls, value):
     prop = prop_cls(value)
     prop.ORDER = 1
     assert prop.ORDER == 1
+
+
+def test_order_default_is_none():
+    """ORDER returns None when absent, meaning the property is unordered per :rfc:`9073#section-5.1`."""
+    prop = vText("test")
+    assert prop.ORDER is None
 
 
 @pytest.mark.parametrize(
@@ -157,8 +147,6 @@ def test_location_in_alarm_registered(events):
 
 def test_order_round_trip(events):
     """ORDER parameter round-trips through parse and serialize per :rfc:`9073#section-5.1`."""
-    from icalendar import Calendar
-
     event = events.rfc_9073_order_parameter
     cal = Calendar()
     cal.add_component(event)
@@ -175,8 +163,6 @@ def test_order_round_trip(events):
 
 def test_derived_round_trip():
     """DERIVED parameter round-trips through parse and serialize per :rfc:`9073#section-5.3`."""
-    from icalendar import Calendar, Event
-
     event = Event()
     addr = vCalAddress("mailto:speaker@example.com")
     addr.DERIVED = True
