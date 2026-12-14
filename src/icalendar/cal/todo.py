@@ -41,6 +41,7 @@ from icalendar.attr import (
     property_get_duration,
     property_set_duration,
     rdates_property,
+    resources_property,
     rrules_property,
     sequence_property,
     set_duration_with_locking,
@@ -48,7 +49,6 @@ from icalendar.attr import (
     set_start_with_locking,
     status_property,
     summary_property,
-    resources_property,
     uid_property,
     url_property,
 )
