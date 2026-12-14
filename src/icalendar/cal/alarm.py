@@ -211,7 +211,7 @@ class Alarm(Component):
         "",
         """The type of location-based trigger for this alarm per :rfc:`9074#section-8.1`.
 
-        Although the RFC says that when this sub-component is set, a VLOCATION
+        Although the RFC says that when this parameter is set, a VLOCATION
         sub-component MUST also be present to identify the location that
         triggers the alarm, icalendar does not enforce this requirement.
 
