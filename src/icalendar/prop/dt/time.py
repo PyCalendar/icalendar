@@ -1,7 +1,7 @@
 """TIME property type from :rfc:`5545`."""
 
 import re
-from datetime import datetime, time, timezone, tzinfo
+from datetime import UTC, datetime, time, tzinfo
 from typing import Any, ClassVar
 from xml.etree.ElementTree import Element, SubElement
 
@@ -261,7 +261,7 @@ class vTime(TimeBase):
         minute = int(match.group("minute"))
         second = int(match.group("second"))
         utc = bool(match.group("utc"))
-        return time(hour, minute, second, tzinfo=timezone.utc if utc else None)
+        return time(hour, minute, second, tzinfo=UTC if utc else None)
 
     @classmethod
     def from_jcal(cls, jcal_property: list) -> Self:
