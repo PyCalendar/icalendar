@@ -208,7 +208,7 @@ class Alarm(Component):
     proximity = single_string_enum_property(
         "PROXIMITY",
         PROXIMITY,
-        None,
+        "",
         """The type of location-based trigger for this alarm per :rfc:`9074#section-8.1`.
 
         Although the RFC says that when this sub-component is set, a VLOCATION
@@ -218,7 +218,7 @@ class Alarm(Component):
         Returns:
             Either a :class:`~icalendar.enums.PROXIMITY` member for known values
             (``ARRIVE``, ``DEPART``, ``CONNECT``, or ``DISCONNECT``), a plain
-            :class:`str` for unknown values, or ``None`` when absent.
+            :class:`str` for unknown values, or the empty string when absent.
         """,
         preserve_unknown=True,
     )

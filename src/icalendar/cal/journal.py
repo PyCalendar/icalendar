@@ -25,6 +25,9 @@ from icalendar.attr import (
     images_property,
     organizer_property,
     rdates_property,
+    locations_property,
+    participants_property,
+    resources_property,
     rrules_property,
     sequence_property,
     status_property,
@@ -303,26 +306,9 @@ class Journal(Component):
 
         return journal
 
-    @property
-    def participants(self):
-        """All PARTICIPANT sub-components of this journal per :rfc:`9073#section-7.1`."""
-        from icalendar.cal.participant import Participant
-
-        return self._typed_subcomponents(Participant)
-
-    @property
-    def locations(self):
-        """All VLOCATION sub-components of this journal per :rfc:`9073#section-7.2`."""
-        from icalendar.cal.location import Location
-
-        return self._typed_subcomponents(Location)
-
-    @property
-    def resources(self):
-        """All VRESOURCE sub-components of this journal per :rfc:`9073#section-7.3`."""
-        from icalendar.cal.resource import Resource
-
-        return self._typed_subcomponents(Resource)
+    participants = participants_property
+    locations = locations_property
+    resources = resources_property
 
     @classmethod
     def example(cls, name: str = "example") -> Journal:

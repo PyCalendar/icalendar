@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import uuid
 from typing import TYPE_CHECKING
 
 from icalendar.attr import (
@@ -12,6 +13,7 @@ from icalendar.attr import (
 from icalendar.cal.component import Component
 
 if TYPE_CHECKING:
+    from icalendar.compatibility import Self
     from icalendar.prop import vGeo
 
 
@@ -34,9 +36,7 @@ class Location(Component):
         .. code-block:: pycon
 
             >>> from icalendar import Location
-            >>> loc = Location()
-            >>> loc.location_name = "Conference Room A"
-            >>> loc.uid = "room-a-uid@example.com"
+            >>> loc = Location.new(location_name="Conference Room A")
             >>> str(loc.location_name)
             'Conference Room A'
     """
@@ -82,6 +82,33 @@ class Location(Component):
             no GEO property is set.
         """
         return self.get("GEO")
+
+    @classmethod
+    def new(
+        cls,
+        /,
+        description: str | None = None,
+        location_name: str | None = None,
+        location_type: str | None = None,
+        uid: str | uuid.UUID | None = None,
+    ) -> Self:
+        """Create a new VLOCATION component.
+
+        Parameters:
+            description: The :attr:`description` of the location.
+            location_name: The :attr:`location_name` of the location.
+            location_type: The :attr:`location_type` of the location.
+            uid: The :attr:`uid` of the location. Generated automatically when not given.
+
+        Returns:
+            :class:`Location`
+        """
+        location: Self = super().new()
+        location.uid = uid if uid is not None else uuid.uuid4()
+        location.description = description
+        location.location_name = location_name
+        location.location_type = location_type
+        return location
 
 
 __all__ = ["Location"]

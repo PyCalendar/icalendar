@@ -1386,18 +1386,17 @@ organizer_property = property(_get_organizer, _set_organizer, _del_organizer)
 def single_string_enum_property(
     name: str,
     enum: type[StrEnum],
-    default: StrEnum | str | None,
+    default: StrEnum | str,
     docs: str,
     preserve_unknown: bool = False,
 ) -> property:
     """Create a property to access a single string value and convert it to an enum."""
-    _str_default = "" if default is None else default
-    prop = single_string_property(name, docs, default=_str_default)
+    prop = single_string_property(name, docs, default=default)
 
-    def fget(self: Component) -> StrEnum | str | None:
+    def fget(self: Component) -> StrEnum | str:
         """Get the value."""
         value = prop.fget(self)
-        if value == _str_default:
+        if value == default:
             return default
         try:
             return enum(str(value))
@@ -3016,6 +3015,49 @@ Example:
 )
 
 
+def _participants_fget(self: Component) -> list:
+    """All PARTICIPANT sub-components per :rfc:`9073#section-7.1`."""
+    from icalendar.cal.participant import Participant
+
+    return self._typed_subcomponents(Participant)
+
+
+def _locations_fget(self: Component) -> list:
+    """All VLOCATION sub-components per :rfc:`9073#section-7.2`."""
+    from icalendar.cal.location import Location
+
+    return self._typed_subcomponents(Location)
+
+
+def _resources_fget(self: Component) -> list:
+    """All VRESOURCE sub-components per :rfc:`9073#section-7.3`."""
+    from icalendar.cal.resource import Resource
+
+    return self._typed_subcomponents(Resource)
+
+
+participants_property = property(
+    _participants_fget,
+    doc="""All PARTICIPANT sub-components of this component per :rfc:`9073#section-7.1`.
+
+PARTICIPANT is a structured sub-component from :rfc:`9073` that carries
+scheduling metadata such as type, calendar address, and role. It differs from
+the ATTENDEE property (:attr:`attendees`), which is a flat RFC 5545 property
+carrying a calendar user address and scheduling parameters like PARTSTAT and
+RSVP. Use ATTENDEE for interoperability with RFC 5545 clients; use PARTICIPANT
+when the richer RFC 9073 structure is needed.
+""",
+)
+locations_property = property(
+    _locations_fget,
+    doc="All VLOCATION sub-components of this component per :rfc:`9073#section-7.2`.",
+)
+resources_property = property(
+    _resources_fget,
+    doc="All VRESOURCE sub-components of this component per :rfc:`9073#section-7.3`.",
+)
+
+
 __all__ = [
     "ATTACHMENTS_TYPE_SETTER",
     "ATTENDEE_TYPE_SETTER",
@@ -3049,6 +3091,9 @@ __all__ = [
     "images_property",
     "links_property",
     "location_property",
+    "locations_property",
+    "participants_property",
+    "resources_property",
     "multi_language_text_property",
     "multi_string_property",
     "organizer_property",

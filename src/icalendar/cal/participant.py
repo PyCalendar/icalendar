@@ -2,11 +2,15 @@
 
 from __future__ import annotations
 
+import uuid
 from typing import TYPE_CHECKING
 
 from icalendar.attr import (
     description_property,
+    locations_property,
+    resources_property,
     single_string_enum_property,
+    single_string_property,
     summary_property,
     uid_property,
 )
@@ -14,7 +18,7 @@ from icalendar.cal.component import Component
 from icalendar.enums import PARTICIPANT_TYPE
 
 if TYPE_CHECKING:
-    from icalendar.prop import vCalAddress
+    from icalendar.compatibility import Self
 
 
 class Participant(Component):
@@ -32,8 +36,7 @@ class Participant(Component):
         .. code-block:: pycon
 
             >>> from icalendar import Participant, PARTICIPANT_TYPE
-            >>> p = Participant()
-            >>> p.participant_type = PARTICIPANT_TYPE.ACTIVE
+            >>> p = Participant.new(participant_type=PARTICIPANT_TYPE.ACTIVE)
             >>> p.participant_type
             <PARTICIPANT_TYPE.ACTIVE: 'ACTIVE'>
     """
@@ -49,13 +52,12 @@ class Participant(Component):
     participant_type = single_string_enum_property(
         "PARTICIPANT-TYPE",
         PARTICIPANT_TYPE,
-        None,
+        "",
         """The type of participant per :rfc:`9073#section-6.2`.
 
         Returns a :class:`~icalendar.enums.PARTICIPANT_TYPE` member for
         IANA-registered values, a plain :class:`str` for unknown values,
-        or ``None`` when absent. icalendar does not enforce that this
-        property appears exactly once.
+        or the empty string when absent.
 
         IANA-registered values from :rfc:`9073#section-11.2.1`:
         ``ACTIVE``, ``INACTIVE``, ``SPONSOR``, ``CONTACT``,
@@ -65,32 +67,52 @@ class Participant(Component):
         preserve_unknown=True,
     )
 
-    @property
-    def calendar_address(self) -> vCalAddress | None:
+    calendar_address = single_string_property(
+        "CALENDAR-ADDRESS",
         """The scheduling address for this participant per :rfc:`9073#section-6.4`.
 
-        Returns a :class:`~icalendar.prop.cal_address.vCalAddress` instance
-        or ``None`` when no CALENDAR-ADDRESS property is present.
-        """
-        return self.get("CALENDAR-ADDRESS")
+        Returns:
+            The value as a :class:`~icalendar.prop.cal_address.vCalAddress` instance,
+            or the empty string when absent.
+        """,
+    )
 
     uid = uid_property
     summary = summary_property
     description = description_property
 
-    @property
-    def locations(self) -> list:
-        """All VLOCATION sub-components of this participant per :rfc:`9073#section-7.2`."""
-        from icalendar.cal.location import Location
+    @classmethod
+    def new(
+        cls,
+        /,
+        calendar_address: str | None = None,
+        description: str | None = None,
+        participant_type: PARTICIPANT_TYPE | str | None = None,
+        summary: str | None = None,
+        uid: str | uuid.UUID | None = None,
+    ) -> Self:
+        """Create a new PARTICIPANT component.
 
-        return self._typed_subcomponents(Location)
+        Parameters:
+            calendar_address: The :attr:`calendar_address` of the participant.
+            description: The :attr:`description` of the participant.
+            participant_type: The :attr:`participant_type` of the participant.
+            summary: The :attr:`summary` of the participant.
+            uid: The :attr:`uid` of the participant. Generated automatically when not given.
 
-    @property
-    def resources(self) -> list:
-        """All VRESOURCE sub-components of this participant per :rfc:`9073#section-7.3`."""
-        from icalendar.cal.resource import Resource
+        Returns:
+            :class:`Participant`
+        """
+        participant: Self = super().new()
+        participant.uid = uid if uid is not None else uuid.uuid4()
+        participant.calendar_address = calendar_address
+        participant.description = description
+        participant.participant_type = participant_type
+        participant.summary = summary
+        return participant
 
-        return self._typed_subcomponents(Resource)
+    locations = locations_property
+    resources = resources_property
 
 
 __all__ = ["Participant"]

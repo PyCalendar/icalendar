@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import uuid
 from typing import TYPE_CHECKING
 
 from icalendar.attr import (
@@ -14,6 +15,7 @@ from icalendar.cal.component import Component
 from icalendar.enums import RESOURCE_TYPE
 
 if TYPE_CHECKING:
+    from icalendar.compatibility import Self
     from icalendar.prop import vGeo
 
 
@@ -33,9 +35,7 @@ class Resource(Component):
         .. code-block:: pycon
 
             >>> from icalendar import Resource, RESOURCE_TYPE
-            >>> res = Resource()
-            >>> res.resource_name = "Projector"
-            >>> res.resource_type = RESOURCE_TYPE.PROJECTOR
+            >>> res = Resource.new(resource_name="Projector", resource_type=RESOURCE_TYPE.PROJECTOR)
             >>> res.resource_type
             <RESOURCE_TYPE.PROJECTOR: 'PROJECTOR'>
     """
@@ -60,7 +60,7 @@ class Resource(Component):
     resource_type = single_string_enum_property(
         "RESOURCE-TYPE",
         RESOURCE_TYPE,
-        None,
+        "",
         """The type of resource per :rfc:`9073#section-6.3`.
 
         IANA-registered values are defined in :rfc:`9073#section-11.2.2`:
@@ -70,7 +70,7 @@ class Resource(Component):
         Returns:
             A :class:`~icalendar.enums.RESOURCE_TYPE` member for
             IANA-registered values, a plain :class:`str` for unknown values, or
-            ``None`` when absent.
+            the empty string when absent.
 
         """,
         preserve_unknown=True,
@@ -85,6 +85,33 @@ class Resource(Component):
             no GEO property is set.
         """
         return self.get("GEO")
+
+    @classmethod
+    def new(
+        cls,
+        /,
+        description: str | None = None,
+        resource_name: str | None = None,
+        resource_type: RESOURCE_TYPE | str | None = None,
+        uid: str | uuid.UUID | None = None,
+    ) -> Self:
+        """Create a new VRESOURCE component.
+
+        Parameters:
+            description: The :attr:`description` of the resource.
+            resource_name: The :attr:`resource_name` of the resource.
+            resource_type: The :attr:`resource_type` of the resource.
+            uid: The :attr:`uid` of the resource. Generated automatically when not given.
+
+        Returns:
+            :class:`Resource`
+        """
+        resource: Self = super().new()
+        resource.uid = uid if uid is not None else uuid.uuid4()
+        resource.description = description
+        resource.resource_name = resource_name
+        resource.resource_type = resource_type
+        return resource
 
 
 __all__ = ["Resource"]
