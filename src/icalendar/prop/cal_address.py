@@ -13,40 +13,38 @@ from icalendar.parser_tools import DEFAULT_ENCODING, to_unicode
 
 
 class vCalAddress(str):
-    r"""Calendar User Address
+    r"""Calendar User Address per :rfc:`5545#section-3.3.3`.
 
-    Value Name:
-        CAL-ADDRESS
+    The value type CAL-ADDRESS is used to identify properties that contain a
+    calendar user address.
 
-    Purpose:
-        This value type is used to identify properties that contain a
-        calendar user address.
+    The value is a URI as defined by :rfc:`3986` or any other IANA-registered
+    form for a URI. Although :rfc:`2368` defines that when used to address an
+    email address for a calendar user, the value must be a mailto URI,
+    icalendar does not enforce this nor does it validate whether it's a valid
+    email address.
 
-    Description:
-        The value is a URI as defined by [RFC3986] or any other
-        IANA-registered form for a URI.  When used to address an Internet
-        email transport address for a calendar user, the value MUST be a
-        mailto URI, as defined by [RFC2368].
+    Examples:
 
-    Example:
-        ``mailto:`` is in front of the address.
+        ``mailto:`` precedes the email address.
 
-        .. code-block:: ics
+        ..  code-block:: ics
 
             mailto:jane_doe@example.com
 
-        Parsing:
+        Parse a CAL-ADDRESS into a :class:`vCalAddress` from
+        an iCalendar string:
 
-        .. code-block:: pycon
+        ..  code-block:: pycon
 
             >>> from icalendar import vCalAddress
             >>> cal_address = vCalAddress.from_ical('mailto:jane_doe@example.com')
             >>> cal_address
             vCalAddress('mailto:jane_doe@example.com')
 
-        Encoding:
+        Decode a :class:`vCalAddress` and display the result:
 
-        .. code-block:: pycon
+        ..  code-block:: pycon
 
             >>> from icalendar import vCalAddress, Event
             >>> event = Event()
