@@ -56,7 +56,6 @@ KNOWN_BAD_HEADINGS = {
     "RELTYPE",
     "ROLE",
     "TRANSP",
-    "Todo",
     "VALUE",
     "vCalAddress",
     "vDate",
