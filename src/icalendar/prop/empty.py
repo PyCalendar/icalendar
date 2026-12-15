@@ -32,7 +32,10 @@ class vEmpty(vUnknown):
     Properties containing :class:`vEmpty` are invalid.
     However, they will be serialized correctly, repairing the calendar.
 
-    Examples:
+    Parameters:
+        params: The parameters to store.
+
+    Example:
 
         .. code-block:: pycon
 
