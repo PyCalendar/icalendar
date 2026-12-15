@@ -4,9 +4,14 @@ It may be amended as needed.
 ``KNOWN_BAD_HEADINGS`` is a set of known bad headings.
 As docstrings are fixed, their headings may be removed from this set.
 See https://github.com/PyCalendar/icalendar/issues/1481
+
+Additionally, ensure all classes have no docstrings in their ``__init__`` or ``__new__methods``.
+https://github.com/collective/icalendar/issues/1620
 """
 
+import importlib
 import inspect
+import pkgutil
 import re
 
 import pytest
@@ -232,3 +237,64 @@ def test_docstring_has_examples_section(obj):
         pytest.xfail(
             f"'{obj.__module__}.{obj.__qualname__}' has a summary and description but lacks an Example section."
         )
+
+
+def get_classes_in_package(package):
+    """Return a set of classes in the given package, excluding tests."""
+    classes = set()
+    for info in pkgutil.walk_packages(package.__path__, package.__name__ + "."):
+        if ".tests" in info.name:
+            continue
+        module = importlib.import_module(info.name)
+        for name, cls in inspect.getmembers(module, inspect.isclass):
+            if cls.__module__ == module.__name__:
+                classes.add(cls)
+    return list(classes)
+
+
+def get_class_init_new_with_docstrings():
+    """Return a list of fully qualified class names where its method is named either
+    ``__init__`` or ``__new__`` and has a docstring.
+    """
+    docs = []
+    for cls in get_classes_in_package(icalendar):
+        for name in ("__init__", "__new__"):
+            method = cls.__dict__.get(name)
+            if isinstance(method, staticmethod):
+                method = method.__func__
+            code = getattr(method, "__code__", None)
+            if code is None or code.co_filename != inspect.getsourcefile(cls):
+                # The docstring is not defined in the source file, but Python
+                # generates it dynamically, such as __new__ for the icalendar
+                # classes that inherit from NamedTuple.
+                continue
+            if method.__doc__:
+                docs.append(f"{cls.__module__}.{cls.__qualname__}.{name}")
+    return docs
+
+
+def test_init_or_new_has_no_docstring():
+    """Ensure all classes have no docstrings in their ``__init__`` or ``__new__`` methods."""
+    assert not get_class_init_new_with_docstrings()
+
+
+def test_classes_in_package():
+    """Ensure at least a few specific classes are collected, except those in the ``tests`` module."""
+    classes = {cls.__name__ for cls in get_classes_in_package(icalendar)}
+    assert {"Calendar", "Event", "Timezone", "Alarm", "Journal"} <= classes
+
+
+@pytest.mark.parametrize("name", ["__init__", "__new__"])
+def test_init_or_new_has_docstring(name, monkeypatch):
+    """Monkeypatch a docstring into the ``__init__`` and ``__new__`` methods of a class
+    and fail.
+    """
+    def docstring(*args, **kwargs):
+        """I'm a little docstring, short and stout."""
+
+    # Inject a docstring into the class's __init__ or __new__ method.
+    docstring.__code__ = docstring.__code__.replace(
+        co_filename=inspect.getsourcefile(icalendar.alarms.Alarms)
+    )
+    monkeypatch.setattr(icalendar.alarms.Alarms, name, docstring)
+    assert f"icalendar.alarms.Alarms.{name}" in get_class_init_new_with_docstrings()
