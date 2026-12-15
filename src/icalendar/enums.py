@@ -371,6 +371,20 @@ class RELTYPE(StrEnum):
     CONCEPT = "CONCEPT"
 
 
+class PROXIMITY(StrEnum):
+    """Enum for PROXIMITY on an :class:`~icalendar.cal.alarm.Alarm`.
+
+    Description:
+        Values are defined by :rfc:`9074#section-8.1` and indicate whether
+        the alarm is triggered when entering or leaving a location.
+    """
+
+    ARRIVE = "ARRIVE"
+    DEPART = "DEPART"
+    CONNECT = "CONNECT"
+    DISCONNECT = "DISCONNECT"
+
+
 class RANGE(StrEnum):
     """Enum for RANGE from :rfc:`5545`.
 
@@ -590,6 +604,7 @@ __all__ = [
     "CUTYPE",
     "FBTYPE",
     "PARTSTAT",
+    "PROXIMITY",
     "RANGE",
     "RELATED",
     "RELTYPE",
