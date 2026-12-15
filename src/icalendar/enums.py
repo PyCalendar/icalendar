@@ -374,9 +374,8 @@ class RELTYPE(StrEnum):
 class PROXIMITY(StrEnum):
     """Enum for PROXIMITY on an :class:`~icalendar.cal.alarm.Alarm`.
 
-    Description:
-        Values are defined by :rfc:`9074#section-8.1` and indicate whether
-        the alarm is triggered when entering or leaving a location.
+    Values are defined by :rfc:`9074#section-8.1` and indicate whether
+    the alarm is triggered when entering or leaving a location.
     """
 
     ARRIVE = "ARRIVE"
