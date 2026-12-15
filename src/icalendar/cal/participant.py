@@ -25,11 +25,14 @@ class Participant(Component):
     """A PARTICIPANT calendar component from :rfc:`9073#section-7.1`.
 
     This component provides structured participant information for a calendar
-    component. It may appear inside :class:`~icalendar.cal.event.Event`,
-    :class:`~icalendar.cal.free_busy.FreeBusy`,
-    :class:`~icalendar.cal.journal.Journal`, or
-    :class:`~icalendar.cal.todo.Todo` per :rfc:`9074#section-8`. Multiple
-    instances are allowed.
+    component. It may appear as follows per :rfc:`9073#section-7.1`.
+
+    -   :attr:`Event.participants <icalendar.cal.event.Event.participants>`
+    -   :attr:`FreeBusy.participants <icalendar.cal.free_busy.FreeBusy.participants>`
+    -   :attr:`Journal.participants <icalendar.cal.journal.Journal.participants>`
+    -   :attr:`Todo.participants <icalendar.cal.todo.Todo.participants>`
+
+    Multiple instances are allowed.
 
     Example:
 
@@ -59,10 +62,10 @@ class Participant(Component):
         IANA-registered values, a plain :class:`str` for unknown values,
         or the empty string when absent.
 
-        IANA-registered values from :rfc:`9073#section-11.2.1`:
-        ``ACTIVE``, ``INACTIVE``, ``SPONSOR``, ``CONTACT``,
-        ``BOOKING-CONTACT``, ``EMERGENCY-CONTACT``, ``PUBLICITY-CONTACT``,
-        ``PLANNER-CONTACT``, ``PERFORMER``, ``SPEAKER``.
+        The IANA-registered values from :rfc:`9073#section-11.2.1` are
+        ACTIVE, INACTIVE, SPONSOR, CONTACT, BOOKING-CONTACT,
+        EMERGENCY-CONTACT, PUBLICITY-CONTACT, PLANNER-CONTACT,
+        PERFORMER, SPEAKER.
         """,
         preserve_unknown=True,
     )

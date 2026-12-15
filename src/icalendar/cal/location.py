@@ -7,6 +7,7 @@ from typing import TYPE_CHECKING
 
 from icalendar.attr import (
     description_property,
+    multi_language_text_property,
     single_string_property,
     uid_property,
 )
@@ -42,15 +43,19 @@ class Location(Component):
     """
 
     name = "VLOCATION"
-    singletons = ("NAME", "DESCRIPTION", "GEO", "LOCATION-TYPE", "UID")
+    singletons = ("DESCRIPTION", "GEO", "LOCATION-TYPE", "UID")
 
-    location_name = single_string_property(
+    location_name = multi_language_text_property(
         "NAME",
+        None,
         """The display name of this location per :rfc:`7986#section-5.1`.
 
+        NAME may appear multiple times with different ``LANGUAGE`` parameters.
+        This accessor returns the value without a language tag, or the first
+        value when all have language tags.
+
         Returns:
-            The value of the NAME property when set, or the empty string when
-            no NAME property is set.
+            The value of the NAME property when set, or ``None`` when absent.
         """,
     )
 

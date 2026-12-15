@@ -3016,21 +3016,30 @@ Example:
 
 
 def _participants_fget(self: Component) -> list:
-    """All PARTICIPANT sub-components per :rfc:`9073#section-7.1`."""
+    """All PARTICIPANT sub-components per :rfc:`9073#section-7.1`.
+
+    :meta private:
+    """
     from icalendar.cal.participant import Participant
 
     return self._typed_subcomponents(Participant)
 
 
 def _locations_fget(self: Component) -> list:
-    """All VLOCATION sub-components per :rfc:`9073#section-7.2`."""
+    """All VLOCATION sub-components per :rfc:`9073#section-7.2`.
+
+    :meta private:
+    """
     from icalendar.cal.location import Location
 
     return self._typed_subcomponents(Location)
 
 
 def _resources_fget(self: Component) -> list:
-    """All VRESOURCE sub-components per :rfc:`9073#section-7.3`."""
+    """All VRESOURCE sub-components per :rfc:`9073#section-7.3`.
+
+    :meta private:
+    """
     from icalendar.cal.resource import Resource
 
     return self._typed_subcomponents(Resource)
@@ -3042,10 +3051,19 @@ participants_property = property(
 
 PARTICIPANT is a structured sub-component from :rfc:`9073` that carries
 scheduling metadata such as type, calendar address, and role. It differs from
-the ATTENDEE property (:attr:`attendees`), which is a flat RFC 5545 property
+the ATTENDEE property (:attr:`attendees`), which is a flat :rfc:`5545` property
 carrying a calendar user address and scheduling parameters like PARTSTAT and
-RSVP. Use ATTENDEE for interoperability with RFC 5545 clients; use PARTICIPANT
-when the richer RFC 9073 structure is needed.
+RSVP. As guidance:
+
+-   Use ATTENDEE for interoperability with :rfc:`5545` clients
+-   Use PARTICIPANT when the richer :rfc:`9073` structure is needed.
+
+The PARTICIPANT property may appear as a sub-component as follows.
+
+-   :attr:`Event.participants <icalendar.cal.event.Event.participants>`
+-   :attr:`FreeBusy.participants <icalendar.cal.free_busy.FreeBusy.participants>`
+-   :attr:`Journal.participants <icalendar.cal.journal.Journal.participants>`
+-   :attr:`Todo.participants <icalendar.cal.todo.Todo.participants>`
 """,
 )
 locations_property = property(
