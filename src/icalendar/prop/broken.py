@@ -44,6 +44,19 @@ class vBroken(vText):
         self.parse_error = parse_error
         return self
 
+    @property
+    def ical_value(self) -> str:
+        """This property is broken and has no valid value.
+
+        Raises:
+            BrokenCalendarProperty: Always.
+        """
+        raise BrokenCalendarProperty(
+            f"Cannot access {'ical_value'!r} on broken property "
+            f"{self.property_name!r} (expected {self.expected_type!r}): "
+            f"{self.parse_error}"
+        ) from self.parse_error
+
     def __getattr__(self, name: str):
         """Raise BrokenCalendarProperty for attribute access.
 

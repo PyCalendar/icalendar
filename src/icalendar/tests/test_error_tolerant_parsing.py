@@ -240,6 +240,16 @@ def test_vbroken_getattr_raises_broken_calendar_property(broken):
     assert "vDDDTypes" in str(exc_info.value)
 
 
+def test_vbroken_ical_value_raises_broken_calendar_property(broken):
+    """Verify accessing ical_value raises BrokenCalendarProperty."""
+    with pytest.raises(BrokenCalendarProperty) as exc_info:
+        broken.ical_value
+
+    assert exc_info.value.__cause__ is broken.parse_error
+    assert "DTSTART" in str(exc_info.value)
+    assert "vDDDTypes" in str(exc_info.value)
+
+
 def test_vbroken_getattr_preserves_existing_attributes(broken):
     """Verify normal attributes still work on vBroken."""
     assert broken.property_name == "DTSTART"
