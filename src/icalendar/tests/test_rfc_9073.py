@@ -86,7 +86,10 @@ def test_event_resources_accessor(events):
     """Event.resources returns typed Resource instances per :rfc:`9073#section-7.3`."""
     event = events.rfc_9073_vresource
     assert len(event.resources) == 1
-    assert isinstance(event.resources[0], Resource)
+    res = event.resources[0]
+    assert isinstance(res, Resource)
+    assert "Projector" in res.resource_name
+    assert res.resource_type == RESOURCE_TYPE.PROJECTOR
 
 
 def test_participant_type_accessor(events):
