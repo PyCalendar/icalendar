@@ -6,9 +6,20 @@ from icalendar.parser_tools import DEFAULT_ENCODING, ICAL_TYPE, to_unicode
 
 
 class vInline(str):
-    """This is an especially dumb class that just holds raw unparsed text and
+    """Inline encoding per :rfc:`5545#section-3.2.7`.
+
+    This is an especially dumb class that just holds raw unparsed text and
     has parameters. Conversion of inline values are handled by the Component
     class, so no further processing is needed.
+
+    Parameters:
+        value: Required. The inline value to store.
+        encoding: The encoding to use. Defaults to :const:`~icalendar.parser_tools.DEFAULT_ENCODING`.
+        params: Parameters to store.
+        **kwargs: Keyword arguments to store.
+
+    Raises:
+        ValueError: If the inline value contains CR or LF characters.
     """
 
     params: Parameters
