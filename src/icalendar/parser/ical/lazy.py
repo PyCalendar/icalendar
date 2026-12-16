@@ -6,7 +6,7 @@ from typing import TYPE_CHECKING, ClassVar
 
 from icalendar.parser.content_line import Contentline
 
-from .component import ComponentIcalParser
+from .component import _BOUNDARY_START, ComponentIcalParser, _component_boundary
 
 if TYPE_CHECKING:
     from icalendar.cal.component import Component
@@ -54,19 +54,24 @@ class LazyCalendarIcalParser(ComponentIcalParser):
                 The upper case name of the component, for example, ``"VEVENT"``.
         """
         content_lines = [Contentline(f"BEGIN:{component_name}")]
+        # A name that is not a token is rejected once the component is parsed.
+        # Match the boundary on the trimmed name, as before, so the matching
+        # ``END`` line is still found and that error is the one reported.
+        name = component_name.strip()
         # components with the same name can be nested
         depth = 1
         for line in self._content_lines_iterator:
             content_lines.append(line)
-            if (
-                line[:6].upper() == "BEGIN:"
-                and line[6:].strip().upper() == component_name
-            ):
+            # A ``BEGIN`` or an ``END`` line starts with its own name, so one
+            # character rules out any other line before it is split into parts.
+            if line[:1] not in _BOUNDARY_START:
+                continue
+            boundary = _component_boundary(line)
+            if boundary is None or boundary[1].strip() != name:
+                continue
+            if boundary[0] == "BEGIN":
                 depth += 1
-            elif (
-                line[:4].upper() == "END:"
-                and line[4:].strip().upper() == component_name.strip()
-            ):
+            else:
                 depth -= 1
                 if depth == 0:
                     break
