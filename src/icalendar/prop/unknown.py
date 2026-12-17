@@ -56,6 +56,9 @@ class vUnknown(str):
             :data:`~icalendar.parser_tools.DEFAULT_ENCODING`.
         params: Parameters of the property.
 
+    Returns:
+        A new :class:`vUnknown` instance.
+
     See also:
 
         :rfc:`7265#section-5.1`
