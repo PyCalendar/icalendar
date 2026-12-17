@@ -13,10 +13,10 @@ class vInline(str):
     class, so no further processing is needed.
 
     Parameters:
-        value: Required. The inline value to store.
+        value: Required. The inline value for the property.
         encoding: The encoding to use. Defaults to :const:`~icalendar.parser_tools.DEFAULT_ENCODING`.
-        params: Parameters to store.
-        **kwargs: Keyword arguments to store.
+        params: Parameters for the property.
+        **kwargs: Keyword arguments for the property.
 
     Returns:
         A new :class:`vInline` instance.

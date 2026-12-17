@@ -43,8 +43,8 @@ class vFloat(float):
 
     Parameters:
         *args: Required. Arguments to convert to float.
-        params: Parameters to convert to float.
-        **kwargs: Keyword arguments to convert to float.
+        params: Parameters for the property.
+        **kwargs: Keyword arguments for the property.
 
     Returns:
         A new :class:`vFloat` instance.

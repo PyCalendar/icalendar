@@ -28,7 +28,7 @@ class vCalAddress(str):
         value: Required. The content line value.
         encoding: The encoding to use when decoding the value. Defaults to
             :const:`~icalendar.parser_tools.DEFAULT_ENCODING`.
-        params: Parameters to add to the :class:`vCalAddress`.
+        params: Parameters for the property.
 
     Returns:
         A new :class:`vCalAddress` instance.

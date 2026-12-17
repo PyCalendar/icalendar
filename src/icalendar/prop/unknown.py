@@ -52,9 +52,9 @@ class vUnknown(str):
 
     Parameters:
         value: Required. The value of the unknown property.
-        encoding: The encoding of the value. Default is
+        encoding: The encoding of the value. Defaults to
             :data:`~icalendar.parser_tools.DEFAULT_ENCODING`.
-        params: The parameters of the property.
+        params: Parameters of the property.
 
     See also:
 

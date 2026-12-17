@@ -90,10 +90,10 @@ class vText(str):
         Remove CONTROL characters other than HTAB.
 
     Parameters:
-        value: Required. The value to store.
+        value: Required. The value of the property.
         encoding: The encoding to use when decoding the value. Defaults to
             :const:`~icalendar.parser_tools.DEFAULT_ENCODING`.
-        params: The parameters to store.
+        params: Parameters for the property.
 
     Returns:
         A new :class:`vText` instance.

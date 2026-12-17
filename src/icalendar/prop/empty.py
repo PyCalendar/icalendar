@@ -33,7 +33,7 @@ class vEmpty(vUnknown):
     However, they will be serialized correctly, repairing the calendar.
 
     Parameters:
-        params: The parameters to store.
+        params: Parameters for the property.
 
     Returns:
         A new :class:`vEmpty` instance.
