@@ -75,7 +75,11 @@ class vXml(vText):
             Bytes are decoded with the encoding of their XML declaration.
             An element adapter keeps its path in the xCal document.
         encoding: The encoding of bytes without an XML declaration.
-        params: Optional parameter dictionary for the property.
+            Defaults to :const:`~icalendar.parser_tools.DEFAULT_ENCODING`.
+        params: Parameter dictionary for the property.
+
+    Returns:
+        A new :class:`vXml` instance.
 
     Examples:
         Add XML to an event and get the XML element.
