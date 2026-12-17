@@ -16,8 +16,7 @@ class vBoolean(int):
 
     Converts between iCalendar BOOLEAN value types and Python boolean values.
     Conforming with :rfc:`5545#section-3.3.2`, iCalendar BOOLEAN values are
-    represented as TRUE or FALSE. Values parsed from iCalendar text are case
-    insensitive.
+    represented as TRUE or FALSE. Values parsed from iCalendar text are case-insensitive.
 
     Parameters:
         args: Positional parameters forwarded to :class:`int`, such as
