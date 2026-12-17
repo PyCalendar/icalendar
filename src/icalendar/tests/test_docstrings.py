@@ -245,7 +245,7 @@ def get_classes_in_package(package):
         if ".tests" in info.name:
             continue
         module = importlib.import_module(info.name)
-        for name, cls in inspect.getmembers(module, inspect.isclass):
+        for _name, cls in inspect.getmembers(module, inspect.isclass):
             if cls.__module__ == module.__name__:
                 classes.add(cls)
     return list(classes)
@@ -288,6 +288,7 @@ def test_init_or_new_has_docstring(name, monkeypatch):
     """Monkeypatch a docstring into the ``__init__`` and ``__new__`` methods of a class
     and fail.
     """
+
     def docstring(*args, **kwargs):
         """I'm a little docstring, short and stout."""
 
