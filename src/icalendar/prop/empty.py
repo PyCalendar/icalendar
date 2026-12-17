@@ -35,6 +35,9 @@ class vEmpty(vUnknown):
     Parameters:
         params: The parameters to store.
 
+    Returns:
+        A new :class:`vEmpty` instance.
+
     Example:
 
         .. code-block:: pycon

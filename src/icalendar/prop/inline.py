@@ -18,6 +18,9 @@ class vInline(str):
         params: Parameters to store.
         **kwargs: Keyword arguments to store.
 
+    Returns:
+        A new :class:`vInline` instance.
+
     Raises:
         ValueError: If the inline value contains CR or LF characters.
     """

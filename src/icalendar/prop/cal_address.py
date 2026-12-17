@@ -30,6 +30,9 @@ class vCalAddress(str):
             :const:`~icalendar.parser_tools.DEFAULT_ENCODING`.
         params: Parameters to add to the :class:`vCalAddress`.
 
+    Returns:
+        A new :class:`vCalAddress` instance.
+
     Examples:
 
         ``mailto:`` precedes the email address.

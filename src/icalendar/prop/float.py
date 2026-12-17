@@ -46,6 +46,9 @@ class vFloat(float):
         params: Parameters to convert to float.
         **kwargs: Keyword arguments to convert to float.
 
+    Returns:
+        A new :class:`vFloat` instance.
+
     Example:
 
         ..  code-block:: pycon
