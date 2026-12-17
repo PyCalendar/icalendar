@@ -24,6 +24,12 @@ class vCalAddress(str):
     icalendar does not enforce this nor does it validate whether it's a valid
     email address.
 
+    Parameters:
+        value: Required. The content line value.
+        encoding: The encoding to use when decoding the value. Defaults to
+            :const:`~icalendar.parser_tools.DEFAULT_ENCODING`.
+        params: Parameters to add to the :class:`vCalAddress`.
+
     Examples:
 
         ``mailto:`` precedes the email address.
@@ -42,7 +48,10 @@ class vCalAddress(str):
             >>> cal_address
             vCalAddress('mailto:jane_doe@example.com')
 
-        Decode a :class:`vCalAddress` and display the result:
+        Create an event and a :class:`vCalAddress`,
+        add a parameter to the latter,
+        assign the property to the event as its organizer,
+        and finally decode and display the result:
 
         ..  code-block:: pycon
 
