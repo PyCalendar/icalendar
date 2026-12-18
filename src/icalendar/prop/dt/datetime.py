@@ -123,7 +123,7 @@ class vDatetime(TimeBase):
         """Create a datetime from the RFC string.
 
         Parameters:
-            ical (str | bytes): Required. The iCalendar DATE-TIME value to parse.
+            ical: Required. The iCalendar DATE-TIME value as ``str`` or ``bytes``.
             timezone (str | datetime.tzinfo | None): The time zone name or object
                 used to localize the result. If ``None``, a trailing ``Z`` selects
                 UTC and other values remain floating.

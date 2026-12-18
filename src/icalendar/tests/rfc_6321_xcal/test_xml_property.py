@@ -789,3 +789,22 @@ def test_xml_property_is_removed(empty):
     event.XML = XML
     event.XML = empty
     assert "XML" not in event
+
+
+def test_vxml_bytes_property():
+    """vXml exposes a bytes property returning the UTF-8 bytes representation."""
+    raw_xml = '<test xmlns="http://example.com/ns">content with unicode: \u20ac</test>'
+    v = vXml(raw_xml)
+    assert isinstance(v.bytes, bytes)
+    assert v.bytes == raw_xml.encode("utf-8")
+
+
+def test_vxml_and_vbinary_bytes_interface_consistency():
+    """vXml and vBinary both provide a .bytes property holding raw binary data."""
+    raw_bytes = b'<custom xmlns="http://example.org">binary payload</custom>'
+    v_bin = vBinary(raw_bytes)
+    v_xml = vXml(raw_bytes.decode("utf-8"))
+
+    assert isinstance(v_bin.bytes, bytes)
+    assert isinstance(v_xml.bytes, bytes)
+    assert v_bin.bytes == v_xml.bytes == raw_bytes
