@@ -7,8 +7,10 @@ from typing import TYPE_CHECKING
 
 from icalendar.attr import (
     description_property,
+    geo_property,
+    multi_language_text_property,
     single_string_enum_property,
-    single_string_property,
+    styled_descriptions_property,
     uid_property,
 )
 from icalendar.cal.component import Component
@@ -16,7 +18,6 @@ from icalendar.enums import RESOURCE_TYPE
 
 if TYPE_CHECKING:
     from icalendar.compatibility import Self
-    from icalendar.prop import vGeo
 
 
 class Resource(Component):
@@ -27,7 +28,7 @@ class Resource(Component):
     :class:`~icalendar.cal.free_busy.FreeBusy`,
     :class:`~icalendar.cal.journal.Journal`,
     :class:`~icalendar.cal.participant.Participant`, or
-    :class:`~icalendar.cal.todo.Todo` per :rfc:`9074#section-8`. Multiple
+    :class:`~icalendar.cal.todo.Todo` per :rfc:`9073#section-7.3`. Multiple
     instances are allowed.
 
     Example:
@@ -41,15 +42,20 @@ class Resource(Component):
     """
 
     name = "VRESOURCE"
-    singletons = ("NAME", "DESCRIPTION", "GEO", "RESOURCE-TYPE", "UID")
+    singletons = ("DESCRIPTION", "GEO", "RESOURCE-TYPE", "UID")
+    multiple = ("NAME",)
 
-    resource_name = single_string_property(
+    resource_name = multi_language_text_property(
         "NAME",
+        None,
         """The display name of this resource per :rfc:`7986#section-5.1`.
 
+        NAME may appear multiple times with different ``LANGUAGE`` parameters.
+        This accessor returns the value without a language tag, or the first
+        value when all have language tags.
+
         Returns:
-            The value of the NAME property when set, or the empty string when
-            no NAME property is set.
+            The value of the NAME property when set, or ``None`` when absent.
         """,
     )
 
@@ -76,15 +82,8 @@ class Resource(Component):
         preserve_unknown=True,
     )
 
-    @property
-    def geo(self) -> vGeo | None:
-        """The geographic position of this resource per :rfc:`5545#section-3.8.1.6`.
-
-        Returns:
-            A :class:`~icalendar.prop.geo.vGeo` instance, or ``None`` when
-            no GEO property is set.
-        """
-        return self.get("GEO")
+    geo = geo_property
+    styled_descriptions = styled_descriptions_property
 
     @classmethod
     def new(

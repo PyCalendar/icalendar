@@ -48,6 +48,7 @@ from icalendar.attr import (
     set_end_with_locking,
     set_start_with_locking,
     status_property,
+    styled_descriptions_property,
     summary_property,
     transparency_property,
     uid_property,
@@ -452,6 +453,7 @@ class Event(Component):
     uid = uid_property
     summary = summary_property
     description = description_property
+    styled_descriptions = styled_descriptions_property
     classification = class_property
     url = url_property
     organizer = organizer_property

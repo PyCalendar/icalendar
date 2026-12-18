@@ -6,11 +6,12 @@ import uuid
 from typing import TYPE_CHECKING
 
 from icalendar.attr import (
+    calendar_address_property,
     description_property,
     locations_property,
     resources_property,
     single_string_enum_property,
-    single_string_property,
+    styled_descriptions_property,
     summary_property,
     uid_property,
 )
@@ -34,6 +35,10 @@ class Participant(Component):
 
     Multiple instances are allowed.
 
+    Per :rfc:`9073#section-7.1`, ``UID`` and ``PARTICIPANT-TYPE`` are required
+    properties. icalendar does not enforce required properties at parse or
+    creation time, consistent with how other components behave.
+
     Example:
 
         .. code-block:: pycon
@@ -46,12 +51,21 @@ class Participant(Component):
 
     name = "PARTICIPANT"
     singletons = (
-        "PARTICIPANT-TYPE",
         "CALENDAR-ADDRESS",
+        "CREATED",
         "DESCRIPTION",
+        "GEO",
+        "LAST-MODIFIED",
+        "PARTICIPANT-TYPE",
+        "PRIORITY",
+        "STATUS",
         "SUMMARY",
         "UID",
+        "URL",
     )
+    locations = locations_property
+    resources = resources_property
+
     participant_type = single_string_enum_property(
         "PARTICIPANT-TYPE",
         PARTICIPANT_TYPE,
@@ -60,29 +74,18 @@ class Participant(Component):
 
         Returns a :class:`~icalendar.enums.PARTICIPANT_TYPE` member for
         IANA-registered values, a plain :class:`str` for unknown values,
-        or the empty string when absent.
-
-        The IANA-registered values from :rfc:`9073#section-11.2.1` are
-        ACTIVE, INACTIVE, SPONSOR, CONTACT, BOOKING-CONTACT,
-        EMERGENCY-CONTACT, PUBLICITY-CONTACT, PLANNER-CONTACT,
-        PERFORMER, SPEAKER.
+        or the empty string when absent. See :class:`~icalendar.enums.PARTICIPANT_TYPE`
+        for the registered values.
         """,
         preserve_unknown=True,
     )
 
-    calendar_address = single_string_property(
-        "CALENDAR-ADDRESS",
-        """The scheduling address for this participant per :rfc:`9073#section-6.4`.
-
-        Returns:
-            The value as a :class:`~icalendar.prop.cal_address.vCalAddress` instance,
-            or the empty string when absent.
-        """,
-    )
+    calendar_address = calendar_address_property
 
     uid = uid_property
     summary = summary_property
     description = description_property
+    styled_descriptions = styled_descriptions_property
 
     @classmethod
     def new(
@@ -113,9 +116,6 @@ class Participant(Component):
         participant.participant_type = participant_type
         participant.summary = summary
         return participant
-
-    locations = locations_property
-    resources = resources_property
 
 
 __all__ = ["Participant"]

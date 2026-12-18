@@ -17,6 +17,7 @@ from icalendar.attr import (
     organizer_property,
     participants_property,
     resources_property,
+    styled_descriptions_property,
     uid_property,
     url_property,
 )
@@ -188,6 +189,7 @@ class FreeBusy(Component):
     participants = participants_property
     locations = locations_property
     resources = resources_property
+    styled_descriptions = styled_descriptions_property
 
     @classmethod
     def example(cls, name: str = "example") -> FreeBusy:

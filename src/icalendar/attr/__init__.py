@@ -34,6 +34,9 @@ if TYPE_CHECKING:
 
     from icalendar.cal import Component
     from icalendar.cal.event import Event
+    from icalendar.cal.location import Location
+    from icalendar.cal.participant import Participant
+    from icalendar.cal.resource import Resource
     from icalendar.cal.todo import Todo
 
 
@@ -3015,7 +3018,146 @@ Example:
 )
 
 
-def _participants_fget(self: Component) -> list:
+def _get_calendar_address(self: Component) -> vCalAddress | None:
+    """CALENDAR-ADDRESS defines the scheduling address for a PARTICIPANT.
+
+    :meta private:
+
+    Per :rfc:`9073#section-6.4`, this is used to link a PARTICIPANT
+    to a calendar user address for scheduling purposes.
+    """
+    return self.get("CALENDAR-ADDRESS")
+
+
+def _set_calendar_address(self: Component, value: vCalAddress | str | None) -> None:
+    """:meta private:"""
+    _del_calendar_address(self)
+    if value is not None:
+        self.add("CALENDAR-ADDRESS", value)
+
+
+def _del_calendar_address(self: Component) -> None:
+    """:meta private:"""
+    self.pop("CALENDAR-ADDRESS")
+
+
+calendar_address_property = property(
+    _get_calendar_address,
+    _set_calendar_address,
+    _del_calendar_address,
+    doc="""The scheduling address for this participant per :rfc:`9073#section-6.4`.
+
+Returns a :class:`~icalendar.prop.cal_address.vCalAddress` instance,
+or ``None`` when absent.
+""",
+)
+
+
+def _get_geo(self: Component):
+    """GEO property per :rfc:`5545#section-3.8.1.6`.
+
+    :meta private:
+    """
+    return self.get("GEO")
+
+
+def _set_geo(self: Component, value) -> None:
+    """:meta private:"""
+    _del_geo(self)
+    if value is not None:
+        self.add("GEO", value)
+
+
+def _del_geo(self: Component) -> None:
+    """:meta private:"""
+    self.pop("GEO")
+
+
+geo_property = property(
+    _get_geo,
+    _set_geo,
+    _del_geo,
+    doc="""The geographic position per :rfc:`5545#section-3.8.1.6`.
+
+Returns a :class:`~icalendar.prop.geo.vGeo` instance, or ``None`` when absent.
+""",
+)
+
+
+def _get_styled_descriptions(self: Component) -> list[vText | vUri]:
+    """STYLED-DESCRIPTION per :rfc:`9073#section-6.5`.
+
+    :meta private:
+
+    Multiple instances are allowed; at most one may have ``DERIVED=FALSE``.
+    """
+    values = self.get("STYLED-DESCRIPTION", [])
+    if not isinstance(values, SEQUENCE_TYPES):
+        return [values]
+    return list(values)
+
+
+def _set_styled_descriptions(
+    self: Component, value: list[vText | vUri | str] | vText | vUri | str | None
+) -> None:
+    """:meta private:"""
+    _del_styled_descriptions(self)
+    if value is None:
+        return
+    if not isinstance(value, list):
+        value = [value]
+    for raw in value:
+        typed = raw if isinstance(raw, (vText, vUri)) else vText(str(raw))
+        self.add("STYLED-DESCRIPTION", typed)
+
+
+def _del_styled_descriptions(self: Component) -> None:
+    """:meta private:"""
+    self.pop("STYLED-DESCRIPTION", None)
+
+
+styled_descriptions_property = property(
+    _get_styled_descriptions,
+    _set_styled_descriptions,
+    _del_styled_descriptions,
+    doc="""The styled descriptions of this component per :rfc:`9073#section-6.5`.
+
+A STYLED-DESCRIPTION provides an alternative representation of the
+DESCRIPTION using a styled media type such as ``text/html``. The value is
+either :class:`~icalendar.prop.text.vText` (VALUE=TEXT, the default) or
+:class:`~icalendar.prop.uri.vUri` (VALUE=URI).
+
+Multiple instances are allowed. At most one may have DERIVED=FALSE; all
+others MUST carry ``DERIVED=TRUE``. When any STYLED-DESCRIPTION is present,
+the plain DESCRIPTION should either be absent or have ``DERIVED=TRUE``.
+
+Setting this property replaces all existing values. A :class:`str` is
+converted to :class:`~icalendar.prop.text.vText`. Setting ``None`` removes
+all values, as does deleting the property.
+
+.. seealso::
+
+    :attr:`Event.styled_descriptions
+    <icalendar.cal.event.Event.styled_descriptions>`,
+    :attr:`Todo.styled_descriptions
+    <icalendar.cal.todo.Todo.styled_descriptions>`,
+    :attr:`Journal.styled_descriptions
+    <icalendar.cal.journal.Journal.styled_descriptions>`,
+    :attr:`Participant.styled_descriptions
+    <icalendar.cal.participant.Participant.styled_descriptions>`,
+    :attr:`Location.styled_descriptions
+    <icalendar.cal.location.Location.styled_descriptions>`,
+    :attr:`Resource.styled_descriptions
+    <icalendar.cal.resource.Resource.styled_descriptions>`,
+    :attr:`FreeBusy.styled_descriptions
+    <icalendar.cal.free_busy.FreeBusy.styled_descriptions>`,
+    :attr:`Alarm.styled_descriptions
+    <icalendar.cal.alarm.Alarm.styled_descriptions>`.
+""",
+)
+
+
+def _participants_fget(self: Component) -> list[Participant]:
     """All PARTICIPANT sub-components per :rfc:`9073#section-7.1`.
 
     :meta private:
@@ -3025,7 +3167,7 @@ def _participants_fget(self: Component) -> list:
     return self._typed_subcomponents(Participant)
 
 
-def _locations_fget(self: Component) -> list:
+def _locations_fget(self: Component) -> list[Location]:
     """All VLOCATION sub-components per :rfc:`9073#section-7.2`.
 
     :meta private:
@@ -3035,7 +3177,7 @@ def _locations_fget(self: Component) -> list:
     return self._typed_subcomponents(Location)
 
 
-def _resources_fget(self: Component) -> list:
+def _resources_fget(self: Component) -> list[Resource]:
     """All VRESOURCE sub-components per :rfc:`9073#section-7.3`.
 
     :meta private:
@@ -3090,6 +3232,7 @@ __all__ = [
     "attachments_property",
     "attendees_property",
     "busy_type_property",
+    "calendar_address_property",
     "categories_property",
     "class_property",
     "color_property",
@@ -3102,6 +3245,7 @@ __all__ = [
     "descriptions_property",
     "duration_property",
     "exdates_property",
+    "geo_property",
     "get_duration_property",
     "get_end_property",
     "get_start_end_duration_with_validation",
@@ -3137,6 +3281,7 @@ __all__ = [
     "single_utc_property",
     "source_property",
     "status_property",
+    "styled_descriptions_property",
     "summary_property",
     "transparency_property",
     "uid_property",

@@ -7,15 +7,16 @@ from typing import TYPE_CHECKING
 
 from icalendar.attr import (
     description_property,
+    geo_property,
     multi_language_text_property,
     single_string_property,
+    styled_descriptions_property,
     uid_property,
 )
 from icalendar.cal.component import Component
 
 if TYPE_CHECKING:
     from icalendar.compatibility import Self
-    from icalendar.prop import vGeo
 
 
 class Location(Component):
@@ -29,7 +30,7 @@ class Location(Component):
     :class:`~icalendar.cal.free_busy.FreeBusy`,
     :class:`~icalendar.cal.journal.Journal`,
     :class:`~icalendar.cal.participant.Participant`, or
-    :class:`~icalendar.cal.todo.Todo` per :rfc:`9074#section-8`. Multiple
+    :class:`~icalendar.cal.todo.Todo` per :rfc:`9073#section-7.2`. Multiple
     instances are allowed.
 
     Example:
@@ -44,6 +45,7 @@ class Location(Component):
 
     name = "VLOCATION"
     singletons = ("DESCRIPTION", "GEO", "LOCATION-TYPE", "UID")
+    multiple = ("NAME",)
 
     location_name = multi_language_text_property(
         "NAME",
@@ -70,7 +72,12 @@ class Location(Component):
         The property value is a comma-separated list of location type tokens
         from the IANA registry defined in :rfc:`4589#section-3`,
         for example, ``"office,airport"``. This accessor returns the raw
-        string. Split on commas to work with individual tokens.
+        string.
+
+        .. note::
+            This accessor returns a plain string. A future release will return
+            a list view instead, which will be a breaking change. See
+            :issue:`2252`.
 
         Returns:
             The value of the LOCATION-TYPE property if set, or the empty string
@@ -78,15 +85,8 @@ class Location(Component):
         """,
     )
 
-    @property
-    def geo(self) -> vGeo | None:
-        """The geographic position of this location per :rfc:`5545#section-3.8.1.6`.
-
-        Returns:
-            A :class:`~icalendar.prop.geo.vGeo` instance, or ``None`` when
-            no GEO property is set.
-        """
-        return self.get("GEO")
+    geo = geo_property
+    styled_descriptions = styled_descriptions_property
 
     @classmethod
     def new(

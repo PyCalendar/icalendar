@@ -31,6 +31,7 @@ from icalendar.attr import (
     rrules_property,
     sequence_property,
     status_property,
+    styled_descriptions_property,
     summary_property,
     uid_property,
     url_property,
@@ -172,6 +173,7 @@ class Journal(Component):
 
     summary = summary_property
     descriptions = descriptions_property
+    styled_descriptions = styled_descriptions_property
     classification = class_property
     url = url_property
     organizer = organizer_property

@@ -33,6 +33,14 @@ icalendar supports the following RFC standards.
 Partially supported RFCs
 ------------------------
 
+:rfc:`9073`
+    Event Publishing Extensions to iCalendar. The
+    :class:`~icalendar.cal.participant.Participant`,
+    :class:`~icalendar.cal.location.Location`, and
+    :class:`~icalendar.cal.resource.Resource` components are supported, along
+    with the ``ORDER``, ``SCHEMA``, and ``DERIVED`` parameters and the
+    ``STYLED-DESCRIPTION`` property. See :issue:`656`.
+
 :rfc:`10051`
     Task Extensions to iCalendar: :class:`~icalendar.enums.STATUS` includes
     ``PENDING`` and ``FAILED`` from :rfc:`10051#section-11.2`, and
@@ -47,5 +55,3 @@ The maintainers of icalendar do not claim compatibility with the following RFCs.
 
 :rfc:`6350`
     vCard 4.0. See :issue:`859`.
-:rfc:`9073`
-    Event Publishing Extensions to iCalendar. This might work partially. See :issue:`656`.

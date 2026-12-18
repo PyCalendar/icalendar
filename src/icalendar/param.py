@@ -4,6 +4,7 @@ Related:
 
 - :rfc:`5545`, Section 3.2. Property Parameters
 - :rfc:`7986`, Section 6. Property Parameters
+- :rfc:`9073`, Section 5. New Property Parameters
 - :rfc:`9253`
 - https://github.com/PyCalendar/icalendar/issues/798
 """
@@ -895,6 +896,10 @@ This parameter should be specified on the STRUCTURED-DATA property. Its value
 is a URI identifying the schema the structured data follows. It supplements the
 media type given by the FMTTYPE parameter, which alone may not be specific
 enough to interpret the value.
+
+.. note::
+    URI typing and double-quote enforcement for this parameter are not yet
+    implemented.
 """,
 )
 
@@ -905,9 +910,9 @@ This property parameter is specified in :rfc:`9073#section-5.3`.
 
 This parameter may be specified on any property whose value can be derived from
 the value of one or more other properties. In accordance with the RFC, when
-it's set to ``TRUE``, icalendar doesn't update the property's value directly,
+it's set to ``True``, icalendar doesn't update the property's value directly,
 since it's expected to be recomputed from the properties from which it derives.
-The default, when absent, is ``FALSE``.
+The default, when absent, is ``False``.
 """
 
 

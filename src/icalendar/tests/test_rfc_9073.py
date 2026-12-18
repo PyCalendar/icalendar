@@ -72,14 +72,18 @@ def test_event_participants_accessor(events):
     """Event.participants returns typed Participant instances per :rfc:`9073#section-7.1`."""
     event = events.rfc_9073_participant
     assert len(event.participants) == 1
-    assert isinstance(event.participants[0], Participant)
+    p = event.participants[0]
+    assert isinstance(p, Participant)
+    assert p.participant_type == PARTICIPANT_TYPE.ACTIVE
 
 
 def test_event_locations_accessor(events):
     """Event.locations returns typed Location instances per :rfc:`9073#section-7.2`."""
     event = events.rfc_9073_vlocation
     assert len(event.locations) == 1
-    assert isinstance(event.locations[0], Location)
+    loc = event.locations[0]
+    assert isinstance(loc, Location)
+    assert loc.location_name == "Hydrogen Line Hackerspace Observatory"
 
 
 def test_event_resources_accessor(events):
@@ -109,7 +113,9 @@ def test_location_in_participant(events):
     """VLOCATION nested inside PARTICIPANT is parsed per :rfc:`9073#section-7.1`."""
     p = events.rfc_9073_participant.participants[0]
     assert len(p.locations) == 1
-    assert isinstance(p.locations[0], Location)
+    loc = p.locations[0]
+    assert isinstance(loc, Location)
+    assert loc.location_name == "Main Stage (The Big One)"
 
 
 def test_event_locations_excludes_participant_locations(events):
@@ -145,7 +151,9 @@ def test_alarm_proximity_typed(events):
 def test_location_in_alarm_registered(events):
     """VLOCATION inside VALARM parses as a Location instance per :rfc:`9074#section-8`."""
     alarm = events.rfc_9074_example_proximity.subcomponents[0]
-    assert isinstance(alarm.subcomponents[0], Location)
+    loc = alarm.subcomponents[0]
+    assert isinstance(loc, Location)
+    assert loc.location_name == "Office"
 
 
 def test_order_round_trip(events):
@@ -197,3 +205,44 @@ def test_resource_type_enum_values():
     assert RESOURCE_TYPE.PROJECTOR == "PROJECTOR"
     assert RESOURCE_TYPE.REMOTE_CONFERENCE_AUDIO == "REMOTE-CONFERENCE-AUDIO"
     assert RESOURCE_TYPE.REMOTE_CONFERENCE_VIDEO == "REMOTE-CONFERENCE-VIDEO"
+
+
+def test_styled_descriptions_parsed(events):
+    """Event.styled_descriptions returns vText values per :rfc:`9073#section-6.5`."""
+    event = events.rfc_9073_styled_description
+    descs = event.styled_descriptions
+    assert len(descs) == 1
+    assert isinstance(descs[0], vText)
+    assert "free lunch" in str(descs[0])
+
+
+def test_styled_descriptions_roundtrip():
+    """STYLED-DESCRIPTION round-trips through parse and serialize per :rfc:`9073#section-6.5`."""
+    event = Event()
+    event.add("UID", "roundtrip-styled@example.com")
+    html = vText("<p>Hello <b>world</b></p>")
+    html.params["FMTTYPE"] = "text/html"
+    event.styled_descriptions = [html]
+    cal = Calendar()
+    cal.add_component(event)
+    reparsed = Calendar.from_ical(cal.to_ical())
+    result = reparsed.events[0].styled_descriptions
+    assert len(result) == 1
+    assert "Hello" in str(result[0])
+    assert result[0].params.get("FMTTYPE") == "text/html"
+
+
+@pytest.mark.parametrize(
+    ("component", "kwargs"),
+    [
+        (Participant, {"participant_type": PARTICIPANT_TYPE.ACTIVE}),
+        (Location, {"location_name": "Conference Room A"}),
+        (Resource, {"resource_name": "Projector"}),
+    ],
+)
+def test_styled_descriptions_on_component(component, kwargs):
+    """styled_descriptions is accessible on RFC 9073 sub-components per :rfc:`9073#section-6.5`."""
+    comp = component.new(**kwargs)
+    comp.styled_descriptions = "<p>Some description</p>"
+    assert len(comp.styled_descriptions) == 1
+    assert isinstance(comp.styled_descriptions[0], vText)
