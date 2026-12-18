@@ -41,11 +41,10 @@ Parent = Event | Todo
 class AlarmTime:
     """Represents a computed alarm occurrence with its timing and state.
 
-    An AlarmTime instance combines an alarm component with its resolved
-    trigger time and additional state information, such as acknowledgment
-    and snoozing.
-
-    Create an instance of ``AlarmTime`` with any of its parameters.
+    An ``AlarmTime`` instance combines an :class:`~icalendar.cal.alarm.Alarm`
+    component with its resolved trigger time and additional state information,
+    such as acknowledgment and snoozing, per :rfc:`9074#section-6` and
+    :rfc:`9074#section-7`.
 
     Parameters:
         alarm: Required. The underlying alarm component.
@@ -55,6 +54,20 @@ class AlarmTime:
         parent: Parent component to which the alarm refers.
         snoozed_until: Datetime in UTC until which
             the alarm has been snoozed.
+
+    Returns:
+        A new :class:`AlarmTime` instance.
+
+    Example:
+        ..  code-block:: pycon
+
+            >>> from datetime import datetime as dt
+            >>> from icalendar import Alarm, AlarmTime
+            >>> at = AlarmTime(Alarm(), dt(2026, 1, 1, 12, 0, 0))
+            >>> at.alarm
+            VALARM({})
+            >>> at.trigger
+            datetime.datetime(2026, 1, 1, 12, 0)
     """
 
     def __init__(
