@@ -20,6 +20,7 @@ extensions = [
     "sphinx.ext.autodoc",
     "sphinx.ext.intersphinx",
     "sphinx.ext.napoleon",
+    "sphinx.ext.todo",
     "sphinx.ext.viewcode",
     "sphinx_autodoc_typehints",  # must be loaded after sphinx.ext.napoleon. See https://github.com/tox-dev/sphinx-autodoc-typehints/issues/15
     "sphinx_copybutton",
@@ -221,6 +222,10 @@ intersphinx_mapping = {
 napoleon_use_param = True
 napoleon_google_docstring = True
 napoleon_attr_annotations = True
+
+
+# -- sphinx.ext.napoleon configuration ----------------------------------
+todo_include_todos = True
 
 
 # -- sphinx_copybutton configuration ----------------------------------
