@@ -6,7 +6,12 @@ from typing import Any, ClassVar
 from xml.etree.ElementTree import Element, SubElement
 
 from icalendar.compatibility import Self
-from icalendar.error import InvalidCalendar, JCalParsingError, XCalParsingError
+from icalendar.error import (
+    ICalParsingError,
+    InvalidCalendar,
+    JCalParsingError,
+    XCalParsingError,
+)
 from icalendar.parser import Parameters
 from icalendar.parser.xcal.base import XCalParser
 from icalendar.parser.xcal.wrapper import from_xcal_wrapper
@@ -132,11 +137,20 @@ class vDuration(TimeBase):
 
     @staticmethod
     def from_ical(ical) -> timedelta:
+        """Parse an iCalendar DURATION value.
+
+        Raises:
+            ~icalendar.error.ICalParsingError: If the value is not a valid DURATION.
+        """
         match = DURATION_REGEX.match(ical)
         if not match:
-            raise InvalidCalendar(f"Invalid iCalendar duration: {ical}")
+            raise ICalParsingError(
+                "Invalid iCalendar duration",
+                value=ical,
+            )
 
         sign, weeks, days, hours, minutes, seconds = match.groups()
+
         try:
             value = timedelta(
                 weeks=int(weeks or 0),
@@ -147,9 +161,11 @@ class vDuration(TimeBase):
             )
         except OverflowError as e:
             # ``timedelta`` rejects values that are too large for its C
-            # implementation. Raise the same error as other invalid durations
-            # instead of leaking ``OverflowError`` to callers.
-            raise InvalidCalendar(f"Impractical iCalendar duration: {ical}") from e
+            # implementation.
+            raise ICalParsingError(
+                "Impractical iCalendar duration",
+                value=ical,
+            ) from e
 
         if sign == "-":
             value = -value
@@ -159,6 +175,11 @@ class vDuration(TimeBase):
     @property
     def dt(self) -> timedelta:
         """The time delta for compatibility."""
+        return self.td
+
+    @property
+    def ical_value(self) -> timedelta:
+        """Duration as a :class:`~datetime.timedelta` according to :rfc:`5545#section-3.3.6`."""
         return self.td
 
     @classmethod
@@ -216,10 +237,11 @@ class vDuration(TimeBase):
     @classmethod
     @from_xcal_wrapper
     def from_xcal(cls, parser: XCalParser, params: Parameters) -> Self:
-        """Parse xCal from :rfc:`6321`.
+        """Parse xCal according to :rfc:`6321`.
 
         Parameters:
-            xml: The XML to parse or a parser.
+            parser: Required. The xCal to parse or a parser.
+            params: Required. The parameters of the xCal element.
 
         Raises:
             ~error.XCalParsingError: If the provided xCal is invalid.

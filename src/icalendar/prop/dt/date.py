@@ -6,7 +6,7 @@ from datetime import date, datetime
 from typing import TYPE_CHECKING, Any, ClassVar
 from xml.etree.ElementTree import Element, SubElement
 
-from icalendar.error import JCalParsingError, XCalParsingError
+from icalendar.error import ICalParsingError, JCalParsingError, XCalParsingError
 from icalendar.parser import Parameters
 from icalendar.parser.xcal.match import XCalRegexMatcher
 from icalendar.parser.xcal.wrapper import from_xcal_wrapper
@@ -88,11 +88,22 @@ class vDate(TimeBase):
         return s.encode("utf-8")
 
     @staticmethod
-    def from_ical(ical) -> date:
+    def from_ical(ical: str) -> date:
+        """Parse an iCalendar DATE value.
+
+        Parameters:
+            ical (str | bytes): Required. The DATE value in ``YYYYMMDD`` format.
+
+        Raises:
+            ~icalendar.error.ICalParsingError: If the value is not a valid DATE.
+        """
         # date-value = 4DIGIT 2DIGIT 2DIGIT, no separators,
         # per https://datatracker.ietf.org/doc/html/rfc5545#section-3.3.4
         if len(ical) != 8 or not ical.isascii() or not ical.isdigit():
-            raise ValueError(f"Wrong date format {ical}")
+            raise ICalParsingError(
+                "Wrong date format",
+                value=ical,
+            )
         try:
             timetuple = (
                 int(ical[:4]),  # year
@@ -101,7 +112,10 @@ class vDate(TimeBase):
             )
             return date(*timetuple)
         except Exception as e:
-            raise ValueError(f"Wrong date format {ical}") from e
+            raise ICalParsingError(
+                "Wrong date format",
+                value=ical,
+            ) from e
 
     @classmethod
     def examples(cls) -> list[Self]:
@@ -158,10 +172,10 @@ class vDate(TimeBase):
 
     @classmethod
     def from_xcal_element(cls, element: ElementAdapter) -> date:
-        """Parse xCal from :rfc:`6321`.
+        """Parse an xCal date element according to :rfc:`6321`.
 
         Parameters:
-            element: The xCal element to parse.
+            element: Required. The xCal element to parse.
 
         Returns:
             The date object.
@@ -180,10 +194,11 @@ class vDate(TimeBase):
     @classmethod
     @from_xcal_wrapper
     def from_xcal(cls, parser: XCalParser, params: Parameters) -> Self:
-        """Parse xCal from :rfc:`6321`.
+        """Parse xCal according to :rfc:`6321`.
 
         Parameters:
-            xml: The XML to parse or a parser.
+            parser: Required. The xCal to parse or a parser.
+            params: Required. The parameters of the xCal element.
 
         Raises:
             ~error.XCalParsingError: If the provided xCal is invalid.
@@ -194,6 +209,17 @@ class vDate(TimeBase):
             d,
             params=params,
         )
+
+    @property
+    def ical_value(self) -> date:
+        """Returns the date as a date value, in year-month-day format.
+
+        .. seealso::
+
+            :rfc:`5545#section-3.3.4` for the ``DATE`` value type.
+
+        """
+        return self.dt
 
 
 __all__ = ["vDate"]
