@@ -23,9 +23,9 @@ class XCalComponentsParser(XCalParser):
     :class:`~icalendar.cal.component.Component`\ s.
 
     Parameters:
-        component_factory: The component factory to use.
-        element: The element to parse.
-        types_factory: The types factory to use.
+        component_factory: Required. The component factory to use.
+        element: Required. The element to parse.
+        types_factory: Required. The types factory to use.
 
     Examples:
 
