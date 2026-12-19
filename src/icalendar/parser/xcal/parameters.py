@@ -107,6 +107,7 @@ class XCalParameterParser(XCalParser):
     Parameters:
         element: Required. The element to parse.
         types_factory: The types factory to use.
+            If ``None`` is passed, the default TypesFactory is used.
 
     """
 
