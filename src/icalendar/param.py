@@ -881,6 +881,10 @@ it's absent, that means the property is unordered among those without an ORDER
 value. Although the RFC states that no duplicate ORDER values are allowed
 within the same property name on a component, icalendar doesn't enforce this
 requirement.
+
+.. note::
+    A first-class int property, correct typing, and an absent-means-last
+    constant are tracked in :issue:`2257`.
 """,
     convert=_convert_order_read,
     convert_to=_convert_order_write,
@@ -899,7 +903,7 @@ enough to interpret the value.
 
 .. note::
     URI typing and double-quote enforcement for this parameter are not yet
-    implemented.
+    implemented. See :issue:`2252`.
 """,
 )
 

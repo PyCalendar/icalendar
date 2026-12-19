@@ -8,12 +8,16 @@ from typing import TYPE_CHECKING
 from icalendar.attr import (
     calendar_address_property,
     description_property,
+    geo_property,
     locations_property,
+    priority_property,
     resources_property,
     single_string_enum_property,
+    status_property,
     styled_descriptions_property,
     summary_property,
     uid_property,
+    url_property,
 )
 from icalendar.cal.component import Component
 from icalendar.enums import PARTICIPANT_TYPE
@@ -85,6 +89,10 @@ class Participant(Component):
     uid = uid_property
     summary = summary_property
     description = description_property
+    geo = geo_property
+    priority = priority_property
+    status = status_property
+    url = url_property
     styled_descriptions = styled_descriptions_property
 
     @classmethod

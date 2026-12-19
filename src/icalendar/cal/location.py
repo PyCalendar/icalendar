@@ -9,7 +9,6 @@ from icalendar.attr import (
     description_property,
     geo_property,
     multi_language_text_property,
-    single_string_property,
     styled_descriptions_property,
     uid_property,
 )
@@ -44,7 +43,7 @@ class Location(Component):
     """
 
     name = "VLOCATION"
-    singletons = ("DESCRIPTION", "GEO", "LOCATION-TYPE", "UID")
+    singletons = ("DESCRIPTION", "GEO", "UID")
     multiple = ("NAME",)
 
     location_name = multi_language_text_property(
@@ -65,26 +64,6 @@ class Location(Component):
 
     uid = uid_property
 
-    location_type = single_string_property(
-        "LOCATION-TYPE",
-        """The raw LOCATION-TYPE value per :rfc:`9073#section-6.1`.
-
-        The property value is a comma-separated list of location type tokens
-        from the IANA registry defined in :rfc:`4589#section-3`,
-        for example, ``"office,airport"``. This accessor returns the raw
-        string.
-
-        .. note::
-            This accessor returns a plain string. A future release will return
-            a list view instead, which will be a breaking change. See
-            :issue:`2252`.
-
-        Returns:
-            The value of the LOCATION-TYPE property if set, or the empty string
-            when not set.
-        """,
-    )
-
     geo = geo_property
     styled_descriptions = styled_descriptions_property
 
@@ -94,7 +73,6 @@ class Location(Component):
         /,
         description: str | None = None,
         location_name: str | None = None,
-        location_type: str | None = None,
         uid: str | uuid.UUID | None = None,
     ) -> Self:
         """Create a new VLOCATION component.
@@ -102,7 +80,6 @@ class Location(Component):
         Parameters:
             description: The :attr:`description` of the location.
             location_name: The :attr:`location_name` of the location.
-            location_type: The :attr:`location_type` of the location.
             uid: The :attr:`uid` of the location. Generated automatically when not given.
 
         Returns:
@@ -112,7 +89,6 @@ class Location(Component):
         location.uid = uid if uid is not None else uuid.uuid4()
         location.description = description
         location.location_name = location_name
-        location.location_type = location_type
         return location
 
 

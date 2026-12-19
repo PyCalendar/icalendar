@@ -3160,6 +3160,8 @@ all values, as does deleting the property.
 def _participants_fget(self: Component) -> list[Participant]:
     """All PARTICIPANT sub-components per :rfc:`9073#section-7.1`.
 
+    Do not modify the returned list.
+
     :meta private:
     """
     from icalendar.cal.participant import Participant
@@ -3170,6 +3172,8 @@ def _participants_fget(self: Component) -> list[Participant]:
 def _locations_fget(self: Component) -> list[Location]:
     """All VLOCATION sub-components per :rfc:`9073#section-7.2`.
 
+    Do not modify the returned list.
+
     :meta private:
     """
     from icalendar.cal.location import Location
@@ -3179,6 +3183,8 @@ def _locations_fget(self: Component) -> list[Location]:
 
 def _resources_fget(self: Component) -> list[Resource]:
     """All VRESOURCE sub-components per :rfc:`9073#section-7.3`.
+
+    Do not modify the returned list.
 
     :meta private:
     """
