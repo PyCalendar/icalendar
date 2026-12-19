@@ -14,12 +14,19 @@ from icalendar.parser.xcal.wrapper import from_xcal_wrapper
 
 
 class vBinary:
-    """Binary property values are Base64 encoded.
+    """The raw binary value of the BINARY property, per :rfc:`5545#section-3.3.1`.
+
+    Binary property values are Base64 encoded, per :rfc:`4648#section-4`.
 
     ..  versionremoved:: 0.0.0
-        Removed ``obj`` attribute, use :attr:`bytes` to access the binary content.
+        Removed ``obj`` attribute. Use :attr:`bytes` to access the binary content.
 
         .. seealso:: :ref:`vbinary-obj-removed`.
+
+    Parameters:
+        obj: Required. The raw binary value of the BINARY property.
+        params: The parameters of the BINARY property.
+
     """
 
     default_value: ClassVar[str] = "BINARY"
