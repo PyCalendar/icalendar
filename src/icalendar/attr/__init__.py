@@ -3157,6 +3157,68 @@ all values, as does deleting the property.
 )
 
 
+def _get_structured_data(self: Component) -> list[vText | vUri | vBinary]:
+    """STRUCTURED-DATA per :rfc:`9073#section-6.6`.
+
+    :meta private:
+    """
+    values = self.get("STRUCTURED-DATA", [])
+    if not isinstance(values, SEQUENCE_TYPES):
+        return [values]
+    return list(values)
+
+
+def _set_structured_data(
+    self: Component,
+    value: list[vText | vUri | vBinary | str] | vText | vUri | vBinary | str | None,
+) -> None:
+    """:meta private:"""
+    _del_structured_data(self)
+    if value is None:
+        return
+    if not isinstance(value, list):
+        value = [value]
+    for raw in value:
+        typed = raw if isinstance(raw, (vText, vUri, vBinary)) else vText(str(raw))
+        self.add("STRUCTURED-DATA", typed)
+
+
+def _del_structured_data(self: Component) -> None:
+    """:meta private:"""
+    self.pop("STRUCTURED-DATA", None)
+
+
+structured_data_property = property(
+    _get_structured_data,
+    _set_structured_data,
+    _del_structured_data,
+    doc="""The structured data of this component per :rfc:`9073#section-6.6`.
+
+STRUCTURED-DATA holds machine-readable data attached to a calendar component.
+The value is :class:`~icalendar.prop.text.vText` (VALUE=TEXT),
+:class:`~icalendar.prop.uri.vUri` (VALUE=URI), or
+:class:`~icalendar.prop.binary.vBinary` (VALUE=BINARY).
+
+Multiple instances are allowed. Each should carry a FMTTYPE parameter
+identifying the media type, and a SCHEMA parameter pointing to the schema
+the data conforms to.
+
+Setting this property replaces all existing values. A :class:`str` is
+converted to :class:`~icalendar.prop.text.vText`. Setting ``None`` removes
+all values, as does deleting the property.
+
+.. seealso::
+
+    :attr:`Event.structured_data
+    <icalendar.cal.event.Event.structured_data>`,
+    :attr:`Todo.structured_data
+    <icalendar.cal.todo.Todo.structured_data>`,
+    :attr:`Journal.structured_data
+    <icalendar.cal.journal.Journal.structured_data>`.
+""",
+)
+
+
 def _participants_fget(self: Component) -> list[Participant]:
     """All PARTICIPANT sub-components per :rfc:`9073#section-7.1`.
 
@@ -3287,6 +3349,7 @@ __all__ = [
     "single_utc_property",
     "source_property",
     "status_property",
+    "structured_data_property",
     "styled_descriptions_property",
     "summary_property",
     "transparency_property",

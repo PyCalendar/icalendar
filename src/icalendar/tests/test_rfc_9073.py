@@ -13,9 +13,11 @@ from icalendar import (
     RESOURCE_TYPE,
     Calendar,
     Event,
+    Journal,
     Location,
     Participant,
     Resource,
+    Todo,
     vCalAddress,
     vText,
     vUri,
@@ -246,3 +248,49 @@ def test_styled_descriptions_on_component(component, kwargs):
     comp.styled_descriptions = "<p>Some description</p>"
     assert len(comp.styled_descriptions) == 1
     assert isinstance(comp.styled_descriptions[0], vText)
+
+
+def test_structured_data_parsed(events):
+    """Event.structured_data returns values per :rfc:`9073#section-6.6`."""
+    event = events.rfc_9073_structured_data
+    data = event.structured_data
+    assert len(data) == 1
+    assert isinstance(data[0], vUri)
+    assert "talk.jsonld" in str(data[0])
+
+
+def test_structured_data_roundtrip():
+    """STRUCTURED-DATA round-trips through parse and serialize per :rfc:`9073#section-6.6`."""
+    uri = vUri("https://example.org/data.jsonld")
+    uri.params["FMTTYPE"] = "application/ld+json"
+    event = Event.new(summary="Roundtrip test")
+    event.structured_data = [uri]
+    reparsed = Calendar.from_ical(Calendar.new(subcomponents=[event]).to_ical())
+    result = reparsed.events[0].structured_data
+    assert len(result) == 1
+    assert "data.jsonld" in str(result[0])
+    assert result[0].params.get("FMTTYPE") == "application/ld+json"
+
+
+@pytest.mark.parametrize("component_cls", [Event, Todo, Journal])
+def test_structured_data_on_component(component_cls):
+    """structured_data is accessible on Event, Todo, and Journal per :rfc:`9073#section-6.6`."""
+    comp = component_cls.new(summary="Structured data test")
+    comp.structured_data = "https://schema.org/Event"
+    assert len(comp.structured_data) == 1
+    assert isinstance(comp.structured_data[0], vText)
+
+
+def test_location_name_multi_language(events):
+    """VLOCATION.NAME supports multiple LANGUAGE params per :rfc:`7986#section-5.1`."""
+    event = events.rfc_9073_location_multilang
+    loc = event.locations[0]
+    names = loc.get("NAME")
+    if not isinstance(names, list):
+        names = [names]
+    langs = {n.params.get("LANGUAGE") for n in names}
+    assert "en" in langs
+    assert "es" in langs
+    values = [str(n) for n in names]
+    assert any("Hydrogen" in v for v in values)
+    assert any("Hidrogeno" in v for v in values)
