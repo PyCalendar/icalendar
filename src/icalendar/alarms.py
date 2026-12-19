@@ -256,7 +256,7 @@ class Alarms:
             >>> alarms.active[0].trigger  # this alarm triggers 15 minutes before 10:30
             datetime.datetime(2021, 3, 2, 10, 15, tzinfo=ZoneInfo(key='America/New_York'))
 
-    """
+    """  # noqa: E501
 
     def __init__(self, component: Alarm | Event | Todo | None = None) -> None:
         self._absolute_alarms: list[Alarm] = []
