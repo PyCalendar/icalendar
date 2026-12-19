@@ -18,7 +18,7 @@ if TYPE_CHECKING:
 
 
 class vGeo:
-    """Geographic position.
+    """Geographic position per :rfc:`5545#section-3.8.1.6`.
 
     This property specifies information related to the global position for the
     activity specified by a calendar component.
@@ -31,10 +31,16 @@ class vGeo:
 
     This property can be specified in VEVENT or VTODO calendar components.
 
+    Parameters:
+        geo: Required. A tuple of latitude and longitude.
+        params: Property parameters.
+
     Raises:
         ValueError: if geo is not a tuple of (latitude, longitude).
 
     Examples:
+
+        iCalendar property.
 
         ..  code-block:: ics
 
