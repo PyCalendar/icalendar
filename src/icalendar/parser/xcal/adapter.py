@@ -16,6 +16,9 @@ class ElementAdapter:
     This is a read-only access adapter.
     All operations on ElementAdapter are reproducible and
     do not change the underlying element.
+
+    Parameters:
+        element: The underlying element.
     """
 
     @classmethod
