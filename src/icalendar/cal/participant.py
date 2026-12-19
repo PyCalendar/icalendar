@@ -101,7 +101,7 @@ class Participant(Component):
         /,
         calendar_address: str | None = None,
         description: str | None = None,
-        participant_type: PARTICIPANT_TYPE | str | None = None,
+        participant_type: PARTICIPANT_TYPE | str = "",
         summary: str | None = None,
         uid: str | uuid.UUID | None = None,
     ) -> Self:

@@ -165,9 +165,9 @@ def test_order_round_trip(events):
     revent = reparsed.events[0]
     cats = revent.get("CATEGORIES")
     if isinstance(cats, list):
-        orders = [int(c.params.get("ORDER", 0)) for c in cats]
+        orders = [int(c.params["ORDER"]) for c in cats if "ORDER" in c.params]
     else:
-        orders = [int(cats.params.get("ORDER", 0))] if cats else []
+        orders = [int(cats.params["ORDER"])] if cats and "ORDER" in cats.params else []
     assert 1 in orders
     assert 2 in orders
 
