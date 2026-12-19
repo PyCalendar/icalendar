@@ -28,6 +28,10 @@ class Image:
         fmttype: The format type, for example, ``"image/png"``.
         uri: The URI of the image.
 
+    Raises:
+        TypeError: If both ``b64data`` and ``uri`` are given or not given.
+            Only one of ``b64data`` or ``uri`` must be given.
+
     """
 
     @classmethod
