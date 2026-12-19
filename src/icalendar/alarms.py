@@ -161,6 +161,15 @@ class AlarmTime:
         return self.alarm.styled_descriptions
 
     @property
+    def structured_data(self) -> list[vText | vUri | vBinary]:
+        """The structured data of this alarm per :rfc:`9073#section-6.6`.
+
+        This delegates to :attr:`Alarm.structured_data
+        <icalendar.cal.alarm.Alarm.structured_data>`.
+        """
+        return self.alarm.structured_data
+
+    @property
     def parent(self) -> Parent | None:
         """The component that contains the alarm.
 
