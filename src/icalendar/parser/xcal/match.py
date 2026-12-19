@@ -15,7 +15,8 @@ class XCalRegexMatcher:
     """Match a regex and provide consistent error messages.
 
     Parameters:
-        expected_message: Required. The start of the error message, saying what is expected.
+        expected_message: Required. The start of the error message,
+            saying what is expected.
         flags: Required. The regex flags to use. Only used if ``regex`` is a string.
         regex: Required. The regex to match.
     """
