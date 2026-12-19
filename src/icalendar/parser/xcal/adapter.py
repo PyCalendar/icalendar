@@ -18,7 +18,7 @@ class ElementAdapter:
     do not change the underlying element.
 
     Parameters:
-        element: The underlying element.
+        element: Required. The underlying element.
     """
 
     @classmethod
