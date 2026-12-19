@@ -13,7 +13,12 @@ from icalendar.attr import (
     REQUEST_STATUS_property,
     contacts_property,
     create_single_property,
+    locations_property,
     organizer_property,
+    participants_property,
+    resources_property,
+    structured_data_property,
+    styled_descriptions_property,
     uid_property,
     url_property,
 )
@@ -181,6 +186,12 @@ class FreeBusy(Component):
         if cls._validate_new:
             cls._validate_start_and_end(start, end)
         return free_busy
+
+    participants = participants_property
+    locations = locations_property
+    resources = resources_property
+    structured_data = structured_data_property
+    styled_descriptions = styled_descriptions_property
 
     @classmethod
     def example(cls, name: str = "example") -> FreeBusy:

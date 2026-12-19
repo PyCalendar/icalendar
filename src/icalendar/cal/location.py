@@ -1,0 +1,95 @@
+""":rfc:`9073#section-7.2` Location component."""
+
+from __future__ import annotations
+
+import uuid
+from typing import TYPE_CHECKING
+
+from icalendar.attr import (
+    description_property,
+    geo_property,
+    multi_language_text_property,
+    styled_descriptions_property,
+    uid_property,
+)
+from icalendar.cal.component import Component
+
+if TYPE_CHECKING:
+    from icalendar.compatibility import Self
+
+
+class Location(Component):
+    """A VLOCATION calendar component from :rfc:`9073#section-7.2`.
+
+    This component provides structured location information for a calendar
+    component.
+
+    It may appear inside :class:`~icalendar.cal.alarm.Alarm`,
+    :class:`~icalendar.cal.event.Event`,
+    :class:`~icalendar.cal.free_busy.FreeBusy`,
+    :class:`~icalendar.cal.journal.Journal`,
+    :class:`~icalendar.cal.participant.Participant`, or
+    :class:`~icalendar.cal.todo.Todo` per :rfc:`9073#section-7.2`. Multiple
+    instances are allowed.
+
+    Example:
+
+        .. code-block:: pycon
+
+            >>> from icalendar import Location
+            >>> loc = Location.new(location_name="Conference Room A")
+            >>> str(loc.location_name)
+            'Conference Room A'
+    """
+
+    name = "VLOCATION"
+    singletons = ("DESCRIPTION", "GEO", "UID")
+    multiple = ("NAME",)
+
+    location_name = multi_language_text_property(
+        "NAME",
+        None,
+        """The display name of this location per :rfc:`7986#section-5.1`.
+
+        NAME may appear multiple times with different ``LANGUAGE`` parameters.
+        This accessor returns the value without a language tag, or the first
+        value when all have language tags.
+
+        Returns:
+            The value of the NAME property when set, or ``None`` when absent.
+        """,
+    )
+
+    description = description_property
+
+    uid = uid_property
+
+    geo = geo_property
+    styled_descriptions = styled_descriptions_property
+
+    @classmethod
+    def new(
+        cls,
+        /,
+        description: str | None = None,
+        location_name: str | None = None,
+        uid: str | uuid.UUID | None = None,
+    ) -> Self:
+        """Create a new VLOCATION component.
+
+        Parameters:
+            description: The :attr:`description` of the location.
+            location_name: The :attr:`location_name` of the location.
+            uid: The :attr:`uid` of the location. Generated automatically when not given.
+
+        Returns:
+            :class:`Location`
+        """
+        location: Self = super().new()
+        location.uid = uid if uid is not None else uuid.uuid4()
+        location.description = description
+        location.location_name = location_name
+        return location
+
+
+__all__ = ["Location"]

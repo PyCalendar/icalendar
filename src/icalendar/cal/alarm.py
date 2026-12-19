@@ -24,12 +24,15 @@ from icalendar.attr import (
     single_string_enum_property,
     single_string_property,
     single_utc_property,
+    structured_data_property,
+    styled_descriptions_property,
     summary_property,
     uid_property,
 )
 from icalendar.cal.component import Component
 from icalendar.cal.examples import get_example
 from icalendar.enums import ACTION as AlarmAction  # noqa: N811
+from icalendar.enums import PROXIMITY
 from icalendar.error import InvalidCalendar
 from icalendar.prop import vCalAddress
 
@@ -202,6 +205,23 @@ class Alarm(Component):
     See also:
         :attr:`TRIGGER`, the time at which the alarm fires.
     """,
+    )
+
+    proximity = single_string_enum_property(
+        "PROXIMITY",
+        PROXIMITY,
+        "",
+        """The type of location-based trigger for this alarm per :rfc:`9074#section-8.1`.
+
+        Although the RFC says that when this parameter is set, a VLOCATION
+        sub-component MUST also be present to identify the location that
+        triggers the alarm, icalendar does not enforce this requirement.
+
+        Returns:
+            A :class:`~icalendar.enums.PROXIMITY` member for known values, a plain
+            :class:`str` for unknown values, or the empty string when absent.
+        """,
+        preserve_unknown=True,
     )
 
     TRIGGER = create_single_property(
@@ -389,6 +409,8 @@ class Alarm(Component):
     )
     summary = summary_property
     description = description_property
+    structured_data = structured_data_property
+    styled_descriptions = styled_descriptions_property
     attendees = attendees_property
 
     @classmethod

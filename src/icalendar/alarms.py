@@ -32,8 +32,9 @@ if TYPE_CHECKING:
     from datetime import datetime
 
     from icalendar.cal.alarm import Alarm
-    from icalendar.enums import ACTION
+    from icalendar.enums import ACTION, PROXIMITY
     from icalendar.prop import vBinary, vUri
+    from icalendar.prop.text import vText
 
 Parent = Event | Todo
 
@@ -140,6 +141,33 @@ class AlarmTime:
         <icalendar.cal.alarm.Alarm.attachments>`.
         """
         return self.alarm.attachments
+
+    @property
+    def proximity(self) -> PROXIMITY | str:
+        """The type of location-based trigger for this alarm.
+
+        This delegates to :attr:`Alarm.proximity
+        <icalendar.cal.alarm.Alarm.proximity>`.
+        """
+        return self.alarm.proximity
+
+    @property
+    def styled_descriptions(self) -> list[vText | vUri]:
+        """The styled descriptions of this alarm per :rfc:`9073#section-6.5`.
+
+        This delegates to :attr:`Alarm.styled_descriptions
+        <icalendar.cal.alarm.Alarm.styled_descriptions>`.
+        """
+        return self.alarm.styled_descriptions
+
+    @property
+    def structured_data(self) -> list[vText | vUri | vBinary]:
+        """The structured data of this alarm per :rfc:`9073#section-6.6`.
+
+        This delegates to :attr:`Alarm.structured_data
+        <icalendar.cal.alarm.Alarm.structured_data>`.
+        """
+        return self.alarm.structured_data
 
     @property
     def parent(self) -> Parent | None:

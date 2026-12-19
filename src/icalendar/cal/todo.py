@@ -32,19 +32,24 @@ from icalendar.attr import (
     get_start_property,
     images_property,
     location_property,
+    locations_property,
     organizer_property,
+    participants_property,
     priority_property,
     property_del_duration,
     property_doc_duration_template,
     property_get_duration,
     property_set_duration,
     rdates_property,
+    resources_property,
     rrules_property,
     sequence_property,
     set_duration_with_locking,
     set_end_with_locking,
     set_start_with_locking,
     status_property,
+    structured_data_property,
+    styled_descriptions_property,
     summary_property,
     uid_property,
     url_property,
@@ -307,6 +312,10 @@ class Todo(Component):
     X_MOZ_SNOOZE_TIME = X_MOZ_SNOOZE_TIME_property
     X_MOZ_LASTACK = X_MOZ_LASTACK_property
 
+    participants = participants_property
+    locations = locations_property
+    resources = resources_property
+
     @property
     def alarms(self) -> Alarms:
         """Compute the alarm times for this component.
@@ -336,6 +345,8 @@ class Todo(Component):
     uid = uid_property
     summary = summary_property
     description = description_property
+    structured_data = structured_data_property
+    styled_descriptions = styled_descriptions_property
     classification = class_property
     url = url_property
     organizer = organizer_property

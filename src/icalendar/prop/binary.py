@@ -116,7 +116,7 @@ class vBinary:
         """Examples of vBinary."""
         return [cls("VGhlIHF1aWNrIGJyb3duIGZveCBqdW1wcyBvdmVyIHRoZSBsYXp5IGRvZy4")]
 
-    from icalendar.param import VALUE
+    from icalendar.param import DERIVED, VALUE
 
     def to_jcal(self, name: str) -> list:
         """The jCal representation of this property according to :rfc:`7265`."""
