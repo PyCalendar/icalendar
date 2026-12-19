@@ -14,6 +14,7 @@ from icalendar.attr import (
     resources_property,
     single_string_enum_property,
     status_property,
+    structured_data_property,
     styled_descriptions_property,
     summary_property,
     uid_property,
@@ -93,6 +94,7 @@ class Participant(Component):
     priority = priority_property
     status = status_property
     url = url_property
+    structured_data = structured_data_property
     styled_descriptions = styled_descriptions_property
 
     @classmethod

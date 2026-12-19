@@ -3209,12 +3209,18 @@ all values, as does deleting the property.
 
 .. seealso::
 
+    :attr:`Alarm.structured_data
+    <icalendar.cal.alarm.Alarm.structured_data>`,
     :attr:`Event.structured_data
     <icalendar.cal.event.Event.structured_data>`,
-    :attr:`Todo.structured_data
-    <icalendar.cal.todo.Todo.structured_data>`,
+    :attr:`FreeBusy.structured_data
+    <icalendar.cal.free_busy.FreeBusy.structured_data>`,
     :attr:`Journal.structured_data
-    <icalendar.cal.journal.Journal.structured_data>`.
+    <icalendar.cal.journal.Journal.structured_data>`,
+    :attr:`Participant.structured_data
+    <icalendar.cal.participant.Participant.structured_data>`,
+    :attr:`Todo.structured_data
+    <icalendar.cal.todo.Todo.structured_data>`.
 """,
 )
 

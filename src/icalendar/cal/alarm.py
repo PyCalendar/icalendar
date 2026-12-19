@@ -24,6 +24,7 @@ from icalendar.attr import (
     single_string_enum_property,
     single_string_property,
     single_utc_property,
+    structured_data_property,
     styled_descriptions_property,
     summary_property,
     uid_property,
@@ -408,6 +409,7 @@ class Alarm(Component):
     )
     summary = summary_property
     description = description_property
+    structured_data = structured_data_property
     styled_descriptions = styled_descriptions_property
     attendees = attendees_property
 
