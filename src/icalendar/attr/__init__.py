@@ -3073,7 +3073,9 @@ def _set_geo(self: Component, value) -> None:
     if isinstance(value, tuple) and len(value) == 2:
         value = vGeo(value)
     if not isinstance(value, vGeo):
-        raise TypeError(f"Expected vGeo or (lat, lon) tuple, got {type(value).__name__}")
+        raise TypeError(
+            f"Expected vGeo or (lat, lon) tuple, got {type(value).__name__}"
+        )
     self.add("GEO", value)
 
 
