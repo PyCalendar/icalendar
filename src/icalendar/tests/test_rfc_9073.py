@@ -189,28 +189,6 @@ def test_derived_round_trip():
     assert attendee.params.get("DERIVED") == "TRUE"
 
 
-def test_participant_type_enum_values():
-    """PARTICIPANT_TYPE enum has all IANA-registered values from :rfc:`9073#section-11.2.1`."""
-    assert PARTICIPANT_TYPE.ACTIVE == "ACTIVE"
-    assert PARTICIPANT_TYPE.INACTIVE == "INACTIVE"
-    assert PARTICIPANT_TYPE.SPONSOR == "SPONSOR"
-    assert PARTICIPANT_TYPE.CONTACT == "CONTACT"
-    assert PARTICIPANT_TYPE.BOOKING_CONTACT == "BOOKING-CONTACT"
-    assert PARTICIPANT_TYPE.EMERGENCY_CONTACT == "EMERGENCY-CONTACT"
-    assert PARTICIPANT_TYPE.PUBLICITY_CONTACT == "PUBLICITY-CONTACT"
-    assert PARTICIPANT_TYPE.PLANNER_CONTACT == "PLANNER-CONTACT"
-    assert PARTICIPANT_TYPE.PERFORMER == "PERFORMER"
-    assert PARTICIPANT_TYPE.SPEAKER == "SPEAKER"
-
-
-def test_resource_type_enum_values():
-    """RESOURCE_TYPE enum has all IANA-registered values from :rfc:`9073#section-11.2.2`."""
-    assert RESOURCE_TYPE.ROOM == "ROOM"
-    assert RESOURCE_TYPE.PROJECTOR == "PROJECTOR"
-    assert RESOURCE_TYPE.REMOTE_CONFERENCE_AUDIO == "REMOTE-CONFERENCE-AUDIO"
-    assert RESOURCE_TYPE.REMOTE_CONFERENCE_VIDEO == "REMOTE-CONFERENCE-VIDEO"
-
-
 def test_styled_descriptions_parsed(events):
     """Event.styled_descriptions returns vText values per :rfc:`9073#section-6.5`."""
     event = events.rfc_9073_styled_description

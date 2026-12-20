@@ -9,6 +9,7 @@ from icalendar.attr import (
     description_property,
     geo_property,
     multi_language_text_property,
+    structured_data_property,
     styled_descriptions_property,
     uid_property,
 )
@@ -65,6 +66,7 @@ class Location(Component):
     uid = uid_property
 
     geo = geo_property
+    structured_data = structured_data_property
     styled_descriptions = styled_descriptions_property
 
     @classmethod

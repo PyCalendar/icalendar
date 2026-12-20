@@ -10,6 +10,7 @@ from icalendar.attr import (
     geo_property,
     multi_language_text_property,
     single_string_enum_property,
+    structured_data_property,
     styled_descriptions_property,
     uid_property,
 )
@@ -83,6 +84,7 @@ class Resource(Component):
     )
 
     geo = geo_property
+    structured_data = structured_data_property
     styled_descriptions = styled_descriptions_property
 
     @classmethod
