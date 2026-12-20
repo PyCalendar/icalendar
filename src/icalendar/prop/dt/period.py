@@ -1,4 +1,4 @@
-"""PERIOD property type from :rfc:`5545`."""
+"""PERIOD property type from :rfc:`5545#section-3.3.9`."""
 
 from __future__ import annotations
 
