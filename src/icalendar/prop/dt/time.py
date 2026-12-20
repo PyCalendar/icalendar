@@ -94,7 +94,7 @@ class vTime(TimeBase):
             >>> vTime(8, 30)
             vTime(08:30:00, Parameters({}))
             >>> vTime.from_ical("133000Z")
-            datetime.time(13, 30, tzinfo=zoneinfo.ZoneInfo(key='UTC'))
+            datetime.time(13, 30, tzinfo=ZoneInfo(key='UTC'))
 
         The following represents 8:30 AM in New York in winter,
         five hours behind UTC, in each of the three formats.
