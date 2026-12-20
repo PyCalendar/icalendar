@@ -1,4 +1,4 @@
-"""N property from :rfc:`6350`."""
+"""N property from :rfc:`6350#section-6.2.2`."""
 
 from typing import Any, ClassVar, NamedTuple
 
@@ -42,7 +42,7 @@ class vN:
     -   honorific suffixes
 
     Semicolons are field separators and are NOT escaped.
-    Commas and backslashes within field values ARE escaped per :rfc:`6350`.
+    Commas and backslashes within field values ARE escaped per :rfc:`6350#section-3.4`.
 
     Parameters:
         fields: Required. Either an :class:`NFields`, a tuple or list of five strings, one per field,
