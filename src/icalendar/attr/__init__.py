@@ -3188,7 +3188,12 @@ def _set_structured_data(
     if not isinstance(value, list):
         value = [value]
     for raw in value:
-        typed = raw if isinstance(raw, (vText, vUri, vBinary)) else vText(str(raw))
+        if isinstance(raw, (vText, vUri, vBinary)):
+            typed = raw
+        elif isinstance(raw, bytes):
+            typed = vBinary(raw)
+        else:
+            typed = vText(str(raw))
         self.add("STRUCTURED-DATA", typed)
 
 
