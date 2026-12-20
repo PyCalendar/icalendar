@@ -964,8 +964,8 @@ class Component(CaselessDict):
         :meta private:
 
         Parameters:
-            end: Required. The end of the calendar component.
             start: Required. The start of the calendar component.
+            end: Required. The end of the calendar component.
 
         Raises:
             ~icalendar.error.InvalidCalendar: If the information is not valid

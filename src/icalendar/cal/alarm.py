@@ -218,8 +218,8 @@ class Alarm(Component):
         triggers the alarm, icalendar does not enforce this requirement.
 
         Returns:
-            A :class:`~icalendar.enums.PROXIMITY` member for known values, a plain
-            :class:`str` for unknown values, or the empty string when absent.
+            A :class:`~icalendar.enums.PROXIMITY` member, a plain :class:`str`
+            for unknown values, or the empty string when absent.
         """,
         preserve_unknown=True,
     )

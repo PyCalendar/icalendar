@@ -3290,7 +3290,10 @@ RSVP. As guidance:
 -   Use ATTENDEE for interoperability with :rfc:`5545` clients
 -   Use PARTICIPANT when the richer :rfc:`9073` structure is needed.
 
-The PARTICIPANT property may appear as a sub-component as follows.
+The returned list is a snapshot. Modifying it does not affect the component;
+use :meth:`~icalendar.cal.component.Component.add_component` instead.
+
+It may appear as follows per :rfc:`9073#section-7.1`.
 
 -   :attr:`Event.participants <icalendar.cal.event.Event.participants>`
 -   :attr:`FreeBusy.participants <icalendar.cal.free_busy.FreeBusy.participants>`
@@ -3300,11 +3303,19 @@ The PARTICIPANT property may appear as a sub-component as follows.
 )
 locations_property = property(
     _locations_fget,
-    doc="All VLOCATION sub-components of this component per :rfc:`9073#section-7.2`.",
+    doc="""All VLOCATION sub-components of this component per :rfc:`9073#section-7.2`.
+
+The returned list is a snapshot. Modifying it does not affect the component;
+use :meth:`~icalendar.cal.component.Component.add_component` instead.
+""",
 )
 resources_property = property(
     _resources_fget,
-    doc="All VRESOURCE sub-components of this component per :rfc:`9073#section-7.3`.",
+    doc="""All VRESOURCE sub-components of this component per :rfc:`9073#section-7.3`.
+
+The returned list is a snapshot. Modifying it does not affect the component;
+use :meth:`~icalendar.cal.component.Component.add_component` instead.
+""",
 )
 
 
