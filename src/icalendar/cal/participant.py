@@ -103,7 +103,7 @@ class Participant(Component):
         /,
         calendar_address: str | None = None,
         description: str | None = None,
-        participant_type: PARTICIPANT_TYPE | str = "",
+        participant_type: PARTICIPANT_TYPE | str | None = None,
         summary: str | None = None,
         uid: str | uuid.UUID | None = None,
     ) -> Self:
@@ -113,12 +113,18 @@ class Participant(Component):
             calendar_address: The :attr:`calendar_address` of the participant.
             description: The :attr:`description` of the participant.
             participant_type: The :attr:`participant_type` of the participant.
+                Required per :rfc:`9073#section-6.4`.
             summary: The :attr:`summary` of the participant.
             uid: The :attr:`uid` of the participant. Generated automatically when not given.
 
         Returns:
             :class:`Participant`
+
+        Raises:
+            TypeError: When ``participant_type`` is not provided.
         """
+        if participant_type is None:
+            raise TypeError("participant_type is required")
         participant: Self = super().new()
         participant.uid = uid if uid is not None else uuid.uuid4()
         participant.calendar_address = calendar_address

@@ -238,7 +238,7 @@ def test_styled_descriptions_roundtrip():
     ("component", "kwargs"),
     [
         (Participant, {"participant_type": PARTICIPANT_TYPE.ACTIVE}),
-        (Location, {"location_name": "Conference Room A"}),
+        (Location, {"name": "Conference Room A"}),
         (Resource, {"resource_name": "Projector"}),
     ],
 )

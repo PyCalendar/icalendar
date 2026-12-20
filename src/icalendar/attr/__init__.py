@@ -25,6 +25,7 @@ from icalendar.prop import (
     vXmlReference,
 )
 from icalendar.prop.conference import Conference
+from icalendar.prop.geo import vGeo
 from icalendar.prop.image import Image
 from icalendar.timezone import tzp
 from icalendar.tools import is_date
@@ -3058,14 +3059,22 @@ def _get_geo(self: Component):
 
     :meta private:
     """
-    return self.get("GEO")
+    values = self.get("GEO")
+    if isinstance(values, list):
+        return values[0] if values else None
+    return values
 
 
 def _set_geo(self: Component, value) -> None:
     """:meta private:"""
     _del_geo(self)
-    if value is not None:
-        self.add("GEO", value)
+    if value is None:
+        return
+    if isinstance(value, tuple) and len(value) == 2:
+        value = vGeo(value)
+    if not isinstance(value, vGeo):
+        raise TypeError(f"Expected vGeo or (lat, lon) tuple, got {type(value).__name__}")
+    self.add("GEO", value)
 
 
 def _del_geo(self: Component) -> None:
@@ -3092,7 +3101,7 @@ def _get_styled_descriptions(self: Component) -> list[vText | vUri]:
     Multiple instances are allowed; at most one may have ``DERIVED=FALSE``.
     """
     values = self.get("STYLED-DESCRIPTION", [])
-    if not isinstance(values, SEQUENCE_TYPES):
+    if not isinstance(values, list):
         return [values]
     return list(values)
 
@@ -3163,7 +3172,7 @@ def _get_structured_data(self: Component) -> list[vText | vUri | vBinary]:
     :meta private:
     """
     values = self.get("STRUCTURED-DATA", [])
-    if not isinstance(values, SEQUENCE_TYPES):
+    if not isinstance(values, list):
         return [values]
     return list(values)
 

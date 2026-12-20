@@ -37,7 +37,7 @@ class Location(Component):
         .. code-block:: pycon
 
             >>> from icalendar import Location
-            >>> loc = Location.new(location_name="Conference Room A")
+            >>> loc = Location.new(name="Conference Room A")
             >>> str(loc.location_name)
             'Conference Room A'
     """
@@ -72,14 +72,14 @@ class Location(Component):
         cls,
         /,
         description: str | None = None,
-        location_name: str | None = None,
+        name: str | None = None,
         uid: str | uuid.UUID | None = None,
     ) -> Self:
         """Create a new VLOCATION component.
 
         Parameters:
             description: The :attr:`description` of the location.
-            location_name: The :attr:`location_name` of the location.
+            name: The :attr:`location_name` of the location.
             uid: The :attr:`uid` of the location. Generated automatically when not given.
 
         Returns:
@@ -88,7 +88,7 @@ class Location(Component):
         location: Self = super().new()
         location.uid = uid if uid is not None else uuid.uuid4()
         location.description = description
-        location.location_name = location_name
+        location.location_name = name
         return location
 
 
