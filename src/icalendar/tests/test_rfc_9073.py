@@ -18,10 +18,12 @@ from icalendar import (
     Participant,
     Resource,
     Todo,
+    vBinary,
     vCalAddress,
     vText,
     vUri,
 )
+from icalendar.prop.geo import vGeo
 
 
 def test_reltype_snooze():
@@ -294,3 +296,25 @@ def test_location_name_multi_language(events):
     values = [str(n) for n in names]
     assert any("Hydrogen" in v for v in values)
     assert any("Hidrogeno" in v for v in values)
+
+
+def test_geo_setter_accepts_tuple():
+    """geo setter accepts a (lat, lon) tuple per :rfc:`5545#section-3.8.1.6`."""
+    loc = Location.new(name="Test")
+    loc.geo = (37.386013, -122.082932)
+    assert isinstance(loc.geo, vGeo)
+
+
+def test_geo_setter_raises_on_bad_type():
+    """geo setter raises TypeError on unsupported input."""
+    loc = Location.new(name="Test")
+    with pytest.raises(TypeError):
+        loc.geo = "not a geo"
+
+
+def test_structured_data_bytes_becomes_vbinary():
+    """bytes passed to structured_data setter converts to vBinary per :rfc:`9073#section-6.6`."""
+    event = Event.new(summary="Test")
+    event.structured_data = b"\x89PNG\r\n"
+    assert len(event.structured_data) == 1
+    assert isinstance(event.structured_data[0], vBinary)
