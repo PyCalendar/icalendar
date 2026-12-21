@@ -23,7 +23,7 @@ class vCategory:
     Within the calendar components, specify categories as a list of strings.
     You can get, set, and delete categories for a component.
 
-    This property can be used in icalendar through its Python attributes of:
+    This property can be used in icalendar through its following Python attributes.
 
     -   :attr:`Available.categories <icalendar.cal.available.Available.categories>`
     -   :attr:`Availability.categories <icalendar.cal.availability.Availability.categories>`

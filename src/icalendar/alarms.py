@@ -202,7 +202,7 @@ class AlarmTime:
 class Alarms:
     """Compute the times and states of alarms for a given component.
 
-    The possible components are:
+    The possible components are listed below.
 
     -   :class:`~icalendar.cal.alarm.Alarm`
     -   :class:`~icalendar.cal.event.Event`
