@@ -56,7 +56,7 @@ class vDatetime(TimeBase):
 
         ..  code-block:: text
 
-            TZID=America/New_York:19970714T133000
+            TZID=TIMEZONE-IDENTIFIER:YYYYMMDDTHHMMSS
 
     Examples:
         The following represents March 2, 2021 at 10:15 AM with local time:
