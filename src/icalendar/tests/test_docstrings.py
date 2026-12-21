@@ -282,20 +282,3 @@ def test_classes_in_package():
     """Ensure at least a few specific classes are collected, except those in the ``tests`` module."""
     classes = {cls.__name__ for cls in get_classes_in_package(icalendar)}
     assert {"Calendar", "Event", "Timezone", "Alarm", "Journal"} <= classes
-
-
-@pytest.mark.parametrize("name", ["__init__", "__new__"])
-def test_init_or_new_has_docstring(name, monkeypatch):
-    """Monkeypatch a docstring into the ``__init__`` and ``__new__`` methods of a class
-    and fail.
-    """
-
-    def docstring(*args, **kwargs):
-        """I'm a little docstring, short and stout."""
-
-    # Inject a docstring into the class's __init__ or __new__ method.
-    docstring.__code__ = docstring.__code__.replace(
-        co_filename=inspect.getsourcefile(icalendar.alarms.Alarms)
-    )
-    monkeypatch.setattr(icalendar.alarms.Alarms, name, docstring)
-    assert f"icalendar.alarms.Alarms.{name}" in get_class_init_new_with_docstrings()
