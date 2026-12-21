@@ -5,7 +5,8 @@ It may be amended as needed.
 As docstrings are fixed, their headings may be removed from this set.
 See https://github.com/PyCalendar/icalendar/issues/1481
 
-Additionally, ensure all classes have no docstrings in their ``__init__`` or ``__new__methods``.
+Additionally, ensure all classes have no docstrings in their ``__init__`` or ``__new__``
+methods.
 https://github.com/collective/icalendar/issues/1620
 """
 
