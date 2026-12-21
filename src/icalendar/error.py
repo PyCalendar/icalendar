@@ -128,6 +128,25 @@ class BrokenCalendarProperty(InvalidCalendar):
     """
 
 
+class UnknownCalendarFormat(InvalidCalendar):
+    """The data is not in a calendar format that icalendar can detect.
+
+    The supported formats are iCalendar, jCal, and xCal.
+    """
+
+
+class NoCalendarsFound(InvalidCalendar):
+    """The data was parsed, but it contains no calendars."""
+
+
+class CalendarInformationLost(ValueError):
+    """The data contains several calendars, but only one was requested.
+
+    Returning one of them would lose the others.
+    Use ``multiple=True`` to get all calendars as a list.
+    """
+
+
 class IncompleteComponent(ValueError):
     """The component is missing attributes.
 
@@ -220,7 +239,7 @@ class JCalParsingError(InvalidCalendar):
         self,
         message: str,
         parser: str | type = "",
-        path: list[str | int] | None | str | int = None,
+        path: list[str | int] | str | int | None = None,
         value: object = _default_value,
     ) -> None:
         self.path = self._get_path(path)
@@ -263,7 +282,7 @@ class JCalParsingError(InvalidCalendar):
             ).with_traceback(e.__traceback__) from e
 
     @staticmethod
-    def _get_path(path: list[str | int] | None | str | int) -> list[str | int]:
+    def _get_path(path: list[str | int] | str | int | None) -> list[str | int]:
         """Return the path as a list.
 
         :meta private:
@@ -279,7 +298,7 @@ class JCalParsingError(InvalidCalendar):
         cls,
         jcal_property: list[object],
         parser: str | type,
-        path: list[str | int] | None | str | int = None,
+        path: list[str | int] | str | int | None = None,
     ) -> None:
         """Validate a jCal property.
 
@@ -339,7 +358,7 @@ class JCalParsingError(InvalidCalendar):
         expected_type: type[str | int | float | bool]
         | tuple[type[str | int | float | bool], ...],
         parser: str | type = "",
-        path: list[str | int] | None | str | int = None,
+        path: list[str | int] | str | int | None = None,
     ) -> None:
         """Validate the type of a jCal value."""
         if not isinstance(jcal, expected_type):
@@ -361,7 +380,7 @@ class JCalParsingError(InvalidCalendar):
         jcal: object,
         expected_type: type[str | int | float | bool],
         parser: str | type = "",
-        path: list[str | int] | None | str | int = None,
+        path: list[str | int] | str | int | None = None,
     ) -> None:
         """Validate the type of each item in a jCal list."""
         path = cls._get_path(path)
@@ -388,7 +407,7 @@ class JCalParsingError(InvalidCalendar):
         name: str,
         kind: str,
         parser: str | type = "",
-        path: list[str | int] | None | str | int = None,
+        path: list[str | int] | str | int | None = None,
     ) -> None:
         r"""Validate a jCal ``name`` as a lowercase iCalendar token.
 
@@ -467,6 +486,7 @@ class XCalParsingError(InvalidCalendar):
 __all__ = [
     "BrokenCalendarProperty",
     "CalendarDecodeError",
+    "CalendarInformationLost",
     "ComponentEndMissing",
     "ComponentStartMissing",
     "FeatureWillBeRemovedInFutureVersion",
@@ -478,5 +498,7 @@ __all__ = [
     "InvalidToken",
     "JCalParsingError",
     "LocalTimezoneMissing",
+    "NoCalendarsFound",
+    "UnknownCalendarFormat",
     "XCalParsingError",
 ]
