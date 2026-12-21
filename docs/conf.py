@@ -224,7 +224,7 @@ napoleon_google_docstring = True
 napoleon_attr_annotations = True
 
 
-# -- sphinx.ext.napoleon configuration ----------------------------------
+# -- sphinx.ext.todo configuration ----------------------------------
 todo_include_todos = True
 
 
