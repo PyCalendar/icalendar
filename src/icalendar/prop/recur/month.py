@@ -26,6 +26,10 @@ class vMonth(int):
     Although :rfc:`5545#section-3.3.10` specifies that the BYMONTH rule part specifies a
     comma-separated list of months of the year, icalendar only accepts a single value.
 
+    See also:
+        For format definitions, see both :rfc:`5545#section-3.3.10` and
+        :rfc:`7529#appendix-A`.
+
     Parameters:
         value: Required. The number of the single month, with an optional ``L`` for leap months.
         params: Parameters for the property.
@@ -37,6 +41,7 @@ class vMonth(int):
         TypeError: If the value is not an integer or string that represents a single month.
 
     Examples:
+        Create various :class:`vMonth` instances, and check whether they're leap months.
 
         ..  code-block:: pycon
 
@@ -49,25 +54,6 @@ class vMonth(int):
             False
             >>> vMonth("5L").leap
             True
-
-        Definition from :rfc:`5545#section-3.3.10`.
-
-        ..  code-block:: text
-
-            "BYMONTH" "=" bymolist
-
-            bymolist    = ( monthnum *("," monthnum) )
-
-            monthnum    = 1*2DIGIT       ;1 to 12
-
-        Definition from :rfc:`7529#appendix-A`:
-
-        ..  code-block:: text
-
-            type-bymonth = element bymonth {
-               xsd:positiveInteger |
-               xsd:string
-            }
     """
 
     params: Parameters
