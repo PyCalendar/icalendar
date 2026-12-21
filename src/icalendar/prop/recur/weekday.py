@@ -44,6 +44,7 @@ class vWeekday(str):
         ValueError: If the weekday is invalid.
 
     Examples:
+        Create new :class:`vWeekday` instances and display some of their attributes.
 
         .. code-block:: pycon
 
@@ -57,17 +58,8 @@ class vWeekday(str):
             >>> vWeekday("-1SU").relative # Last Sunday
             -1
 
-        Definition from :rfc:`5545#section-3.3.10`:
-
-        .. code-block:: text
-
-            weekdaynum = [[plus / minus] ordwk] weekday
-            plus        = "+"
-            minus       = "-"
-            ordwk       = 1*2DIGIT       ;1 to 53
-            weekday     = "SU" / "MO" / "TU" / "WE" / "TH" / "FR" / "SA"
-            ;Corresponding to SUNDAY, MONDAY, TUESDAY, WEDNESDAY, THURSDAY,
-            ;FRIDAY, and SATURDAY days of the week.
+    See also:
+        Format definition in :rfc:`5545#section-3.3.10`.
 
     """
 
