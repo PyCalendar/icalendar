@@ -125,7 +125,6 @@ po: .venv  ## Build .po files
 .PHONY: translation
 translation: .venv  ## Build HTML translations, specifying LOCALE=<LANGUAGE_CODE>
 	cd $(DOCS_DIR) && $(SPHINXBUILD) -b html $(ALLSPHINXOPTS) -E -D language=$(LOCALE) $(BUILDDIR)/html/$(LOCALE)
-#	cd $(DOCS_DIR) && $(SPHINXBUILD) -b html $(ALLSPHINXOPTS) -E -D language=de $(BUILDDIR)/html/de
 	@echo
 	@echo "Build finished. The translated HTML pages are in $(BUILDDIR)/html/$(LOCALE)."
 # /translations
