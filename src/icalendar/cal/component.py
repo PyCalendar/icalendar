@@ -670,13 +670,30 @@ class Component(CaselessDict):
             return f"{error_description}: {bad_input[:truncate_to]} {elipsis}"
         return f"{error_description}: {bad_input}"
 
-    def content_line(self, name, value, sorted: bool = True):
-        """Returns property as content line."""
+    def content_line(self, name: str, value: Any, sorted: bool = True) -> Contentline:
+        """Return a property as a content line.
+
+        Args:
+            name: The property name.
+            value: The property value.
+            sorted: Whether parameters should be lexicographically sorted.
+
+        Returns:
+            The formatted content line.
+        """
         params = getattr(value, "params", Parameters())
         return Contentline.from_parts(name, params, value, sorted=sorted)
 
-    def content_lines(self, sorted: bool = True):
-        """Converts the Component and subcomponents into content lines."""
+    def content_lines(self, sorted: bool = True) -> Contentlines:
+        """Convert the component and its subcomponents into content lines.
+
+        Args:
+            sorted: Whether parameters and properties should be
+                lexicographically sorted.
+
+        Returns:
+            The serialized content lines.
+        """
         contentlines = Contentlines()
         for name, value in self.property_items(sorted=sorted):
             cl = self.content_line(name, value, sorted=sorted)
@@ -684,12 +701,16 @@ class Component(CaselessDict):
         contentlines.append("")  # remember the empty string in the end
         return contentlines
 
-    def to_ical(self, sorted: bool = True):
-        """
-        :param sorted: Whether parameters and properties should be
-                       lexicographically sorted.
-        """
+    def to_ical(self, sorted: bool = True) -> bytes:
+        """Return the iCalendar representation of the component.
 
+        Args:
+            sorted: Whether parameters and properties should be
+                lexicographically sorted.
+
+        Returns:
+            The serialized iCalendar bytes.
+        """
         content_lines = self.content_lines(sorted=sorted)
         return content_lines.to_ical()
 
