@@ -16,6 +16,7 @@ PYTHON_VERSION_MAX = "3.15"
 # You can set these variables from the command line.
 PYTHON_VERSION  ?= $(PYTHON_VERSION_MAX)
 SPHINXOPTS      ?=
+LOCALE          ?=
 VALEOPTS        ?=
 # icalendar version
 VERSION			?=
@@ -25,6 +26,7 @@ ZIZMOROPTS      ?=
 RUFFPATH        = "$(realpath .venv/bin/ruff)"
 SPHINXAUTOBUILD = "$(realpath .venv/bin/sphinx-autobuild)"
 SPHINXBUILD     = "$(realpath .venv/bin/sphinx-build)"
+SPHINXINTL      = "$(realpath .venv/bin/sphinx-intl)"
 TOWNCRIERPATH   = "$(realpath .venv/bin/towncrier)"
 DOCS_DIR        = ./docs/
 BUILDDIR        = ../_build
@@ -104,6 +106,29 @@ sphinx-changes: .venv  ## Build changes to documentation
 	@echo
 	@echo "The overview file is in $(BUILDDIR)/changes."
 # /documentation builders
+
+
+# translations
+.PHONY: gettext
+gettext: .venv  ## Build gettext
+	cd $(DOCS_DIR) && $(SPHINXBUILD) -b gettext $(ALLSPHINXOPTS) $(BUILDDIR)/gettext \
+	&& rsync -a --include='*/' --include='*.pot' --exclude='*' $(BUILDDIR)/gettext/ locale/
+	@echo
+	@echo "Build finished. The gettext files are in $(BUILDDIR)/gettext."
+
+.PHONY: po
+po: .venv  ## Build .po files
+	cd $(DOCS_DIR) && $(SPHINXINTL) update -p $(BUILDDIR)/gettext -d locale -l de -l es
+	@echo
+	@echo "Build finished. The po files are in $(BUILDDIR)/gettext."
+
+.PHONY: translation
+translation: .venv  ## Build HTML translations, specifying LOCALE=<LANGUAGE_CODE>
+	cd $(DOCS_DIR) && $(SPHINXBUILD) -b html $(ALLSPHINXOPTS) -E -D language=$(LOCALE) $(BUILDDIR)/html/$(LOCALE)
+#	cd $(DOCS_DIR) && $(SPHINXBUILD) -b html $(ALLSPHINXOPTS) -E -D language=de $(BUILDDIR)/html/de
+	@echo
+	@echo "Build finished. The translated HTML pages are in $(BUILDDIR)/html/$(LOCALE)."
+# /translations
 
 
 # test
