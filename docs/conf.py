@@ -282,6 +282,6 @@ htmlhelp_basename = "icalendardoc"
 # -- Localization support ----------------------------------------------------------
 language = os.environ.get("READTHEDOCS_LANGUAGE", "en")
 locale_dirs = ["locale/"]
-gettext_compact = True # collapse top-level documentats into a single .pot file
-gettext_uuid = True # make it easier to match unchanged strings across source edits
+gettext_compact = True  # collapse top-level documentats into a single .pot file
+gettext_uuid = True  # make it easier to match unchanged strings across source edits
 gettext_location = False  # omit source line numbers to cut diff noise in .po files
