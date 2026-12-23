@@ -14,6 +14,25 @@ from icalendar.prop.text import vText
 
 
 class vCategory:
+    """List of categories from :rfc:`5545#section-3.8.1.2`.
+
+    Defines categories for a calendar component, serialized as a
+    comma-separated list of ``TEXT`` values.
+
+    Parameters:
+        c_list: A list of category strings, or a single category string.
+        params: Optional parameter dictionary for the property.
+
+    Examples:
+
+        .. code-block:: pycon
+
+            >>> from icalendar.prop import vCategory
+            >>> cat = vCategory(["WORK", "MEETING"])
+            >>> cat.to_ical()
+            b'WORK,MEETING'
+    """
+
     default_value: ClassVar[str] = "TEXT"
     params: Parameters
 
@@ -29,6 +48,11 @@ class vCategory:
         return iter(self.cats)
 
     def to_ical(self) -> bytes:
+        """Serialize the categories to comma-separated iCalendar bytes.
+
+        Returns:
+            The iCalendar-encoded category list.
+        """
         return b",".join(
             [
                 c.to_ical() if hasattr(c, "to_ical") else vText(c).to_ical()
