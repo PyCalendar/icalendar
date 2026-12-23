@@ -445,9 +445,9 @@ To add a new language to icalendar's translations, update the following files.
     In the ``po`` target, append the locale's supported language code as defined under its :ref:`sphinx:intl-options`.
     In the following example, the locales for German and Spanish are already defined.
 
-    ..  code-block:: makefile
+    ..  code-block:: shell
 
-            cd $(DOCS_DIR) && $(SPHINXINTL) update -p $(BUILDDIR)/gettext -d locale -l de -l es
+        cd $(DOCS_DIR) && $(SPHINXINTL) update -p $(BUILDDIR)/gettext -d locale -l de -l es
 
 
 Build the translated documentation
