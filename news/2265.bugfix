@@ -1,0 +1,1 @@
+:meth:`~icalendar.prop.dt.time.vTime.from_ical` now keeps the timezone of the ``TZID`` parameter when parsing :rfc:`5545` time form 3 instead of silently dropping it. I used AI to assist me with this change. @Sealdot

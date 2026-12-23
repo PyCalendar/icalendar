@@ -203,6 +203,10 @@ class vTime(TimeBase):
         # Extract the value part if parameters are present per
         # https://datatracker.ietf.org/doc/html/rfc5545.html#section-3.3.5
         # Form #3: TZID=America/New_York:083000
+        if tzinfo is None and ical.startswith("TZID="):
+            tzid, _, _ = ical[5:].partition(":")
+            if tzid:
+                tzinfo = tzp.timezone(tzid)
         ical = ical.rpartition(":")[2]
 
         if utc := ical.endswith("Z"):
