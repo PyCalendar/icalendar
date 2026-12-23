@@ -45,6 +45,7 @@ undotted
 (?i)unescaped
 uv
 vCard
+Weblate
 xCal
 xinclude
 Xcode
