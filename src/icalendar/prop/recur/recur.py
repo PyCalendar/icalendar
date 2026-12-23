@@ -76,16 +76,6 @@ class vRecur(CaselessDict):
         For more recurring iCalendar libraries, see
         `Related Projects <https://github.com/PyCalendar/icalendar/blob/main/README.rst#related-projects>`_.
 
-    Todo:
-        Logical rules that are not enforced by icalendar.
-        -   For each RRULE, a DTSTART must exist in the same component.
-        -   DTSTART defines the first instance in the recurrence set.
-        -   UNTIL must be after DTSTART.
-        -   One of UNTIL or COUNT must exist.
-        -   EXDATE must be after DTSTART.
-        -   EXDATE must be before UNTIL.
-        -   Disallow setting more than one :class:`vRecur` subcomponent per component.
-
     Parameters:
         *args: Positional arguments.
         params: Additional property parameters.
