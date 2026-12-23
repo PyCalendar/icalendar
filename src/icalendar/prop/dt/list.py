@@ -34,10 +34,9 @@ class vDDDLists:
 
         ..  code-block:: pycon
 
-            >>> from icalendar.prop.dt.types import vDDDTypes
-            >>> from icalendar.prop.dt.list import vDDDLists
+            >>> from icalendar import vDDDLists
             >>> import datetime as dt
-            >>> vddd_list = vDDDLists([vDDDTypes(dt.datetime(2023, 1, 1)), vDDDTypes(dt.datetime(2023, 1, 2))])
+            >>> vddd_list = vDDDLists([dt.datetime(2023, 1, 1), dt.datetime(2023, 1, 2)])
             >>> vddd_list.dts
             [vDDDTypes(2023-01-01 00:00:00, Parameters({})), vDDDTypes(2023-01-02 00:00:00, Parameters({}))]
     """
