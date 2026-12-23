@@ -72,6 +72,10 @@ class vRecur(CaselessDict):
     icalendar does not compute a recurrence set. Clients should follow the
     :rfc:`RRULE specification <5545#section-3.8.5.3>` when generating a recurrence set.
 
+    See also:
+        For more recurring iCalendar libraries, see
+        `Related Projects <https://github.com/PyCalendar/icalendar/blob/main/README.rst#related-projects>`_.
+
     Todo:
         Logical rules that are not enforced by icalendar.
         -   For each RRULE, a DTSTART must exist in the same component.
