@@ -396,6 +396,9 @@ There are two workflows for translations of the documentation.
     When your changes are accepted, the documentation will be published with your translations.
     This workflow requires almost no technical knowledge.
 
+Weblate provides an `overview of the workflows <https://docs.weblate.org/en/latest/admin/continuous.html>`__.
+
+
 
 ..  _development-update-translation-files:
 
@@ -472,5 +475,5 @@ The following example builds only the German translation of documentation.
 Weblate
 '''''''
 
-Weblate requires that translators have an account.
-Link to account.
+Weblate requires that translators `register an account <https://docs.weblate.org/en/latest/user/profile.html>`__.
+
