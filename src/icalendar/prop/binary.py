@@ -17,7 +17,7 @@ class vBinary:
     """Binary property values are Base64 encoded.
 
     ..  versionremoved:: 0.0.0
-        Removed ``obj`` attribute, use :attr:`bytes` to access the binary content.
+        Removed ``obj`` attribute, use :attr:`~icalendar.prop.binary.vBinary.bytes` to access the binary content.
 
         .. seealso:: :ref:`vbinary-obj-removed`.
     """
@@ -58,7 +58,7 @@ class vBinary:
         """The Base64-encoded string view of this value.
 
         This is the same string that :meth:`to_ical` produces, exposed as
-        a plain :class:`str` instead of :class:`bytes` so you don't need to
+        a plain :class:`str` instead of ``bytes`` so you don't need to
         call :func:`base64.b64encode` yourself. See :issue:`1550`.
 
         Returns:
@@ -70,7 +70,7 @@ class vBinary:
     def base64data(self, value: str) -> None:
         """Set this value from a Base64-encoded string.
 
-        The decoded raw bytes are stored in :attr:`bytes`, so non-UTF-8
+        The decoded raw bytes are stored in :attr:`~icalendar.prop.binary.vBinary.bytes`, so non-UTF-8
         payloads round-trip losslessly.
 
         Parameters:
