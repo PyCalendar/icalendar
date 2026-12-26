@@ -14,6 +14,50 @@ from icalendar.prop.text import vText
 
 
 class vCategory:
+    """This property defines the categories for a component.
+
+    The categories property is used to specify categories or subtypes of the
+    calendar component. The categories are useful to search for a calendar
+    component of a particular type and category.
+
+    Within the calendar components, specify categories as a list of strings.
+    You can get, set, and delete categories for a component.
+
+    This property can be used in icalendar through its following Python attributes.
+
+    -   :attr:`Available.categories <icalendar.cal.available.Available.categories>`
+    -   :attr:`Availability.categories <icalendar.cal.availability.Availability.categories>`
+    -   :attr:`Calendar.categories <icalendar.cal.calendar.Calendar.categories>`
+    -   :attr:`Event.categories <icalendar.cal.event.Event.categories>`
+    -   :attr:`Journal.categories <icalendar.cal.journal.Journal.categories>`
+    -   :attr:`Todo.categories <icalendar.cal.todo.Todo.categories>`
+
+    The categories property for ``Available`` and ``Availability`` complies with
+    :rfc:`7953#section-3.1`, for ``Event``, ``Journal``, and ``Todo`` with
+    :rfc:`5545#section-3.8.1.2`, and for ``Calendar`` with :rfc:`7986#section-5.6`.
+
+    Todo:
+        At present, icalendar doesn't take the LANGUAGE parameter as defined
+        in :rfc:`5545#section-3.2.10` into account.
+
+    Parameters:
+        c_list: Required. The categories to use.
+        params: The parameters to use.
+
+    Example:
+        ..  code-block:: pycon
+
+            >>> from icalendar import vCategory, Event
+            >>> c = vCategory(["Work", "Play"])
+            >>> e = Event()
+            >>> e.categories=c
+            >>> print(e.to_ical().decode())
+            BEGIN:VEVENT
+            CATEGORIES:Work,Play
+            END:VEVENT
+
+    """
+
     default_value: ClassVar[str] = "TEXT"
     params: Parameters
 

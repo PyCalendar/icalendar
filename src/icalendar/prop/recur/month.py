@@ -15,31 +15,46 @@ if TYPE_CHECKING:
 
 
 class vMonth(int):
-    """The number of the month for recurrence.
+    """The numbers of the month for a recurrence rule corresponding to
+    the BYMONTH rule part.
 
-    In :rfc:`5545`, this is just an int.
-    In :rfc:`7529`, this can be followed by `L` to indicate a leap month.
+    In :rfc:`5545#section-3.3.10`, this is an integer between ``1`` and ``12``
+    for Gregorian calendars.
+    In :rfc:`7529#section-4.2`, this can be followed by ``L`` to indicate a leap month for
+    Hebrew calendars, or extended to ``13`` for Ethiopian calendars.
 
-    .. code-block:: pycon
+    Although :rfc:`5545#section-3.3.10` specifies that the BYMONTH rule part specifies a
+    comma-separated list of months of the year, icalendar only accepts a single value.
 
-        >>> from icalendar import vMonth
-        >>> vMonth(1) # first month January
-        vMonth('1')
-        >>> vMonth("5L") # leap month in Hebrew calendar
-        vMonth('5L')
-        >>> vMonth(1).leap
-        False
-        >>> vMonth("5L").leap
-        True
+    Parameters:
+        value: Required. The number of the single month, with an optional ``L`` for leap months.
+        params: Parameters for the property.
 
-    Definition from RFC:
+    Returns:
+        A new :class:`vMonth` instance.
 
-    .. code-block:: text
+    Raises:
+        TypeError: If the value is not an integer or string that represents a single month.
 
-        type-bymonth = element bymonth {
-           xsd:positiveInteger |
-           xsd:string
-        }
+    Examples:
+        Create various :class:`vMonth` instances, and check whether they're leap months.
+
+        ..  code-block:: pycon
+
+            >>> from icalendar import vMonth
+            >>> vMonth(1) # first month January
+            vMonth('1')
+            >>> vMonth("5L") # leap month in Hebrew calendar
+            vMonth('5L')
+            >>> vMonth(1).leap
+            False
+            >>> vMonth("5L").leap
+            True
+
+    See also:
+        For format definitions, see both :rfc:`5545#section-3.3.10` and
+        :rfc:`7529#appendix-A`.
+
     """
 
     params: Parameters

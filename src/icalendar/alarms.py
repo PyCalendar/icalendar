@@ -41,11 +41,10 @@ Parent = Event | Todo
 class AlarmTime:
     """Represents a computed alarm occurrence with its timing and state.
 
-    An AlarmTime instance combines an alarm component with its resolved
-    trigger time and additional state information, such as acknowledgment
-    and snoozing.
-
-    Create an instance of ``AlarmTime`` with any of its parameters.
+    An ``AlarmTime`` instance combines an :class:`~icalendar.cal.alarm.Alarm`
+    component with its resolved trigger time and additional state information,
+    such as acknowledgment and snoozing, per :rfc:`9074#section-6` and
+    :rfc:`9074#section-7`.
 
     Parameters:
         alarm: Required. The underlying alarm component.
@@ -55,6 +54,20 @@ class AlarmTime:
         parent: Parent component to which the alarm refers.
         snoozed_until: Datetime in UTC until which
             the alarm has been snoozed.
+
+    Returns:
+        A new :class:`AlarmTime` instance.
+
+    Example:
+        ..  code-block:: pycon
+
+            >>> from datetime import datetime as dt
+            >>> from icalendar import Alarm, AlarmTime
+            >>> at = AlarmTime(Alarm(), dt(2026, 1, 1, 12, 0, 0))
+            >>> at.alarm
+            VALARM({})
+            >>> at.trigger
+            datetime.datetime(2026, 1, 1, 12, 0)
     """
 
     def __init__(
@@ -187,47 +200,63 @@ class AlarmTime:
 
 
 class Alarms:
-    """Compute the times and states of alarms.
+    """Compute the times and states of alarms for a given component.
 
-    This is an example using RFC 9074.
-    One alarm is 30 minutes before the event and acknowledged.
-    Another alarm is 15 minutes before the event and still active.
+    The possible components are listed below.
 
-    >>> from icalendar import Event, Alarms
-    >>> event = Event.from_ical(
-    ... '''BEGIN:VEVENT
-    ... CREATED:20210301T151004Z
-    ... UID:AC67C078-CED3-4BF5-9726-832C3749F627
-    ... DTSTAMP:20210301T151004Z
-    ... DTSTART;TZID=America/New_York:20210302T103000
-    ... DTEND;TZID=America/New_York:20210302T113000
-    ... SUMMARY:Meeting
-    ... BEGIN:VALARM
-    ... UID:8297C37D-BA2D-4476-91AE-C1EAA364F8E1
-    ... TRIGGER:-PT30M
-    ... ACKNOWLEDGED:20210302T150004Z
-    ... DESCRIPTION:Event reminder
-    ... ACTION:DISPLAY
-    ... END:VALARM
-    ... BEGIN:VALARM
-    ... UID:8297C37D-BA2D-4476-91AE-C1EAA364F8E1
-    ... TRIGGER:-PT15M
-    ... DESCRIPTION:Event reminder
-    ... ACTION:DISPLAY
-    ... END:VALARM
-    ... END:VEVENT
-    ... ''')
-    >>> alarms = Alarms(event)
-    >>> len(alarms.times)   # all alarms including those acknowledged
-    2
-    >>> len(alarms.active)  # the alarms that are not acknowledged, yet
-    1
-    >>> alarms.active[0].trigger  # this alarm triggers 15 minutes before 10:30
-    datetime.datetime(2021, 3, 2, 10, 15, tzinfo=ZoneInfo(key='America/New_York'))
+    -   :class:`~icalendar.cal.alarm.Alarm`
+    -   :class:`~icalendar.cal.event.Event`
+    -   :class:`~icalendar.cal.todo.Todo`
 
-    RFC 9074 specifies that alarms can also be triggered by proximity.
-    This is not implemented yet.
-    """
+    Parameters:
+        component: If given, the component that contains the alarms.
+
+    Returns:
+        A new :class:`Alarms` instance.
+
+    Todo:
+        :rfc:`9074` specifies that alarms can also be triggered by proximity.
+        This is not implemented yet.
+
+    Example:
+        One alarm is 30 minutes before the event and acknowledged.
+        Another alarm is 15 minutes before the event and still active.
+
+        ..  code-block:: pycon
+
+            >>> from icalendar import Event, Alarms
+            >>> event = Event.from_ical(
+            ... '''BEGIN:VEVENT
+            ... CREATED:20210301T151004Z
+            ... UID:AC67C078-CED3-4BF5-9726-832C3749F627
+            ... DTSTAMP:20210301T151004Z
+            ... DTSTART;TZID=America/New_York:20210302T103000
+            ... DTEND;TZID=America/New_York:20210302T113000
+            ... SUMMARY:Meeting
+            ... BEGIN:VALARM
+            ... UID:8297C37D-BA2D-4476-91AE-C1EAA364F8E1
+            ... TRIGGER:-PT30M
+            ... ACKNOWLEDGED:20210302T150004Z
+            ... DESCRIPTION:Event reminder
+            ... ACTION:DISPLAY
+            ... END:VALARM
+            ... BEGIN:VALARM
+            ... UID:8297C37D-BA2D-4476-91AE-C1EAA364F8E1
+            ... TRIGGER:-PT15M
+            ... DESCRIPTION:Event reminder
+            ... ACTION:DISPLAY
+            ... END:VALARM
+            ... END:VEVENT
+            ... ''')
+            >>> alarms = Alarms(event)
+            >>> len(alarms.times)   # all alarms including those acknowledged
+            2
+            >>> len(alarms.active)  # the alarms that are not acknowledged, yet
+            1
+            >>> alarms.active[0].trigger  # this alarm triggers 15 minutes before 10:30
+            datetime.datetime(2021, 3, 2, 10, 15, tzinfo=ZoneInfo(key='America/New_York'))
+
+    """  # noqa: E501
 
     def __init__(self, component: Alarm | Event | Todo | None = None) -> None:
         self._absolute_alarms: list[Alarm] = []

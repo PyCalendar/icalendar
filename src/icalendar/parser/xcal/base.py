@@ -26,6 +26,9 @@ class XCalParser:
 
     An element is passed to the parser.
     The element and its child elements can be inspected and marked as parsed.
+
+    Parameters:
+        element: Required. The element to parse.
     """
 
     def __init__(self, element: Element | ElementAdapter) -> None:

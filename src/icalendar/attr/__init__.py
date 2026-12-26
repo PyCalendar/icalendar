@@ -772,7 +772,7 @@ The categories property for ``Available`` and ``Availability`` complies with
 :rfc:`7953#section-3.1`, for ``Event``, ``Journal``, and ``Todo`` with
 :rfc:`5545#section-3.8.1.2`, and for ``Calendar`` with :rfc:`7986#section-5.6`.
 
-Note:
+Todo:
     At present, icalendar doesn't take the LANGUAGE parameter as defined
     in :rfc:`5545#section-3.2.10` into account.
 
@@ -798,7 +798,8 @@ Example:
         True
 
 See also:
-    :attr:`Component.concepts <icalendar.cal.component.Component.concepts>`
+    -   :attr:`~icalendar.prop.categories.vCategory`
+    -   :attr:`Component.concepts <icalendar.cal.component.Component.concepts>`
 """,
 )
 

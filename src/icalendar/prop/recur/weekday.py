@@ -29,31 +29,37 @@ WEEKDAY_RULE = re.compile(
 
 
 class vWeekday(str):
-    """Either a ``weekday`` or a ``weekdaynum``.
+    """Either a ``weekday`` or a ``weekdaynum`` for a recurrence rule part.
 
-    .. code-block:: pycon
+    Parameters:
+        value: Required. The ``weekday`` or ``weekdaynum`` value.
+        encoding: The encoding of the property value.
+            Defaults to :const:`~icalendar.parser_tools.DEFAULT_ENCODING`.
+        params: Parameter dictionary for the property.
 
-        >>> from icalendar import vWeekday
-        >>> vWeekday("MO") # Simple weekday
-        'MO'
-        >>> vWeekday("2FR").relative # Second friday
-        2
-        >>> vWeekday("2FR").weekday
-        'FR'
-        >>> vWeekday("-1SU").relative # Last Sunday
-        -1
+    Returns:
+        A new :class:`vWeekday` instance.
 
-    Definition from :rfc:`5545#section-3.3.10`:
+    Raises:
+        ValueError: If the weekday is invalid.
 
-    .. code-block:: text
+    Examples:
+        Create new :class:`vWeekday` instances and display some of their attributes.
 
-        weekdaynum = [[plus / minus] ordwk] weekday
-        plus        = "+"
-        minus       = "-"
-        ordwk       = 1*2DIGIT       ;1 to 53
-        weekday     = "SU" / "MO" / "TU" / "WE" / "TH" / "FR" / "SA"
-        ;Corresponding to SUNDAY, MONDAY, TUESDAY, WEDNESDAY, THURSDAY,
-        ;FRIDAY, and SATURDAY days of the week.
+        .. code-block:: pycon
+
+            >>> from icalendar import vWeekday
+            >>> vWeekday("MO") # Simple weekday
+            'MO'
+            >>> vWeekday("2FR").relative # Second friday
+            2
+            >>> vWeekday("2FR").weekday
+            'FR'
+            >>> vWeekday("-1SU").relative # Last Sunday
+            -1
+
+    See also:
+        Format definition in :rfc:`5545#section-3.3.10`.
 
     """
 

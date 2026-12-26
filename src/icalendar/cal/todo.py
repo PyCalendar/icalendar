@@ -71,7 +71,10 @@ class Todo(Component):
     seminar on Internet Calendaring".
 
     Examples:
-        Create a new Todo:
+
+        Create a new Todo.
+
+        ..  code-block:: pycon
 
             >>> from icalendar import Todo
             >>> todo = Todo.new()
@@ -83,7 +86,7 @@ class Todo(Component):
 
         Complete the example Todo.
 
-        .. code-block:: pycon
+        ..  code-block:: pycon
 
             >>> from datetime import datetime, timezone
             >>> from icalendar import Todo, STATUS

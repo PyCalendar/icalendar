@@ -1,4 +1,4 @@
-"""PERIOD property type from :rfc:`5545`."""
+"""PERIOD property type from :rfc:`5545#section-3.3.9`."""
 
 from __future__ import annotations
 
@@ -73,20 +73,18 @@ def _to_period_datetimes(
 
 
 class vPeriod(TimeBase):
-    """A span of time, written either as a start and an end or as a start and a duration.
+    """A period of time, as a start and with either an end or a duration, per
+    :rfc:`5545#section-3.3.9`.
 
     The value is a tuple of two :class:`datetime.datetime` objects, or of a
-    datetime and a :class:`datetime.timedelta`. Whichever way it was written,
-    :attr:`start`, :attr:`end`, and :attr:`duration` are all available, and
-    :attr:`by_duration` says which of the two forms is written back out.
+    datetime and a :class:`datetime.timedelta`. For both forms, :attr:`start`,
+    :attr:`end`, and :attr:`duration` are all available. Further, conforming with :rfc:`5545#section-3.3.9`, the start must come before the end, and a duration must
+    be positive. A half of the tuple written as a date only does not conform. Such a
+    half is read as midnight in the timezone of the other half if it has one, else
+    midnight in the local timezone, so that a calendar which omits times can still be
+    parsed.
 
-    Conforming with :rfc:`5545#section-3.3.9`, a period is built from datetimes
-    only, the start must come before the end, and a duration must be positive.
-    A half written as a date does not conform. Such a half is read as midnight,
-    in the timezone of the other half where it has one, so that a calendar that
-    gets this wrong can still be read and written.
-
-    ``FREEBUSY`` holds periods directly. ``RDATE`` holds them through
+    FREEBUSY holds periods directly. RDATE holds them through
     :class:`~icalendar.prop.dt.list.vDDDLists`, which splits a comma separated
     list and hands each value to :class:`~icalendar.prop.dt.types.vDDDTypes`.
     The halves themselves are parsed by
@@ -94,7 +92,7 @@ class vPeriod(TimeBase):
     :class:`~icalendar.prop.dt.duration.vDuration`.
 
     Parameters:
-        per: The start of the period, and either its end or its duration.
+        per: Required. The start of the period, and either its end or its duration.
         params: The parameters of the property.
 
     Raises:
@@ -107,12 +105,15 @@ class vPeriod(TimeBase):
         January 2, 1997, and one that starts at 18:00:00 UTC and lasts 5 hours
         and 30 minutes:
 
-        .. code-block:: ics
+        ..  code-block:: ics
 
             19970101T180000Z/19970102T070000Z
             19970101T180000Z/PT5H30M
 
-        .. code-block:: pycon
+        Create a :class:`~icalendar.prop.dt.period.vPeriod` by parsing an iCalendar
+        period object, and display the result.
+
+        ..  code-block:: pycon
 
             >>> from icalendar.prop import vPeriod
             >>> period = vPeriod.from_ical("19970101T180000Z/19970102T070000Z")
@@ -122,16 +123,16 @@ class vPeriod(TimeBase):
             >>> vPeriod(period).duration
             datetime.timedelta(seconds=19800)
 
-        A half written as a date is read as midnight:
+        ..  versionchanged:: 7.3.0
 
-        .. code-block:: pycon
+            A :class:`~icalendar.prop.dt.period.vPeriod` with dates only sets its start
+            and end times to midnight.
 
-            >>> vPeriod(vPeriod.from_ical("19970101/19970102")).to_ical()
-            b'19970101T000000/19970102T000000'
+            ..  code-block:: pycon
 
-    ..  versionchanged:: 7.3.0
+                >>> vPeriod(vPeriod.from_ical("19970101/19970102")).to_ical()
+                b'19970101T000000/19970102T000000'
 
-        A period written with dates is read as midnight.
     """
 
     default_value: ClassVar[str] = "PERIOD"

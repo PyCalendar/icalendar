@@ -15,9 +15,10 @@ class XCalRegexMatcher:
     """Match a regex and provide consistent error messages.
 
     Parameters:
-        regex: The regex to match.
-        expected_message: The start of the error message saying what is expected.
-        flags: The regex flags to use. Only used of regex is a string.
+        expected_message: Required. The start of the error message,
+            saying what is expected.
+        flags: Required. The regex flags to use. Only used if ``regex`` is a string.
+        regex: Required. The regex to match.
     """
 
     def __init__(self, regex: str | re.Pattern, expected_message: str, flags: int = 0):

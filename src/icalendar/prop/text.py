@@ -73,9 +73,9 @@ class vText(str):
     Use the LANGUAGE property parameter to set the language of the text.
 
     When the TEXT object is created, CONTROL characters other than HTAB
-    are removed so both :meth:`to_ical` and :meth:`to_jcal` stay valid
+    are removed, so both :meth:`to_ical` and :meth:`to_jcal` stay valid
     :rfc:`5545#section-3.3.11` TEXT. Parsing does not raise; the value is corrected.
-    When the TEXT object is serialized to an icalendar stream, COMMA,
+    When the TEXT object is serialized to an iCalendar stream, COMMA,
     SEMICOLON, BACKSLASH, and line breaks are escaped.
 
     Contrast TEXT with the UNKNOWN value data type specified in :rfc:`7265#section-5`.
@@ -88,6 +88,15 @@ class vText(str):
     ..  versionchanged:: 0.0.0
 
         Remove CONTROL characters other than HTAB.
+
+    Parameters:
+        value: Required. The value of the property.
+        encoding: The encoding to use when decoding the value. Defaults to
+            :const:`~icalendar.parser_tools.DEFAULT_ENCODING`.
+        params: Parameters for the property.
+
+    Returns:
+        A new :class:`vText` instance.
 
     Examples:
 

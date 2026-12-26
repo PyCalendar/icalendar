@@ -14,7 +14,7 @@ if TYPE_CHECKING:
 class InvalidCalendar(ValueError):
     """The calendar given is not valid.
 
-    This calendar does not conform with RFC 5545 or breaks other RFCs.
+    This calendar does not conform with :rfc:`5545` or breaks other RFCs.
     """
 
 
@@ -26,7 +26,14 @@ class InvalidToken(InvalidCalendar):
 
 
 class ICalParsingError(InvalidCalendar):
-    """Could not parse an iCalendar."""
+    """Could not parse an iCalendar.
+
+    Parameters:
+        message: Required. The error message.
+        line: The line that caused the error.
+        line_number: The line number that caused the error.
+        value: The value that caused the error.
+    """
 
     def __init__(
         self,
@@ -74,7 +81,7 @@ class CalendarDecodeError(InvalidCalendar):
     ..  versionadded:: 0.0.0
 
     Parameters:
-        error: The error raised while decoding the data.
+        error: Required. The error raised while decoding the data.
     """
 
     encoding: str
