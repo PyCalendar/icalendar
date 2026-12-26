@@ -1,0 +1,11 @@
+BEGIN:VEVENT
+SUMMARY:Party at the lab. Bring your own reactor.
+DTSTART:20261201T180000Z
+DTEND:20261201T220000Z
+UID:rfc9073-location-multilang@example.com
+BEGIN:VLOCATION
+UID:rfc9073-location-multilang-uid@example.com
+NAME;LANGUAGE=en:Hydrogen Line Hackerspace
+NAME;LANGUAGE=es:Espacio Maker de la Linea de Hidrogeno
+END:VLOCATION
+END:VEVENT

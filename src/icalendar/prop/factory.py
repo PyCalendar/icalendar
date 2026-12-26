@@ -44,8 +44,6 @@ if TYPE_CHECKING:
 class TypesFactory(CaselessDict):
     """Factory for all value types defined in :rfc:`5545` and subsequent RFCs.
 
-    On initialization, this class sets its keys to uppercase.
-
     The value and parameter names don't overlap. So one factory is enough for
     both kinds.
     """
@@ -188,6 +186,15 @@ class TypesFactory(CaselessDict):
             "exrule": "recur",
             "rdate": "date-time-list",
             "rrule": "recur",
+            # RFC 7986 properties
+            "name": "text",
+            # RFC 9073 properties
+            "location-type": "text",
+            "participant-type": "text",
+            "resource-type": "text",
+            "calendar-address": "cal-address",
+            "styled-description": "text",  # VALUE can be TEXT or URI; full dispatch tracked in #656
+            "structured-data": "unknown",  # VALUE varies by FMTTYPE; full dispatch tracked in #656
             # Alarm Component Properties
             "action": "text",
             "repeat": "integer",

@@ -25,6 +25,7 @@ from icalendar.prop import (
     vXmlReference,
 )
 from icalendar.prop.conference import Conference
+from icalendar.prop.geo import vGeo
 from icalendar.prop.image import Image
 from icalendar.timezone import tzp
 from icalendar.tools import is_date
@@ -34,6 +35,9 @@ if TYPE_CHECKING:
 
     from icalendar.cal import Component
     from icalendar.cal.event import Event
+    from icalendar.cal.location import Location
+    from icalendar.cal.participant import Participant
+    from icalendar.cal.resource import Resource
     from icalendar.cal.todo import Todo
 
 
@@ -827,7 +831,8 @@ def _set_attendees(self: Component, value: ATTENDEE_TYPE_SETTER):
     :meta private:
 
     Parameters:
-        value: Required. The attendee type to use when setting attendees.
+        value: One or more attendees as :class:`~icalendar.prop.cal_address.vCalAddress`
+            or :class:`str`, or ``None`` to remove all attendees.
     """
     _del_attendees(self)
     if value is None:
@@ -3014,6 +3019,306 @@ Example:
 )
 
 
+def _get_calendar_address(self: Component) -> vCalAddress | None:
+    """CALENDAR-ADDRESS defines the scheduling address for a PARTICIPANT.
+
+    :meta private:
+
+    Per :rfc:`9073#section-6.4`, this is used to link a PARTICIPANT
+    to a calendar user address for scheduling purposes.
+    """
+    return self.get("CALENDAR-ADDRESS")
+
+
+def _set_calendar_address(self: Component, value: vCalAddress | str | None) -> None:
+    """:meta private:"""
+    _del_calendar_address(self)
+    if value is not None:
+        self.add("CALENDAR-ADDRESS", value)
+
+
+def _del_calendar_address(self: Component) -> None:
+    """:meta private:"""
+    self.pop("CALENDAR-ADDRESS")
+
+
+calendar_address_property = property(
+    _get_calendar_address,
+    _set_calendar_address,
+    _del_calendar_address,
+    doc="""The scheduling address for this participant per :rfc:`9073#section-6.4`.
+
+Returns a :class:`~icalendar.prop.cal_address.vCalAddress` instance,
+or ``None`` when absent.
+""",
+)
+
+
+def _get_geo(self: Component):
+    """GEO property per :rfc:`5545#section-3.8.1.6`.
+
+    :meta private:
+    """
+    values = self.get("GEO")
+    if isinstance(values, list):
+        return values[0] if values else None
+    return values
+
+
+def _set_geo(self: Component, value) -> None:
+    """:meta private:"""
+    _del_geo(self)
+    if value is None:
+        return
+    if isinstance(value, tuple) and len(value) == 2:
+        value = vGeo(value)
+    if not isinstance(value, vGeo):
+        raise TypeError(
+            f"Expected vGeo or (lat, lon) tuple, got {type(value).__name__}"
+        )
+    self.add("GEO", value)
+
+
+def _del_geo(self: Component) -> None:
+    """:meta private:"""
+    self.pop("GEO")
+
+
+geo_property = property(
+    _get_geo,
+    _set_geo,
+    _del_geo,
+    doc="""The geographic position per :rfc:`5545#section-3.8.1.6`.
+
+Returns a :class:`~icalendar.prop.geo.vGeo` instance, or ``None`` when absent.
+""",
+)
+
+
+def _get_styled_descriptions(self: Component) -> list[vText | vUri]:
+    """STYLED-DESCRIPTION per :rfc:`9073#section-6.5`.
+
+    :meta private:
+
+    Multiple instances are allowed; at most one may have ``DERIVED=FALSE``.
+    """
+    values = self.get("STYLED-DESCRIPTION", [])
+    if not isinstance(values, list):
+        return [values]
+    return list(values)
+
+
+def _set_styled_descriptions(
+    self: Component, value: list[vText | vUri | str] | vText | vUri | str | None
+) -> None:
+    """:meta private:"""
+    _del_styled_descriptions(self)
+    if value is None:
+        return
+    if not isinstance(value, list):
+        value = [value]
+    for raw in value:
+        typed = raw if isinstance(raw, (vText, vUri)) else vText(str(raw))
+        self.add("STYLED-DESCRIPTION", typed)
+
+
+def _del_styled_descriptions(self: Component) -> None:
+    """:meta private:"""
+    self.pop("STYLED-DESCRIPTION", None)
+
+
+styled_descriptions_property = property(
+    _get_styled_descriptions,
+    _set_styled_descriptions,
+    _del_styled_descriptions,
+    doc="""The styled descriptions of this component per :rfc:`9073#section-6.5`.
+
+A STYLED-DESCRIPTION provides an alternative representation of the
+DESCRIPTION using a styled media type such as ``text/html``. The value is
+either :class:`~icalendar.prop.text.vText` (VALUE=TEXT, the default) or
+:class:`~icalendar.prop.uri.vUri` (VALUE=URI).
+
+Multiple instances are allowed. At most one may have DERIVED=FALSE; all
+others MUST carry ``DERIVED=TRUE``. When any STYLED-DESCRIPTION is present,
+the plain DESCRIPTION should either be absent or have ``DERIVED=TRUE``.
+
+Setting this property replaces all existing values. A :class:`str` is
+converted to :class:`~icalendar.prop.text.vText`. Setting ``None`` removes
+all values, as does deleting the property.
+
+.. seealso::
+
+    :attr:`Event.styled_descriptions
+    <icalendar.cal.event.Event.styled_descriptions>`,
+    :attr:`Todo.styled_descriptions
+    <icalendar.cal.todo.Todo.styled_descriptions>`,
+    :attr:`Journal.styled_descriptions
+    <icalendar.cal.journal.Journal.styled_descriptions>`,
+    :attr:`Participant.styled_descriptions
+    <icalendar.cal.participant.Participant.styled_descriptions>`,
+    :attr:`Location.styled_descriptions
+    <icalendar.cal.location.Location.styled_descriptions>`,
+    :attr:`Resource.styled_descriptions
+    <icalendar.cal.resource.Resource.styled_descriptions>`,
+    :attr:`FreeBusy.styled_descriptions
+    <icalendar.cal.free_busy.FreeBusy.styled_descriptions>`,
+    :attr:`Alarm.styled_descriptions
+    <icalendar.cal.alarm.Alarm.styled_descriptions>`.
+""",
+)
+
+
+def _get_structured_data(self: Component) -> list[vText | vUri | vBinary]:
+    """STRUCTURED-DATA per :rfc:`9073#section-6.6`.
+
+    :meta private:
+    """
+    values = self.get("STRUCTURED-DATA", [])
+    if not isinstance(values, list):
+        return [values]
+    return list(values)
+
+
+def _set_structured_data(
+    self: Component,
+    value: list[vText | vUri | vBinary | str] | vText | vUri | vBinary | str | None,
+) -> None:
+    """:meta private:"""
+    _del_structured_data(self)
+    if value is None:
+        return
+    if not isinstance(value, list):
+        value = [value]
+    for raw in value:
+        if isinstance(raw, (vText, vUri, vBinary)):
+            typed = raw
+        elif isinstance(raw, bytes):
+            typed = vBinary(raw)
+        else:
+            typed = vText(str(raw))
+        self.add("STRUCTURED-DATA", typed)
+
+
+def _del_structured_data(self: Component) -> None:
+    """:meta private:"""
+    self.pop("STRUCTURED-DATA", None)
+
+
+structured_data_property = property(
+    _get_structured_data,
+    _set_structured_data,
+    _del_structured_data,
+    doc="""The structured data of this component per :rfc:`9073#section-6.6`.
+
+STRUCTURED-DATA holds machine-readable data attached to a calendar component.
+The value is :class:`~icalendar.prop.text.vText` (VALUE=TEXT),
+:class:`~icalendar.prop.uri.vUri` (VALUE=URI), or
+:class:`~icalendar.prop.binary.vBinary` (VALUE=BINARY).
+
+Multiple instances are allowed. Each should carry a FMTTYPE parameter
+identifying the media type, and a SCHEMA parameter pointing to the schema
+the data conforms to.
+
+Setting this property replaces all existing values. A :class:`str` is
+converted to :class:`~icalendar.prop.text.vText`. Setting ``None`` removes
+all values, as does deleting the property.
+
+.. seealso::
+
+    :attr:`Alarm.structured_data
+    <icalendar.cal.alarm.Alarm.structured_data>`,
+    :attr:`Event.structured_data
+    <icalendar.cal.event.Event.structured_data>`,
+    :attr:`FreeBusy.structured_data
+    <icalendar.cal.free_busy.FreeBusy.structured_data>`,
+    :attr:`Journal.structured_data
+    <icalendar.cal.journal.Journal.structured_data>`,
+    :attr:`Participant.structured_data
+    <icalendar.cal.participant.Participant.structured_data>`,
+    :attr:`Todo.structured_data
+    <icalendar.cal.todo.Todo.structured_data>`.
+""",
+)
+
+
+def _participants_fget(self: Component) -> list[Participant]:
+    """All PARTICIPANT sub-components per :rfc:`9073#section-7.1`.
+
+    Do not modify the returned list.
+
+    :meta private:
+    """
+    from icalendar.cal.participant import Participant
+
+    return self._typed_subcomponents(Participant)
+
+
+def _locations_fget(self: Component) -> list[Location]:
+    """All VLOCATION sub-components per :rfc:`9073#section-7.2`.
+
+    Do not modify the returned list.
+
+    :meta private:
+    """
+    from icalendar.cal.location import Location
+
+    return self._typed_subcomponents(Location)
+
+
+def _resources_fget(self: Component) -> list[Resource]:
+    """All VRESOURCE sub-components per :rfc:`9073#section-7.3`.
+
+    Do not modify the returned list.
+
+    :meta private:
+    """
+    from icalendar.cal.resource import Resource
+
+    return self._typed_subcomponents(Resource)
+
+
+participants_property = property(
+    _participants_fget,
+    doc="""All PARTICIPANT sub-components of this component per :rfc:`9073#section-7.1`.
+
+PARTICIPANT is a structured sub-component from :rfc:`9073` that carries
+scheduling metadata such as type, calendar address, and role. It differs from
+the ATTENDEE property (:attr:`attendees`), which is a flat :rfc:`5545` property
+carrying a calendar user address and scheduling parameters like PARTSTAT and
+RSVP. As guidance:
+
+-   Use ATTENDEE for interoperability with :rfc:`5545` clients
+-   Use PARTICIPANT when the richer :rfc:`9073` structure is needed.
+
+The returned list is a snapshot. Modifying it does not affect the component;
+use :meth:`~icalendar.cal.component.Component.add_component` instead.
+
+It may appear as follows per :rfc:`9073#section-7.1`.
+
+-   :attr:`Event.participants <icalendar.cal.event.Event.participants>`
+-   :attr:`FreeBusy.participants <icalendar.cal.free_busy.FreeBusy.participants>`
+-   :attr:`Journal.participants <icalendar.cal.journal.Journal.participants>`
+-   :attr:`Todo.participants <icalendar.cal.todo.Todo.participants>`
+""",
+)
+locations_property = property(
+    _locations_fget,
+    doc="""All VLOCATION sub-components of this component per :rfc:`9073#section-7.2`.
+
+The returned list is a snapshot. Modifying it does not affect the component;
+use :meth:`~icalendar.cal.component.Component.add_component` instead.
+""",
+)
+resources_property = property(
+    _resources_fget,
+    doc="""All VRESOURCE sub-components of this component per :rfc:`9073#section-7.3`.
+
+The returned list is a snapshot. Modifying it does not affect the component;
+use :meth:`~icalendar.cal.component.Component.add_component` instead.
+""",
+)
+
+
 __all__ = [
     "ATTACHMENTS_TYPE_SETTER",
     "ATTENDEE_TYPE_SETTER",
@@ -3028,6 +3333,7 @@ __all__ = [
     "attachments_property",
     "attendees_property",
     "busy_type_property",
+    "calendar_address_property",
     "categories_property",
     "class_property",
     "color_property",
@@ -3040,6 +3346,7 @@ __all__ = [
     "descriptions_property",
     "duration_property",
     "exdates_property",
+    "geo_property",
     "get_duration_property",
     "get_end_property",
     "get_start_end_duration_with_validation",
@@ -3047,9 +3354,11 @@ __all__ = [
     "images_property",
     "links_property",
     "location_property",
+    "locations_property",
     "multi_language_text_property",
     "multi_string_property",
     "organizer_property",
+    "participants_property",
     "priority_property",
     "property_del_duration",
     "property_doc_duration_template",
@@ -3059,6 +3368,7 @@ __all__ = [
     "refids_property",
     "related_to_property",
     "repeat_property",
+    "resources_property",
     "rfc_7953_dtend_property",
     "rfc_7953_dtstart_property",
     "rfc_7953_duration_property",
@@ -3072,6 +3382,8 @@ __all__ = [
     "single_utc_property",
     "source_property",
     "status_property",
+    "structured_data_property",
+    "styled_descriptions_property",
     "summary_property",
     "transparency_property",
     "uid_property",

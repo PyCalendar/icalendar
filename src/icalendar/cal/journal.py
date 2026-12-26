@@ -23,11 +23,16 @@ from icalendar.attr import (
     descriptions_property,
     exdates_property,
     images_property,
+    locations_property,
     organizer_property,
+    participants_property,
     rdates_property,
+    resources_property,
     rrules_property,
     sequence_property,
     status_property,
+    structured_data_property,
+    styled_descriptions_property,
     summary_property,
     uid_property,
     url_property,
@@ -169,6 +174,8 @@ class Journal(Component):
 
     summary = summary_property
     descriptions = descriptions_property
+    structured_data = structured_data_property
+    styled_descriptions = styled_descriptions_property
     classification = class_property
     url = url_property
     organizer = organizer_property
@@ -302,6 +309,10 @@ class Journal(Component):
         journal.RECURRENCE_ID = recurrence_id
 
         return journal
+
+    participants = participants_property
+    locations = locations_property
+    resources = resources_property
 
     @classmethod
     def example(cls, name: str = "example") -> Journal:

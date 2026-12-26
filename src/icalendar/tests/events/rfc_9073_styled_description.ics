@@ -1,0 +1,8 @@
+BEGIN:VEVENT
+DTSTART:20250401T090000Z
+DTEND:20250401T100000Z
+SUMMARY:Quarterly All-Hands (The One Everyone Actually Attends)
+UID:rfc9073-styled-description-allhands@example.com
+STYLED-DESCRIPTION;FMTTYPE=text/html:<p>Yes this one has <b>free lunch</b>.
+ No\, the slides will not be emailed out.</p>
+END:VEVENT
