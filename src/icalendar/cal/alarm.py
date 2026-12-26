@@ -30,6 +30,7 @@ from icalendar.attr import (
 from icalendar.cal.component import Component
 from icalendar.cal.examples import get_example
 from icalendar.enums import ACTION as AlarmAction  # noqa: N811
+from icalendar.enums import PROXIMITY as AlarmProximity  # noqa: N811
 from icalendar.error import InvalidCalendar
 from icalendar.prop import vCalAddress
 
@@ -381,6 +382,29 @@ class Alarm(Component):
         self.pop("ACTION", None)
         if value is not None:
             self.add("ACTION", value)
+
+    PROXIMITY = single_string_enum_property(
+        "PROXIMITY",
+        AlarmProximity,
+        "",
+        """The proximity trigger condition for a location-based alarm.
+
+        Standard values defined by :rfc:`9074#section-8.1` are
+        ``ARRIVE``, ``DEPART``, ``CONNECT``, and ``DISCONNECT``.
+        The empty string is returned when no ``PROXIMITY`` property is
+        present. Unknown values are preserved as strings.
+
+        Example:
+            .. code-block:: pycon
+
+                >>> from icalendar import Alarm, PROXIMITY
+                >>> alarm = Alarm()
+                >>> alarm.PROXIMITY = PROXIMITY.ARRIVE
+                >>> alarm.PROXIMITY
+                <PROXIMITY.ARRIVE: 'ARRIVE'>
+        """,
+        preserve_unknown=True,
+    )
 
     uid = single_string_property(
         "UID",
