@@ -22,7 +22,10 @@ jobs:
           max-failures: 4
           max-description-length: 1500
           max-emoji-count: 1
-          max-code-references: 5
+          # TODO: Revert to 5 once peakoss/anti-slop#25 is merged and released
+          # Temporarily increased to 10 because v0.3.0 incorrectly counts URLs as code references
+          # See: https://github.com/PyCalendar/icalendar/issues/1753
+          max-code-references: 10
           require-linked-issue: true
           require-pr-template: true
           strict-pr-template-sections: Linked issue,Description,Checklist
