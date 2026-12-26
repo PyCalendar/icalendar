@@ -244,3 +244,30 @@ def test_nested_component_with_the_same_name(calendars):
     assert outer["X-OUTER"] == "2"
     assert outer.subcomponents[0]["X-INNER"] == "1"
     assert calendar.events[0].uid == "after-the-wrapper"
+
+
+def test_begin_line_with_a_parameter_names_its_component(calendars):
+    """A ``BEGIN`` line with a property parameter names the component it begins."""
+    alarms: list[Alarm] = calendars.lenient_begin_line_and_escaped_uid.walk("VALARM")
+    assert [alarm["DESCRIPTION"] for alarm in alarms] == ["ring"]
+
+
+def test_uid_with_an_escaped_value_is_found(calendars):
+    """A ``UID`` whose value carries a backslash escape is still found."""
+    events = calendars.lenient_begin_line_and_escaped_uid.with_uid("event,1")
+    assert [event["SUMMARY"] for event in events] == ["first"]
+
+
+def test_nested_component_boundaries_with_a_parameter(calendars):
+    """``BEGIN`` and ``END`` lines with a property parameter bound a component."""
+    calendar = calendars.lenient_nested_component_boundaries
+    assert [component.name for component in calendar.walk()] == [
+        "VCALENDAR",
+        "X-WRAPPER",
+        "X-WRAPPER",
+        "VEVENT",
+    ]
+    outer = calendar.subcomponents[0]
+    assert outer["X-OUTER"] == "2"
+    assert outer.subcomponents[0]["X-INNER"] == "1"
+    assert calendar.events[0].uid == "after-the-wrapper"
