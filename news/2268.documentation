@@ -1,0 +1,1 @@
+Apply Google-style docstrings and type annotations to ``Component.content_line``, ``Component.content_lines``, and ``Component.to_ical``. :user:`xanarstic`
