@@ -2,7 +2,7 @@
 Development
 ===========
 
-This chapter describes how to set up icalendar for development and to contribute changes.
+This chapter describes how to set up icalendar for development, documentation, and translations, and to contribute changes.
 
 
 .. _development-prerequisites:
@@ -15,6 +15,8 @@ This chapter describes how to set up icalendar for development and to contribute
 .. include:: ../_include/configure-git-card-dev.inc
 .. include:: ../_include/configure-git-steps.inc
 
+
+..  _install-icalendar-for-development:
 
 Install icalendar for development
 ---------------------------------
@@ -372,3 +374,106 @@ If the output matches what you expect, then synchronize the lockfile and virtual
 ..  seealso::
 
     `uv sync <https://docs.astral.sh/uv/reference/cli/#uv-sync>`_
+
+
+..  _development-translation:
+
+Translation
+-----------
+
+This section describes how to translate icalendar's documentation.
+
+There are two workflows for translations of the documentation.
+
+#.  Update docstrings in icalendar source files or narrative documentation.
+    Whenever you write code and update the docstrings or write narrative documentation, you'll need to update the translation files.
+    These files contain the strings that multilingual authors may translate into any language.
+
+    This is also where to add new languages for translations.
+
+#.  Translate strings in Weblate.
+    Using the Weblate web interface, edit the translation files.
+    When your changes are accepted, the documentation will be published with your translations.
+    This workflow requires almost no technical knowledge.
+
+Weblate provides an `overview of the workflows <https://docs.weblate.org/en/latest/admin/continuous.html>`__.
+
+
+
+..  _development-update-translation-files:
+
+Update translation files
+''''''''''''''''''''''''
+
+First satisfy the :ref:`development-prerequisites`, :ref:`development-configure-git`, and :ref:`install-icalendar-for-development`.
+
+After you've updated docstrings in icalendar's source files or updated its narrative documentation, you'll need to perform the following steps.
+
+..  steps::
+
+    ..  step::
+
+        Extract the text strings into translation files, or files that end with ``.pot``.
+
+        ..  code-block:: shell
+
+            make gettext
+
+    ..  step::
+
+        Build the translation files for supported languages, or files that end with ``.po``.
+
+        ..  code-block:: shell
+
+            make po
+
+    ..  step::
+
+        Create a pull request, following icalendar's :doc:`index` policy and :ref:`pull-request-requirements`.
+
+..  seealso::
+
+    -   `gettext <https://www.gnu.org/software/gettext/gettext.html>`_
+    -   `sphinx-intl <https://sphinx-intl.readthedocs.io/en/master/index.html>`_
+
+
+..  _development-add-a-new-language:
+
+Add a new language
+''''''''''''''''''
+
+To add a new language to icalendar's translations, update the following files.
+
+:file:`Makefile`
+    In the ``po`` target, append the locale's supported language code as defined under its :ref:`sphinx:intl-options`.
+    In the following example, the locales for German and Spanish are already defined.
+
+    ..  code-block:: shell
+
+        cd $(DOCS_DIR) && $(SPHINXINTL) update -p $(BUILDDIR)/gettext -d locale -l de -l es
+
+
+Build the translated documentation
+''''''''''''''''''''''''''''''''''
+
+To build the translated documentation locally for all locales, run the following command.
+
+..  code-block:: shell
+
+    make translation LOCALE=ALL
+
+For a specific locale, pass its language code.
+The following example builds only the German translation of documentation.
+
+..  code-block:: shell
+
+    make translation LOCALE=de
+
+
+..  _development-weblate:
+
+Weblate
+'''''''
+
+Weblate requires that translators `register an account <https://docs.weblate.org/en/latest/user/profile.html>`__.
+

@@ -9,6 +9,7 @@ datatypes?
 defusedxml
 dicts
 [Dd]ocstrings?
+gettext
 GHSAs?
 Hanoka
 icalendar(\.[a-z]+)+
@@ -45,6 +46,7 @@ undotted
 (?i)unescaped
 uv
 vCard
+Weblate
 xCal
 xinclude
 Xcode
