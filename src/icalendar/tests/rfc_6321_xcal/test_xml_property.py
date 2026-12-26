@@ -1,7 +1,7 @@
 """The XML property.
 
 The tests follow the plan in
-https://github.com/collective/icalendar/pull/1958#discussion_r4324499271
+https://github.com/PyCalendar/icalendar/pull/1958#discussion_r4324499271
 
 > The value of this property is a single XML 1.0
 > [W3C.REC-xml-20081126] element.
@@ -20,6 +20,7 @@ https://github.com/collective/icalendar/pull/1958#discussion_r4324499271
 
 import base64
 import re
+import time
 import xml.etree.ElementTree as ET
 from io import BytesIO
 from xml.etree.ElementTree import Element, ParseError, fromstring, tostring
@@ -172,12 +173,16 @@ def test_xml_property_from_xcal_reads_what_to_xcal_writes():
     "properties",
     [
         # case C: an element in another namespace inside of a property
-        "<new-property><parameters/>"
-        '<custom xmlns="http://example.com/ns">Hello</custom></new-property>',
+        (
+            "<new-property><parameters/>"
+            '<custom xmlns="http://example.com/ns">Hello</custom></new-property>'
+        ),
         # case D: an element in another namespace inside of an unknown value type
-        "<new-property><parameters/>"
-        '<custom><root xmlns="http://example.com/ns">Hello</root></custom>'
-        "</new-property>",
+        (
+            "<new-property><parameters/>"
+            '<custom><root xmlns="http://example.com/ns">Hello</root></custom>'
+            "</new-property>"
+        ),
     ],
 )
 def test_xml_property_from_xcal_only_directly_in_properties(properties):
@@ -212,7 +217,7 @@ def test_xml_property_to_xcal_keeps_the_whitespace(indent):
 def test_xml_property_to_xcal_example_file(calendars, indent):
     """The XML parts of the example file are in the same place after a round trip.
 
-    See https://github.com/collective/icalendar/pull/1958#discussion_r4324585541
+    See https://github.com/PyCalendar/icalendar/pull/1958#discussion_r4324585541
     """
     calendar = calendars.rfc_6321_xml_property_xcal
     expected = xml_parts(calendar.raw_xcal)
@@ -277,6 +282,8 @@ def test_xml_property_to_xcal_and_back_is_equal():
         '<?xml version="1.0" encoding="US-ASCII"?>',
         "<?xml version='1.0' encoding='UTF-16' standalone='yes'?>",
         chr(0xFEFF) + '<?xml version="1.0" encoding="ISO-8859-1"?>',
+        '<?xml version="1.0" \n\t\t\t\n   encoding="ISO-8859-1"\n\t\t\t\n\n?>',
+        '<?xml version="1.0"\tencoding = "ISO-8859-1"\nstandalone="yes"?>',
     ],
 )
 def test_xml_property_to_xcal_ignores_the_declared_encoding(declaration):
@@ -285,6 +292,50 @@ def test_xml_property_to_xcal_ignores_the_declared_encoding(declaration):
     event.add("XML", f'{declaration}<a xmlns="urn:x">café €</a>')
     assert event["XML"].element.text == "café €"
     assert Event.from_xcal(event.to_xcal())[0]["XML"].element.text == "café €"
+
+
+@pytest.mark.parametrize("whitespace", [" ", "\t", "\n"])
+def test_xml_property_to_xcal_with_long_whitespace_in_the_declaration(whitespace):
+    """A long run of whitespace in the XML declaration is parsed in linear time.
+
+    The regex that removes the declared encoding used to retry the whitespace
+    before ``encoding`` from every position, so this took minutes.
+    The bound is generous enough to never flake on slow CI.
+    """
+    event = Event()
+    event.add(
+        "XML",
+        '<?xml version="1.0"' + whitespace * 200_000 + '?><a xmlns="urn:x">text</a>',
+    )
+    start = time.perf_counter()
+    xcal = event.to_xcal()
+    assert time.perf_counter() - start < 5
+    assert Event.from_xcal(xcal)[0]["XML"].element.text == "text"
+
+
+@pytest.mark.parametrize("whitespace", [" ", "\t", "\n"])
+def test_xml_property_to_xcal_with_long_whitespace_around_the_encoding(whitespace):
+    """Long runs of whitespace around the attributes are parsed in linear time.
+
+    The run before ``version`` is not followed by ``encoding``, and the run
+    before ``encoding`` is. The declared encoding is still removed,
+    so the text is not decoded again.
+    """
+    event = Event()
+    event.add(
+        "XML",
+        "<?xml"
+        + whitespace * 200_000
+        + 'version="1.0"'
+        + whitespace * 200_000
+        + 'encoding="ISO-8859-1"'
+        + whitespace * 200_000
+        + '?><a xmlns="urn:x">café €</a>',
+    )
+    start = time.perf_counter()
+    xcal = event.to_xcal()
+    assert time.perf_counter() - start < 5
+    assert Event.from_xcal(xcal)[0]["XML"].element.text == "café €"
 
 
 # icalendar objects -> iCal/jCal
@@ -432,7 +483,7 @@ def set_xml(event: Event, setter: str, xml) -> None:
     params=[
         *(("add", value) for value in XML_VALUES),
         *(("XML", value) for value in XML_VALUES),
-        # For other values, see https://github.com/collective/icalendar/issues/1983
+        # For other values, see https://github.com/PyCalendar/icalendar/issues/1983
         ("[]", "vXml"),
     ],
     ids="-".join,
