@@ -124,7 +124,21 @@ def _strip_ows_around_delimiters(st: str, delimiters: str = ";=") -> str:
 
 
 class Contentline(str):
-    r"""A content line is a string that can be folded and parsed into parts.
+    r"""Content line per :rfc:`5545#section-3.1`.
+
+    An iCalendar object is organized into individual lines of text,
+    called content lines. A content line is a string that can be folded
+    and parsed into parts.
+
+    Parameters:
+        value: Required. The content line value.
+        encoding: The encoding to use when decoding the value. Defaults to
+            :const:`~icalendar.parser_tools.DEFAULT_ENCODING`.
+        strict: Whether to raise an error if the value contains
+            unescaped new line characters. Defaults to ``False``.
+
+    Returns:
+        A new :class:`~icalendar.parser.content_line.Contentline` instance.
 
     Raises:
         ValueError: If the value contains ``\n``.
@@ -137,7 +151,7 @@ class Contentline(str):
         value = to_unicode(value, encoding=encoding)
         if "\n" in value:
             raise ValueError(
-                "Content line can not contain unescaped new line characters."
+                "Content line can't contain unescaped new line characters."
             )
         self = super().__new__(cls, value)
         self.strict = strict

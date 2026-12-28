@@ -1,4 +1,4 @@
-"""DATE property type from :rfc:`5545`."""
+"""DATE property type from :rfc:`5545#section-3.3.4`."""
 
 from __future__ import annotations
 
@@ -24,45 +24,37 @@ XCAL_DATE_REGEX = XCalRegexMatcher(
 
 
 class vDate(TimeBase):
-    """Date
+    """DATE property per :rfc:`5545#section-3.3.4`.
 
-    Value Name:
-        DATE
+    This value type is used to identify values that contain a calendar date.
 
-    Purpose:
-        This value type is used to identify values that contain a
-        calendar date.
+    If the property permits, multiple date values are specified as a
+    comma-separated list of values. The format for the value type is based on the
+    `ISO.8601.2004 <https://datatracker.ietf.org/doc/html/rfc5545#ref-ISO.8601.2004>`_
+    complete representation, basic format for a calendar date. The textual format
+    specifies a four-digit year, two-digit month, and two-digit day of the month.
+    There are no separator characters between the year, month, and day component text.
 
-    Format Definition:
-        This value type is defined by the following notation:
+    Parameters:
+        dt: Required. The date value.
+        params: Additional property parameters.
 
-        .. code-block:: text
+    Returns:
+        A :class:`vDate` object.
 
-            date               = date-value
-
-            date-value         = date-fullyear date-month date-mday
-            date-fullyear      = 4DIGIT
-            date-month         = 2DIGIT        ;01-12
-            date-mday          = 2DIGIT        ;01-28, 01-29, 01-30, 01-31
-                                               ;based on month/year
-
-    Description:
-        If the property permits, multiple "date" values are
-        specified as a COMMA-separated list of values.  The format for the
-        value type is based on the [ISO.8601.2004] complete
-        representation, basic format for a calendar date.  The textual
-        format specifies a four-digit year, two-digit month, and two-digit
-        day of the month.  There are no separator characters between the
-        year, month, and day component text.
+    Raises:
+        ValueError: If the date value is invalid.
 
     Example:
         The following represents July 14, 1997:
 
-        .. code-block:: ics
+        ..  code-block:: ics
 
             19970714
 
-        .. code-block:: pycon
+        Parse a date from an iCalendar object.
+
+        ..  code-block:: pycon
 
             >>> from icalendar.prop import vDate
             >>> date = vDate.from_ical('19970714')
