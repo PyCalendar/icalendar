@@ -1,4 +1,4 @@
-"""The ORG property from :rfc:`6350`."""
+"""The ORG property from :rfc:`6350#section-6.6.4`."""
 
 from typing import Any, ClassVar
 
@@ -23,7 +23,7 @@ class vOrg:
         organization-name; organizational-unit-1; organizational-unit-2; ...
 
     Semicolons are field separators and are NOT escaped.
-    Commas and backslashes within field values ARE escaped per :rfc:`6350`.
+    Commas and backslashes within field values ARE escaped per :rfc:`6350#section-3.4`.
 
     Parameters:
         fields: Required. Either a tuple or list of one or more strings, or a

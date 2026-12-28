@@ -101,6 +101,10 @@ class LazySubcomponent:
     """A subcomponent that is evaluated lazily.
 
     This class holds the raw data of the subcomponent ready for parsing.
+
+    Parameters:
+        name: The name of the subcomponent.
+        parser: The parser for the subcomponent.
     """
 
     def __init__(self, name: str, parser: ComponentIcalParser) -> None:

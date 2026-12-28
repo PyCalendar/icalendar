@@ -301,9 +301,9 @@ single_string_parameter = deprecate_for_version_9(_single_string_parameter)
 
 
 class Parameters(CaselessDict[str | list[str]]):
-    """Parser and generator of Property parameter strings.
+    """Parser and generator of property parameter strings.
 
-    It knows nothing of datatypes.
+    It knows nothing of data types.
     Its main concern is textual structure.
 
     Parameters:
@@ -355,7 +355,7 @@ class Parameters(CaselessDict[str | list[str]]):
         for key, value in defaults.items():
             self.setdefault(key, value)
 
-    # The following paremeters must always be enclosed in double quotes
+    # The following parameters must always be enclosed in double quotes
     always_quoted = (
         "ALTREP",
         "DELEGATED-FROM",
@@ -376,8 +376,8 @@ class Parameters(CaselessDict[str | list[str]]):
     }
 
     def params(self) -> KeysView[str]:
-        """In RFC 5545 keys are called parameters, so this is to be consitent
-        with the naming conventions.
+        """In :rfc:`5545` keys are called "parameters." This method provides
+        consistency with the RFC's naming conventions.
         """
         return self.keys()
 

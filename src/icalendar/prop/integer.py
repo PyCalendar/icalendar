@@ -13,39 +13,26 @@ from icalendar.parser_tools import ICAL_TYPE
 
 
 class vInt(int):
-    """Integer
+    """INTEGER value type per :rfc:`5545#section-3.3.8`.
 
-    Value Name:
-        INTEGER
+    This value type is used to identify properties that contain a signed integer value.
 
-    Purpose:
-        This value type is used to identify properties that contain a
-        signed integer value.
-
-    Format Definition:
-        This value type is defined by the following notation:
-
-        .. code-block:: text
-
-            integer    = (["+"] / "-") 1*DIGIT
-
-    Description:
-        If the property permits, multiple "integer" values are
-        specified by a COMMA-separated list of values.  The valid range
-        for "integer" is -2147483648 to 2147483647.  If the sign is not
-        specified, then the value is assumed to be positive.
-
-    The ``__new__`` method creates a vInt instance:
+    If the property permits, multiple integer values are specified by a comma-separated
+    list of values. The valid range for integer is ``-2147483648`` to ``2147483647``.
+    If the sign is not specified, then the value is assumed to be positive.
 
     Parameters:
-        value: Integer value to encode. Must be within :attr:`min` to :attr:`max`.
+        *args: Integer value to encode. Must be within :attr:`min` to :attr:`max`.
         params: Optional parameter dictionary for the property.
+        _validate_range: Internal method to validate the range of the integer value.
+            Defaults to ``True``.
+        **kwargs: Additional keyword arguments for the property.
 
     Returns:
-        vInt instance
+        A new :class:`vInt` instance.
 
     Raises:
-        ValueError: If the value is outside the RFC 5545 signed 32-bit integer range
+        ValueError: If the value is outside the :rfc:`5545#section-3.3.8` signed 32-bit integer range
             as defined in :attr:`min` and :attr:`max`.
 
     Examples:
