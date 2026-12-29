@@ -35,35 +35,23 @@ def _float_to_ical(value: float) -> str:
 
 
 class vFloat(float):
-    """Float
+    """Float per :rfc:`5545#section-3.3.7`.
 
-    Value Name:
-        FLOAT
+    The FLOAT value type is used to identify properties that contain a real-number value.
 
-    Purpose:
-        This value type is used to identify properties that contain
-        a real-number value.
+    If the property permits, multiple float values are specified by a comma-separated list of values.
 
-    Format Definition:
-        This value type is defined by the following notation:
+    Parameters:
+        *args: Required. Arguments to convert to float.
+        params: Parameters for the property.
+        **kwargs: Keyword arguments for the property.
 
-        .. code-block:: text
+    Returns:
+        A new :class:`vFloat` instance.
 
-            float      = (["+"] / "-") 1*DIGIT ["." 1*DIGIT]
+    Example:
 
-    Description:
-        If the property permits, multiple "float" values are
-        specified by a COMMA-separated list of values.
-
-        Example:
-
-        .. code-block:: text
-
-            1000000.0000001
-            1.333
-            -3.14
-
-        .. code-block:: pycon
+        ..  code-block:: pycon
 
             >>> from icalendar.prop import vFloat
             >>> float = vFloat.from_ical('1000000.0000001')

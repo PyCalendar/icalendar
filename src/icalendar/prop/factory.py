@@ -48,6 +48,10 @@ class TypesFactory(CaselessDict):
 
     The value and parameter names don't overlap. So one factory is enough for
     both kinds.
+
+    Parameters:
+        *args: The arguments to parse.
+        **kwargs: The keyword arguments to parse.
     """
 
     _instance: ClassVar[TypesFactory | None] = None

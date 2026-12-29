@@ -17,7 +17,40 @@ if TYPE_CHECKING:
 
 
 class vFrequency(str):
-    """A simple class that catches illegal values."""
+    """Catches illegal frequency values for recurrence rules, per :rfc:`5545#section-3.3.10`.
+
+    Parameters:
+        value: Required. The frequency value.
+        encoding: The encoding of the frequency value.
+            Defaults to :const:`~icalendar.parser_tools.DEFAULT_ENCODING`.
+        params: Parameter dictionary for the property.
+
+    Returns:
+        A new :class:`vFrequency` instance.
+
+    Raises:
+        ValueError: If the frequency value is not valid.
+
+    Examples:
+
+        Create a frequency with a valid value.
+
+        ..  code-block:: pycon
+
+            >>> from icalendar import vFrequency
+            >>> f = vFrequency("DAILY")
+            >>> f
+            'DAILY'
+
+        Create a frequency with an illegal value.
+
+        ..  code-block:: pycon
+
+            >>> from icalendar import vFrequency
+            >>> f = vFrequency("WALRUSLY")
+            Traceback (most recent call last):
+            ValueError: Expected frequency, got: WALRUSLY
+    """
 
     params: Parameters
     __slots__ = ("params",)

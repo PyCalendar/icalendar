@@ -1,3 +1,5 @@
+"""A list of :class:`~icalendar.prop.dt.types.vDDDTypes` values."""
+
 from collections.abc import Sequence
 from datetime import date, datetime
 from typing import Any, ClassVar
@@ -15,7 +17,29 @@ from .types import vDDDTypes
 
 
 class vDDDLists:
-    """A list of vDDDTypes values."""
+    """A list of :class:`~icalendar.prop.dt.types.vDDDTypes` values.
+
+    Parameters:
+        dt_list: Required. A list of :class:`~icalendar.prop.dt.types.vDDDTypes` values.
+        params: Additional parameters for the list.
+
+    Returns:
+        A :class:`vDDDLists` instance.
+
+    Raises:
+        ValueError: If the list contains invalid values.
+
+    Example:
+        Create a :class:`vDDDLists` instance.
+
+        ..  code-block:: pycon
+
+            >>> from icalendar import vDDDLists
+            >>> import datetime as dt
+            >>> vddd_list = vDDDLists([dt.datetime(2023, 1, 1), dt.datetime(2023, 1, 2)])
+            >>> vddd_list.dts
+            [vDDDTypes(2023-01-01 00:00:00, Parameters({})), vDDDTypes(2023-01-02 00:00:00, Parameters({}))]
+    """
 
     default_value: ClassVar[str] = "DATE-TIME"
     params: Parameters

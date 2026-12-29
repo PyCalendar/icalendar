@@ -84,6 +84,9 @@ class CaselessDict(OrderedDict[str, _VT]):
         *args: Positional arguments passed to :class:`~collections.OrderedDict`.
         **kwargs: Keyword arguments passed to :class:`~collections.OrderedDict`.
 
+    Returns:
+        A new :class:`CaselessDict` instance.
+
     Example:
 
         Create a new ``CaselessDict`` and normalize existing keys to uppercase.

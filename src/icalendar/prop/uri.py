@@ -13,33 +13,31 @@ from icalendar.parser_tools import DEFAULT_ENCODING, to_unicode
 
 
 class vUri(str):
-    """URI
+    """URI value type per :rfc:`5545#section-3.3.13`.
 
-    Value Name:
-        URI
+    This value type is used to identify values that contain a uniform resource identifier (URI)
+    type of reference to the property value.
 
-    Purpose:
-        This value type is used to identify values that contain a
-        uniform resource identifier (URI) type of reference to the
-        property value.
+    This value type might be used to reference binary information, for values that are large,
+    or otherwise undesirable to include directly in the iCalendar object.
 
-    Format Definition:
-        This value type is defined by the following notation:
+    Although :rfc:`3986` states that property values with this value type must follow its generic
+    URI syntax, icalendar does not enforce this requirement.
 
-        .. code-block:: text
+    When a property parameter value is a URI value type, the URI must be specified as
+    a quoted-string value.
 
-            uri = scheme ":" hier-part [ "?" query ] [ "#" fragment ]
+    Parameters:
+        value: Required. The URI value of the property.
+        encoding: The encoding of the URI value. Defaults to
+            :data:`~icalendar.parser_tools.DEFAULT_ENCODING`.
+        params: The parameters for property.
 
-    Description:
-        This value type might be used to reference binary
-        information, for values that are large, or otherwise undesirable
-        to include directly in the iCalendar object.
+    Returns:
+        A new :class:`vUri` instance.
 
-        Property values with this value type MUST follow the generic URI
-        syntax defined in [RFC3986].
-
-        When a property parameter value is a URI value type, the URI MUST
-        be specified as a quoted-string value.
+    Raises:
+        ValueError: If the value contains CR or LF characters.
 
     Examples:
         The following is a URI for a network file:
@@ -47,6 +45,9 @@ class vUri(str):
         .. code-block:: ics
 
             http://example.com/my-report.txt
+
+        Create a new :class:`vUri` instance from an iCalendar URI property,
+        and display its value.
 
         .. code-block:: pycon
 
