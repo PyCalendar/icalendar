@@ -230,7 +230,7 @@ def test_get_inline_decoded(calendar_with_resources):
 def test_set_inline(calendar_with_resources):
     """You can set them directly ..."""
     calendar_with_resources.set_inline(
-        "resources", ["A", "List", "of", "some, recources"], encode=1
+        "resources", ["A", "List", "of", "some, recources"], encode=True
     )
     assert calendar_with_resources["resources"] == 'A,List,of,"some, recources"'
     assert calendar_with_resources.get_inline("resources", decode=0) == [
