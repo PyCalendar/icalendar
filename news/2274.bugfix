@@ -1,0 +1,1 @@
+Fixed an unhandled :exc:`AttributeError` when parsing malformed iCalendar data where ``END:VTIMEZONE`` closes a non-:class:`~icalendar.cal.timezone.Timezone` component containing a ``TZID`` property (AI-assisted with Gemini). :user:`fanyu6154-alt`

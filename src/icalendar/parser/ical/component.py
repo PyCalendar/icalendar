@@ -147,7 +147,10 @@ class ComponentIcalParser:
         else:
             self._stack[-1].add_component(component)
         if vals.upper() == "VTIMEZONE" and "TZID" in component:
-            tzp.cache_timezone_component(component)
+            from icalendar.cal.timezone import Timezone
+
+            if isinstance(component, Timezone):
+                tzp.cache_timezone_component(component)
 
     def prepare_components(self) -> None:
         """Prepare the parsed components.
