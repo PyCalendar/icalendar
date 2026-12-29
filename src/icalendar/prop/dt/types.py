@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Sequence
 from datetime import date, datetime, time, timedelta
-from typing import TYPE_CHECKING, Any, ClassVar, TypeAlias
+from typing import TYPE_CHECKING, Any, ClassVar
 
 from icalendar.caselessdict import CaselessDict
 from icalendar.compatibility import Self  # noqa: TC001
@@ -26,7 +26,7 @@ if TYPE_CHECKING:
 
     from icalendar.parser.xcal.base import XCalParser
 
-DT_TYPE: TypeAlias = (
+type DT_TYPE = (
     datetime
     | date
     | timedelta
@@ -37,9 +37,32 @@ DT_TYPE: TypeAlias = (
 
 
 class vDDDTypes(TimeBase):
-    """A combined Datetime, Date or Duration parser/generator. Their format
-    cannot be confused, and often values can be of either types.
-    So this is practical.
+    """A combined datetime, date, or duration parser and generator.
+
+    This class ensures their format conforms with their types, as values often can be of
+    different types.
+
+    Parameters:
+        dt: Required. The datetime, date, timedelta, time, or tuple for periods value.
+        params: Property parameters.
+
+    Returns:
+        A :class:`vDDDTypes` instance, with the parsed datetime, date, timedelta, time,
+        or tuple for periods value.
+
+    Raises:
+        TypeError: If the value is not a datetime, date, timedelta, time, or tuple.
+
+    Example:
+        Create a :class:`vDDDTypes` instance from a datetime.
+
+        ..  code-block:: pycon
+
+            >>> from datetime import datetime as dt
+            >>> from icalendar import vDDDTypes
+            >>> vDDDTypes(dt(2023, 1, 1))
+            vDDDTypes(2023-01-01 00:00:00, Parameters({}))
+
     """
 
     default_value: ClassVar[str] = "DATE-TIME"

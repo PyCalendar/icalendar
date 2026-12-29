@@ -19,6 +19,19 @@ class vBroken(vText):
     Represents property values that failed to parse with their expected
     type. The raw iCalendar string is preserved for round-trip serialization:
     ical -> xcal -> ical.
+
+    Parameters:
+        value: Required. The raw iCalendar string.
+        encoding: The encoding of the raw iCalendar string. Defaults to
+            :data:`~icalendar.parser_tools.DEFAULT_ENCODING`.
+        expected_type: The expected type of the raw iCalendar string.
+        params: The parsed parameters of the raw iCalendar string.
+        parse_error: The error that occurred during parsing.
+        property_name: The name of the property that failed to parse.
+
+    Returns:
+        A new :class:`~icalendar.prop.broken.vBroken` instance.
+
     """
 
     default_value: ClassVar[str] = "X-BROKEN"
@@ -94,7 +107,17 @@ class vBroken(vText):
 
     @classmethod
     def examples(cls) -> list[Self]:
-        """Examples of vBroken."""
+        """Examples of vBroken.
+
+        Example:
+
+            ..  code-block::
+
+                >>> from icalendar.prop.broken import vBroken
+                >>> print(vBroken.examples())
+                [vBroken('INVALID-DATE', expected_type='date-time', property_name='DTSTART')]
+
+        """
         return [
             cls(
                 "INVALID-DATE",

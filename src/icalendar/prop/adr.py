@@ -17,13 +17,13 @@ class AdrFields(NamedTuple):
     po_box: str
     """Post office box."""
     extended: str
-    """Extended address (e.g., apartment or suite number)."""
+    """Extended address (for example, apartment or suite number)."""
     street: str
     """Street address."""
     locality: str
-    """Locality (e.g., city)."""
+    """Locality (for example, city)."""
     region: str
-    """Region (e.g., state or province)."""
+    """Region (for example, state or province)."""
     postal_code: str
     """Postal code."""
     country: str
@@ -38,10 +38,10 @@ class vAdr:
     The component values must be specified in their corresponding position.
 
     -   post office box
-    -   extended address (e.g., apartment or suite number)
+    -   extended address (for example, apartment or suite number)
     -   street address
-    -   locality (e.g., city)
-    -   region (e.g., state or province)
+    -   locality (for example, city)
+    -   region (for example, state or province)
     -   postal code
     -   country name (full name)
 

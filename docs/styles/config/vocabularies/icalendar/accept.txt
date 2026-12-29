@@ -9,7 +9,6 @@ datatypes?
 defusedxml
 dicts
 [Dd]ocstrings?
-fuzzer
 GHSAs?
 Hanoka
 icalendar(\.[a-z]+)+
@@ -42,6 +41,7 @@ subtyping
 towncrier
 tox's
 (?i)Traceback
+undotted
 (?i)unescaped
 uv
 vCard

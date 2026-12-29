@@ -16,9 +16,10 @@ class XCalParametersParser(XCalParser):
     """A parser for <parameters>.
 
     Parameters:
-        element: The xCal element to parse.
+        element: Required. The xCal element to parse.
         types_factory: The types factory to use.
-            If ``None`` is passed, the default TypesFactory is used.
+            If ``None`` is passed, the default
+            :class:`~icalendar.prop.factory.TypesFactory` is used.
 
     Example:
 
@@ -107,6 +108,8 @@ class XCalParameterParser(XCalParser):
     Parameters:
         element: Required. The element to parse.
         types_factory: The types factory to use.
+            If ``None`` is passed, the default
+            :class:`~icalendar.prop.factory.TypesFactory` is used.
 
     """
 

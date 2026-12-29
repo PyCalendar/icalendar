@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 from copy import deepcopy
 from dataclasses import dataclass
-from datetime import date, datetime, time, timedelta, timezone
+from datetime import UTC, date, datetime, time, timedelta
 from io import BytesIO
 from pathlib import Path
 from typing import IO, TYPE_CHECKING, Any, BinaryIO, ClassVar, Literal, overload
@@ -73,9 +73,9 @@ class _ComponentEqFrame:
 class Component(CaselessDict):
     """Base class for calendar components.
 
-    Component is the base object for calendar, Event and the other
-    components defined in :rfc:`5545`. Normally you will not use this class
-    directly, but rather one of the subclasses.
+    Component is the base object for :class:`~icalendar.cal.calendar.Calendar`,
+    :class:`~icalendar.cal.event.Event`, and the other components defined in :rfc:`5545`.
+    Normally you will not use this class directly, but rather one of the subclasses.
 
     On initialization, this class sets its keys to upper case.
     """
@@ -956,7 +956,7 @@ class Component(CaselessDict):
 
         :meta private:
         """
-        return datetime.now(timezone.utc)
+        return datetime.now(UTC)
 
     uid = uid_property
     comments = comments_property

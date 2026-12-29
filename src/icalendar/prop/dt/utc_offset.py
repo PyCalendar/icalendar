@@ -1,4 +1,4 @@
-"""UTC-Offset property type from :rfc:`5545`."""
+"""UTC-Offset property type from :rfc:`5545#section-3.3.14`."""
 
 import re
 from datetime import timedelta
@@ -23,51 +23,59 @@ XCAL_UTC_OFFSET_REGEX = XCalRegexMatcher(
 
 
 class vUTCOffset:
-    """UTC Offset
+    """UTC-Offset property type from :rfc:`5545#section-3.3.14`.
 
-    Value Name:
-        UTC-OFFSET
+    This value type is used to identify properties that contain an offset from UTC to
+    local time.
 
-    Purpose:
-        This value type is used to identify properties that contain
-        an offset from UTC to local time.
+    The ``+`` character must be specified for positive UTC offsets, that is, ahead of
+    UTC. The ``-`` character must be specified for negative UTC offsets, that is,
+    behind UTC.
 
-    Format Definition:
-        This value type is defined by the following notation:
+    Although the RFC says that the values of ``-0000`` and ``-000000`` are not allowed,
+    icalendar doesn't enforce this rule.
 
-        .. code-block:: text
+    The time-second, if present, must not be ``60``; if absent, it defaults to zero.
+    icalendar doesn't enforce the former rule.
 
-            utc-offset = time-numzone
+    Parameters:
+        td: Required. The UTC offset as a :class:`datetime.timedelta`.
+        params: Additional property parameters.
 
-            time-numzone = ("+" / "-") time-hour time-minute [time-second]
+    Returns:
+        A :class:`vUTCOffset` instance.
 
-    Description:
-        The PLUS SIGN character MUST be specified for positive
-        UTC offsets (i.e., ahead of UTC).  The HYPHEN-MINUS character MUST
-        be specified for negative UTC offsets (i.e., behind of UTC).  The
-        value of "-0000" and "-000000" are not allowed.  The time-second,
-        if present, MUST NOT be 60; if absent, it defaults to zero.
+    Raises:
+        ValueError: If the UTC offset is not a valid :class:`datetime.timedelta`.
 
-        Example:
-            The following UTC offsets are given for standard time for
-            New York (five hours behind UTC) and Geneva (one hour ahead of
-            UTC):
+    Todo:
+        Enforce the RFC rules.
 
-        .. code-block:: ics
+    Example:
+        The following UTC offsets are given for standard time for New York (five hours
+        behind UTC) and Geneva (one hour ahead of UTC):
+
+        ..  code-block:: ics
 
             -0500
 
             +0100
 
-        .. code-block:: pycon
+        Create a :class:`vUTCOffset` instance by parsing an iCalendar UTC-Offset value.
+
+        ..  code-block:: pycon
 
             >>> from icalendar.prop import vUTCOffset
-            >>> utc_offset = vUTCOffset.from_ical('-0500')
+            >>> from datetime import timedelta
+            >>> utc_offset = vUTCOffset(timedelta(0, 3600))
             >>> utc_offset
-            datetime.timedelta(days=-1, seconds=68400)
+            vUTCOffset(datetime.timedelta(seconds=3600))
             >>> utc_offset = vUTCOffset.from_ical('+0100')
             >>> utc_offset
             datetime.timedelta(seconds=3600)
+            >>> utc_offset = vUTCOffset.from_ical('-0500')
+            >>> utc_offset
+            datetime.timedelta(days=-1, seconds=68400)
     """
 
     default_value: ClassVar[str] = "UTC-OFFSET"

@@ -26,7 +26,7 @@ https://errata.rfc-editor.org/new/preview/d637989c-0123-4b09-ab79-b1c78f183ed2/
 
 """
 
-from datetime import date, datetime, timezone
+from datetime import UTC, date, datetime
 from pprint import pprint
 
 import pytest
@@ -89,7 +89,7 @@ SINGLE_VALUE = [
     (
         "until",
         "2014-01-01T00:02:03Z",
-        datetime(2014, 1, 1, 0, 2, 3, tzinfo=timezone.utc),
+        datetime(2014, 1, 1, 0, 2, 3, tzinfo=UTC),
     ),
     ("until", "2014-01-01T00:02:03", datetime(2014, 1, 1, 0, 2, 3)),
     ("until", "2014-03-04", date(2014, 3, 4)),
@@ -257,7 +257,7 @@ for key in POSITIVE_INTS:
         (
             key,
             "asd",
-            f"Expected xsd:nonNegativeInteger, got 'asd' in /recur/{key.lower()}[1].",
+            f"Expected xsd:{'positiveInteger' if key == 'INTERVAL' else 'nonNegativeInteger'}, got 'asd' in /recur/{key.lower()}[1].",
         )
     )
 
@@ -282,7 +282,7 @@ def test_invalid_values_raise_xcal_error(key, xml, message):
     assert e.value.message == message
 
 
-@pytest.mark.parametrize("key", POSITIVE_INTS)
+@pytest.mark.parametrize("key", [key for key in POSITIVE_INTS if key != "INTERVAL"])
 def test_negative_integer_still_parses(key):
     """We still want to preserve invalid values because
     - we might just want to convert a calendar
@@ -292,6 +292,16 @@ def test_negative_integer_still_parses(key):
     result = vRecur.from_xcal(xml)
     assert result[key] == [-1]
     assert result[key][0].min == 0
+
+
+def test_negative_interval_raises_xcal_error():
+    """INTERVAL is an xsd:positiveInteger and cannot be negative."""
+    xml = list2xml(["recur", ["interval", "-1"]])
+    with pytest.raises(XCalParsingError) as exc_info:
+        vRecur.from_xcal(xml)
+    assert exc_info.value.message == (
+        "Expected xsd:positiveInteger, got '-1' in /recur/interval[1]."
+    )
 
 
 def test_weekday_becomes_uppercase():
@@ -308,7 +318,7 @@ def test_weekday_becomes_uppercase():
         (["date-time", "1998-12-23T11:45:00"], datetime(1998, 12, 23, 11, 45)),
         (
             ["date-time", "1998-12-23T11:45:01Z"],
-            datetime(1998, 12, 23, 11, 45, 1, tzinfo=timezone.utc),
+            datetime(1998, 12, 23, 11, 45, 1, tzinfo=UTC),
         ),
     ],
 )
@@ -343,7 +353,7 @@ def test_parsed_until_serializes_to_ical_and_jcal(structured, value_type, text, 
     [
         date(2026, 1, 1),
         datetime(2026, 1, 1, 12, 34, 56),
-        datetime(2026, 1, 1, 12, 34, 56, tzinfo=timezone.utc),
+        datetime(2026, 1, 1, 12, 34, 56, tzinfo=UTC),
     ],
 )
 def test_until_round_trips_through_component_xcal(until):

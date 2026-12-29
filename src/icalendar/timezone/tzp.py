@@ -18,6 +18,7 @@ if TYPE_CHECKING:
 
     from .provider import TZProvider
 
+#: The default timezone provider. Defaults to ``zoneinfo``.
 DEFAULT_TIMEZONE_PROVIDER = "zoneinfo"
 
 #: Reference date used to localize a bare :class:`datetime.time`.
@@ -25,11 +26,14 @@ _TIME_REFERENCE_DATE = date(2020, 1, 1)
 
 
 class TZP:
-    """This is the timezone provider proxy.
+    """TZP is the timezone provider proxy.
 
-    To use another timezone implementation,
-    you can create a new one and pass it to this proxy.
+    To use another timezone implementation, create a new one and pass it to this proxy.
     All of icalendar will then use this timezone implementation.
+
+    Parameters:
+        provider: The timezone provider to use. Defaults to
+            :const:`DEFAULT_TIMEZONE_PROVIDER`.
     """
 
     def __init__(self, provider: str | TZProvider = DEFAULT_TIMEZONE_PROVIDER) -> None:
@@ -256,4 +260,7 @@ class TZP:
         return f"{self.__class__.__name__}({self.name!r})"
 
 
-__all__ = ["TZP"]
+__all__ = [
+    "DEFAULT_TIMEZONE_PROVIDER",
+    "TZP",
+]
