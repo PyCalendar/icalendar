@@ -73,6 +73,9 @@ Glossary
 
             :rfc:`5545#section-3.6`
 
+    pyright
+        `pyright <https://github.com/microsoft/pyright>`_ is a command line tool for type checking of Python files.
+
     iCalendar object
         As defined by :rfc:`5545#section-3.4`, an iCalendar object consists of a pair of delimiter strings—one defining its start (``BEGIN:VCALENDAR``) and the other its end (``END:VCALENDAR``), with both having trailing ``CRLF``\ s—and a body consisting of a sequence of calendar properties and one or more calendar components.
 
