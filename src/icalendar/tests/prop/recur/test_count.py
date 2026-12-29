@@ -121,3 +121,36 @@ def test_count_of_zero_roundtrips_through_ical():
     recur = vRecur.from_ical("FREQ=DAILY;COUNT=0")
     roundtripped = vRecur.from_ical(recur.to_ical().decode())
     assert roundtripped.count == 0
+
+
+def test_negative_count_is_kept_and_written_back_unchanged():
+    """COUNT=-1 is outside RFC 5545, but real calendars contain it.
+
+    Parsing it used to fail the whole rule, and saving the calendar escaped
+    the semicolons (issue #2276). The value is kept and reported instead.
+    """
+    from icalendar import Event
+    from icalendar.prop import vRecur
+
+    event = Event.from_ical(
+        "BEGIN:VEVENT\r\nRRULE:FREQ=WEEKLY;COUNT=-1;BYDAY=MO\r\nEND:VEVENT\r\n"
+    )
+    rule = event["RRULE"]
+    assert isinstance(rule, vRecur)
+    assert rule.count == -1
+    assert event.to_ical().decode() == (
+        "BEGIN:VEVENT\r\nRRULE:FREQ=WEEKLY;COUNT=-1;BYDAY=MO\r\nEND:VEVENT\r\n"
+    )
+    assert event.errors == [
+        ("RRULE", "Integer -1 is outside the RFC 5545 range [0, 2147483647]")
+    ]
+
+
+def test_a_word_where_a_count_belongs_still_breaks_the_rule():
+    from icalendar import Event
+    from icalendar.prop import vBroken
+
+    event = Event.from_ical(
+        "BEGIN:VEVENT\r\nRRULE:FREQ=DAILY;COUNT=abc\r\nEND:VEVENT\r\n"
+    )
+    assert isinstance(event["RRULE"], vBroken)

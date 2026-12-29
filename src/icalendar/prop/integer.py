@@ -111,12 +111,12 @@ class vInt(int):
         return int(self)
 
     @classmethod
-    def from_ical(cls, ical: ICAL_TYPE):
+    def from_ical(cls, ical: ICAL_TYPE, _validate_range: bool = True):
         try:
             value = int(ical)
         except Exception as e:
             raise ValueError(f"Expected int, got: {ical}") from e
-        return cls(value)
+        return cls(value, _validate_range=_validate_range)
 
     @classmethod
     def examples(cls) -> list[Self]:

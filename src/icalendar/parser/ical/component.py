@@ -259,6 +259,12 @@ class ComponentIcalParser:
         else:
             vals_inst = factory(parsed_val)
             vals_inst.params = params
+            from icalendar.prop.recur.recur import _RANGE_ERRORS
+
+            # Wrapping the parsed value copies it, and the copy takes the
+            # recorded errors with it.
+            for error in _RANGE_ERRORS.pop(id(vals_inst), ()):
+                self.component.errors.append((name, str(error)))
             self.component.add(name, vals_inst, encode=False)
 
     def handle_property_parse_error(

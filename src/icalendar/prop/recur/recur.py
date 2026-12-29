@@ -27,6 +27,12 @@ if TYPE_CHECKING:
     from icalendar.prop import VPROPERTY
 
 
+# CaselessDict uppercases every key, so a parsed rule cannot carry its own
+# notes. Values kept despite being outside their RFC 5545 range are recorded
+# here, and the component copies them into its error list (issue #2276).
+_RANGE_ERRORS: dict[int, list[ValueError]] = {}
+
+
 def _contains_part_separator(value: str) -> bool:
     """Whether a text value of a recurrence rule part contains a separator.
 
@@ -186,6 +192,13 @@ class vRecur(CaselessDict):
         super().__init__(*args, **kwargs)
         self._normalize_byweekday()
         self.params = Parameters(params)
+        copied = args[0] if args else None
+        copied_errors = _RANGE_ERRORS.pop(id(copied), None)
+        if copied_errors:
+            _RANGE_ERRORS[id(self)] = copied_errors
+
+    def __del__(self) -> None:
+        _RANGE_ERRORS.pop(id(self), None)
 
     @staticmethod
     def _normalize_key(key: str) -> str:
@@ -218,13 +231,39 @@ class vRecur(CaselessDict):
             typ = self.types.get(key, vText)
             if not isinstance(vals, SEQUENCE_TYPES):
                 vals = [vals]
-            param_vals = b",".join(typ(val).to_ical() for val in vals)
+            # A value kept from outside its RFC 5545 range is already a vInt.
+            # Building the strict type again would reject it on the way out.
+            param_vals = b",".join(
+                val.to_ical() if isinstance(val, vInt) else typ(val).to_ical()
+                for val in vals
+            )
 
             # CaselessDict keys are always unicode
             param_key = key.encode(DEFAULT_ENCODING)
             result.append(param_key + b"=" + param_vals)
 
         return b";".join(result)
+
+    def _parse_values(self, key, values):
+        # integers
+        key = self._normalize_key(key)
+        parser = self.types.get(key, vText)
+        parsed = []
+        kept = []
+        for value in values.split(","):
+            try:
+                parsed.append(parser.from_ical(value))
+            except ValueError as error:
+                # COUNT=-1 is outside the RFC 5545 range, but real calendars
+                # contain it (issue #2276). Keep the digits so the rule stays a
+                # vRecur and is written back unchanged. INTERVAL stays strict:
+                # its accessor rejects a non-positive value on reading.
+                if parser is vNonNegativeInt:
+                    parsed.append(vInt.from_ical(value, _validate_range=False))
+                    kept.append(error)
+                else:
+                    raise
+        return parsed, kept
 
     @classmethod
     def parse_type(cls, key, values):
@@ -239,6 +278,7 @@ class vRecur(CaselessDict):
             return ical
         try:
             recur = cls()
+            kept = []
             for pairs in ical.split(";"):
                 try:
                     key, vals = pairs.split("=")
@@ -247,12 +287,20 @@ class vRecur(CaselessDict):
                     # FREQ=YEARLY;BYMONTH=11;BYDAY=1SU;
                     continue
                 key = cls._normalize_key(key)
-                recur[key] = cls.parse_type(key, vals)
-            return cls(recur)
+                parsed, part_kept = recur._parse_values(key, vals)
+                recur[key] = parsed
+                kept.extend(part_kept)
+            # Assigning a part copies the rule, so the errors are recorded on
+            # the copy that parsing returns, not on the rule built above.
+            result = cls(recur)
+            if kept:
+                _RANGE_ERRORS[id(result)] = kept
         except ValueError:
             raise
         except Exception as e:
             raise ValueError(f"Error in recurrence rule: {ical}") from e
+        else:
+            return result
 
     @classmethod
     def examples(cls) -> list[Self]:
