@@ -11,7 +11,7 @@ from icalendar.error import (
     InvalidToken,
 )
 from icalendar.parser.content_line import Contentline, Contentlines
-from icalendar.parser.property import split_on_unescaped_comma
+from icalendar.parser.property import split_on_unescaped_comma, unescape_backslash
 from icalendar.prop import vBroken
 from icalendar.timezone import tzp
 
@@ -19,6 +19,38 @@ if TYPE_CHECKING:
     from icalendar.cal import Component, ComponentFactory
     from icalendar.parser.parameter import Parameters
     from icalendar.prop import VPROPERTY, TypesFactory
+
+
+#: First characters of a content line that can hold a ``BEGIN`` property.
+#: Whitespace is included because a lenient name may be padded with it.
+_BEGIN_START = frozenset("Bb \t")
+#: The same for a line that can hold either a ``BEGIN`` or an ``END`` property.
+_BOUNDARY_START = _BEGIN_START | frozenset("Ee")
+
+
+def _component_boundary(line: Contentline) -> tuple[str, str] | None:
+    """Return the keyword and the component name of a ``BEGIN`` or ``END`` line.
+
+    :meta private:
+
+    The keyword is ``"BEGIN"`` or ``"END"`` and the component name is upper
+    case. ``None`` is returned for any other line, and for a line that cannot
+    be split into parts.
+
+    The line is split with
+    :meth:`~icalendar.parser.content_line.Contentline.parts`, the same way
+    :meth:`ComponentIcalParser.parse_content_lines` splits it, so a line that
+    carries a property parameter, or whitespace around its name, names its
+    component here, too.
+    """
+    try:
+        name, _params, value = line.parts()
+    except ValueError:
+        return None
+    keyword = name.upper()
+    if keyword not in ("BEGIN", "END"):
+        return None
+    return keyword, value.upper()
 
 
 class ComponentIcalParser:
@@ -65,10 +97,12 @@ class ComponentIcalParser:
     def contains_component(self, name: str) -> bool:
         """Check if the parser contains a component."""
         self.initialize_parsing()
-        begin_line = "BEGIN:" + name.upper()
+        name = name.upper()
         return any(
-            len(content_line) == len(begin_line) and content_line.upper() == begin_line
-            for content_line in self._content_lines
+            # A ``BEGIN`` line starts with its own name, so one character
+            # rules out any other line before it is split into parts.
+            line[:1] in _BEGIN_START and _component_boundary(line) == ("BEGIN", name)
+            for line in self._content_lines
         )
 
     def contains_uid(self, uid: str) -> bool:
@@ -78,7 +112,12 @@ class ComponentIcalParser:
             ``True`` if the component contains a ``uid``, else ``False``.
         """
         self.initialize_parsing()
-        return any(uid in line for line in self._content_lines)
+        # The content line still carries the backslash escapes of its value,
+        # so an escaped ``UID`` is matched against the unescaped line as well.
+        return any(
+            uid in line or uid in unescape_backslash(line)
+            for line in self._content_lines
+        )
 
     def initialize_parsing(self):
         self._stack: list[Component] = []
