@@ -1,4 +1,4 @@
-"""DATE-TIME property type from :rfc:`5545`."""
+"""DATE-TIME property type from :rfc:`5545#section-3.3.5`."""
 
 from datetime import datetime
 from typing import Any, ClassVar
@@ -24,51 +24,41 @@ XCAL_DATETIME_REGEX = XCalRegexMatcher(
 
 
 class vDatetime(TimeBase):
-    """Date-Time
+    """DATE-TIME property type from :rfc:`5545#section-3.3.5`.
 
-    Value Name:
-        DATE-TIME
+    This value type is used to identify values that specify a precise calendar date
+    and time of day. The format is based on the
+    `ISO.8601.2004 <https://datatracker.ietf.org/doc/html/rfc5545#ref-ISO.8601.2004>`_
+    complete representation.
 
-    Purpose:
-        This value type is used to identify values that specify a
-        precise calendar date and time of day. The format is based on
-        the ISO.8601.2004 complete representation.
+    The vDatetime implementation is timezone aware and uses a timezone library. When
+    creating a vDatetime object from an iCalendar string, you can pass a valid timezone
+    identifier. When a vDatetime object is created from a Python :mod:`datetime` object,
+    it uses the tzinfo component, if present. Otherwise, a timezone-naive object is
+    created. Be aware that there are certain limitations with timezone naive DATE-TIME
+    components in the iCalendar standard.
 
-    Format Definition:
-        This value type is defined by the following notation:
+    It has three forms.
 
-        .. code-block:: text
+    #.  Date with local time.
 
-            date-time  = date "T" time
-
-            date       = date-value
-            date-value         = date-fullyear date-month date-mday
-            date-fullyear      = 4DIGIT
-            date-month         = 2DIGIT        ;01-12
-            date-mday          = 2DIGIT        ;01-28, 01-29, 01-30, 01-31
-                                               ;based on month/year
-            time               = time-hour time-minute time-second [time-utc]
-            time-hour          = 2DIGIT        ;00-23
-            time-minute        = 2DIGIT        ;00-59
-            time-second        = 2DIGIT        ;00-60
-            time-utc           = "Z"
-
-        The following is the representation of the date-time format.
-
-        .. code-block:: text
+        ..  code-block:: text
 
             YYYYMMDDTHHMMSS
 
-    Description:
-        vDatetime is timezone aware and uses a timezone library.
-        When a vDatetime object is created from an
-        ical string, you can pass a valid timezone identifier. When a
-        vDatetime object is created from a Python :mod:`datetime` object, it uses the
-        tzinfo component, if present. Otherwise a timezone-naive object is
-        created. Be aware that there are certain limitations with timezone naive
-        DATE-TIME components in the icalendar standard.
+    #.  Date with UTC time.
 
-    Example:
+        ..  code-block:: text
+
+            YYYYMMDDTHHMMSSZ
+
+    #.  Date with local time and time zone reference.
+
+        ..  code-block:: text
+
+            TZID=TIMEZONE-IDENTIFIER:YYYYMMDDTHHMMSS
+
+    Examples:
         The following represents March 2, 2021 at 10:15 AM with local time:
 
         .. code-block:: pycon

@@ -1,4 +1,4 @@
-"""TIME property type from :rfc:`5545`."""
+"""TIME property type from :rfc:`5545#section-3.3.12`."""
 
 import re
 from datetime import UTC, datetime, time, tzinfo
@@ -27,111 +27,79 @@ XCAL_TIME_REGEX = XCalRegexMatcher(
 
 
 class vTime(TimeBase):
-    """Time
+    """TIME value type from :rfc:`5545#section-3.3.12`.
 
-    Value Name:
-        TIME
+    This value type is used to identify values that contain a time of day.
 
-    Purpose:
-        This value type is used to identify values that contain a
-        time of day.
+    If the property permits, multiple time values are specified by a comma-separated
+    list of values. No additional content value encoding, such as BACKSLASH character
+    encoding per :rfc:`5545#section-3.3.11`, is defined for this value type.
 
-    Format Definition:
-        This value type is defined by the following notation:
+    The TIME value type is used to identify values that contain a time of day.
+    The format is based on the `ISO.8601.2004
+    <https://datatracker.ietf.org/doc/html/rfc5545#ref-ISO.8601.2004>`__
+    complete representation, basic format for a time of day. The text format
+    consists of a two-digit, 24-hour of the day (``00``-``23``), two-digit
+    minute in the hour (``00``-``59``), and two-digit seconds in the minute
+    (``00``-``60``). The seconds value of ``60`` must only be used to account
+    for positive leap seconds. Fractions of a second are not supported by this
+    format.
 
-        .. code-block:: text
+    In parallel to the :rfc:`DATE-TIME <5545#section-3.3.5>` definition, the
+    TIME value type expresses time values in three forms.
 
-            time         = time-hour time-minute time-second [time-utc]
+    #.  Local time. The following represents 11:00 PM.
 
-            time-hour    = 2DIGIT        ;00-23
-            time-minute  = 2DIGIT        ;00-59
-            time-second  = 2DIGIT        ;00-60
-            ;The "60" value is used to account for positive "leap" seconds.
-
-            time-utc     = "Z"
-
-    Description:
-        If the property permits, multiple "time" values are
-        specified by a COMMA-separated list of values.  No additional
-        content value encoding (i.e., BACKSLASH character encoding, see
-        vText) is defined for this value type.
-
-        The "TIME" value type is used to identify values that contain a
-        time of day.  The format is based on the [ISO.8601.2004] complete
-        representation, basic format for a time of day.  The text format
-        consists of a two-digit, 24-hour of the day (i.e., values 00-23),
-        two-digit minute in the hour (i.e., values 00-59), and two-digit
-        seconds in the minute (i.e., values 00-60).  The seconds value of
-        60 MUST only be used to account for positive "leap" seconds.
-        Fractions of a second are not supported by this format.
-
-        In parallel to the "DATE-TIME" definition above, the "TIME" value
-        type expresses time values in three forms:
-
-        The form of time with UTC offset MUST NOT be used.  For example,
-        the following is not valid for a time value:
-
-        .. code-block:: ics
-
-            230000-0800        ;Invalid time format
-
-        **FORM #1 LOCAL TIME**
-
-        The local time form is simply a time value that does not contain
-        the UTC designator nor does it reference a time zone.  For
-        example, 11:00 PM:
-
-        .. code-block:: ics
+        ..  code-block:: text
 
             230000
 
-        Time values of this type are said to be "floating" and are not
-        bound to any time zone in particular.  They are used to represent
-        the same hour, minute, and second value regardless of which time
-        zone is currently being observed.  For example, an event can be
-        defined that indicates that an individual will be busy from 11:00
-        AM to 1:00 PM every day, no matter which time zone the person is
-        in.  In these cases, a local time can be specified.  The recipient
-        of an iCalendar object with a property value consisting of a local
-        time, without any relative time zone information, SHOULD interpret
-        the value as being fixed to whatever time zone the "ATTENDEE" is
-        in at any given moment.  This means that two "Attendees", may
-        participate in the same event at different UTC times; floating
-        time SHOULD only be used where that is reasonable behavior.
+    #.  UTC time. The following represents 07:00 AM UTC.
 
-        In most cases, a fixed time is desired.  To properly communicate a
-        fixed time in a property value, either UTC time or local time with
-        time zone reference MUST be specified.
-
-        The use of local time in a TIME value without the "TZID" property
-        parameter is to be interpreted as floating time, regardless of the
-        existence of "VTIMEZONE" calendar components in the iCalendar
-        object.
-
-        **FORM #2: UTC TIME**
-
-        UTC time, or absolute time, is identified by a LATIN CAPITAL
-        LETTER Z suffix character, the UTC designator, appended to the
-        time value.  For example, the following represents 07:00 AM UTC:
-
-        .. code-block:: ics
+        ..  code-block:: text
 
             070000Z
 
-        The "TZID" property parameter MUST NOT be applied to TIME
-        properties whose time values are specified in UTC.
+    #.  Local time and time zone reference.  The following represents 01:30 PM
+        in New York City.
 
-        **FORM #3: LOCAL TIME AND TIME ZONE REFERENCE**
+        ..  code-block:: text
 
-        The local time with reference to time zone information form is
-        identified by the use the "TZID" property parameter to reference
-        the appropriate time zone definition.
+            TZID=America/New_York:133000
 
-        Example:
-            The following represents 8:30 AM in New York in winter,
-            five hours behind UTC, in each of the three formats:
+    The form of time with UTC offset must not be used. For example, the
+    following is not valid for a time value:
 
-        .. code-block:: ics
+    ..  code-block:: ics
+
+        230000-0800        ;Invalid time format
+
+    Parameters:
+        *args: Positional arguments.
+        params: Property parameters.
+
+    Returns:
+        A :class:`vTime` instance.
+
+    Raises:
+        ValueError: If the positional arguments are not a :class:`~datetime.time` or
+            :class:`~datetime.datetime`.
+
+    Example:
+        Create and display a :class:`vTime` instance.
+
+        ..  code-block:: pycon
+
+            >>> from icalendar import vTime
+            >>> vTime(8, 30)
+            vTime(08:30:00, Parameters({}))
+            >>> vTime.from_ical("133000Z")
+            datetime.time(13, 30, tzinfo=ZoneInfo(key='UTC'))
+
+        The following represents 8:30 AM in New York in winter,
+        five hours behind UTC, in each of the three formats.
+
+        ..  code-block:: ics
 
             083000
             133000Z

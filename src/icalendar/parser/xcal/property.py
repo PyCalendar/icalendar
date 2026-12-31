@@ -25,7 +25,8 @@ class XCalPropertiesParser(XCalParser):
     Parameters:
         component: Required. The component to add properties to.
         element: Required. The xCal element to parse.
-        types_factory: Required. The types factory to use.
+        types_factory: Required. The :class:`~icalendar.prop.factory.TypesFactory`
+            to use.
 
     Example:
 
