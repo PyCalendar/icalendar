@@ -115,10 +115,34 @@ def test_get_ignores_default_value_for_valid_value():
     assert enums.PARTSTAT.get("ACCEPTED", default) is enums.PARTSTAT.ACCEPTED
 
 
-def test_constructor_still_raises_for_invalid_value():
+def test_constructor_is_case_insensitive(enum):
+    """Lowercase and mixed-case values resolve to the canonical member."""
+    for member in enum:
+        assert enum(member.value.lower()) is member
+        assert enum(member.value.title()) is member
+
+
+def test_partstat_needs_action():
+    """The hyphenated value keeps its canonical spelling after lookup."""
+    status = enums.PARTSTAT("needs-action")
+    assert status is enums.PARTSTAT("NEEDS-ACTION") is enums.PARTSTAT.NEEDS_ACTION
+    assert str(status) == "NEEDS-ACTION"
+
+
+@pytest.mark.parametrize(
+    "value",
+    [
+        "no-value",
+        '"needs-action"',
+        "NEEDS_ACTION",
+        "in-proceß",  # Unicode case folding would turn this into "in-process".
+        None,
+    ],
+)
+def test_constructor_still_raises_for_invalid_value(value):
     """Calling the enum directly still raises ValueError for an unknown value."""
     with pytest.raises(ValueError):
-        enums.PARTSTAT("no-value")
+        enums.PARTSTAT(value)
 
 
 @pytest.mark.parametrize("value", ["PENDING", "FAILED"])

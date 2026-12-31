@@ -23,9 +23,19 @@ class Enum(_Enum):
 
 
 class StrEnum(str, Enum):
-    """Enum for strings."""
+    """Enum for case-insensitive iCalendar values per :rfc:`5545#section-3.1`."""
 
     _value_: str
+
+    @classmethod
+    def _missing_(cls, value: object) -> Self | None:
+        """Match a value that differs only in case from its canonical spelling."""
+        if isinstance(value, str) and value.isascii():
+            folded = value.casefold()
+            for member in cls:
+                if member.value.casefold() == folded:
+                    return member
+        return None
 
     def __str__(self) -> str:
         """Convert to a string.
@@ -78,7 +88,7 @@ class StrEnum(str, Enum):
 
         """
         try:
-            return cls(value.upper())
+            return cls(value)
         except ValueError:
             return default
 
