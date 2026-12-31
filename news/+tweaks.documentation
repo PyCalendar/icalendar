@@ -1,0 +1,1 @@
+Removed quotes around variables, and removed unused variable in :file:`Makefile`. Used Oxford comma. :user:`stevepiercy`
