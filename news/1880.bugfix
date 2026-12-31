@@ -1,0 +1,1 @@
+Fixed ``vBroken`` returning invalid values by overriding the inherited ``ical_value`` to raise ``BrokenCalendarProperty``. Used AI to find this issue. :user:`Karunya-Py`
