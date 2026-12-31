@@ -83,6 +83,11 @@ class vGeo:
         /,
         params: dict[str, Any] | None = None,
     ) -> None:
+        if isinstance(geo, str):
+            raise ValueError(  # noqa: TRY004
+                "Input must be (float, float) for latitude and longitude"
+            )
+
         try:
             latitude, longitude = (geo[0], geo[1])
             latitude = float(latitude)
@@ -91,6 +96,7 @@ class vGeo:
             raise ValueError(
                 "Input must be (float, float) for latitude and longitude"
             ) from e
+
         self.latitude = latitude
         self.longitude = longitude
         self.params = Parameters(params)
