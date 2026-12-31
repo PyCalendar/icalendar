@@ -96,7 +96,7 @@ dev = [
 
 test = [
     "coverage",
-    "hypothesis",
+    "hypothesis[fuzz]",
     "mypy>=1.0",
     "pytest",
     "pytz>=2025.2",
