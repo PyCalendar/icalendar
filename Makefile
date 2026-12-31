@@ -71,14 +71,14 @@ html: .venv  ## Build HTML pages
 
 .PHONY: livehtml
 livehtml: .venv  ## Rebuild Sphinx documentation on changes, with live-reload in the browser
-	cd "$(DOCS_DIR)" && ${SPHINXAUTOBUILD} \
+	cd $(DOCS_DIR) && ${SPHINXAUTOBUILD} \
 		--watch "../src/icalendar/" \
 		--watch "../CHANGES.rst" \
 		--re-ignore ".*\\.swp|.*\\.typed" \
 		--ignore "../src/icalendar/tests" \
 		--ignore "../src/icalendar/fuzzing" \
 		--port 8050 \
-		-b html . "$(BUILDDIR)/html" $(SPHINXOPTS) $(O)
+		-b html . $(BUILDDIR)/html $(SPHINXOPTS)
 
 .PHONY: dirhtml
 dirhtml: .venv  ## Build HTML pages where the directory name becomes the root of the file name with an index.html inside
