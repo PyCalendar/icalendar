@@ -112,7 +112,7 @@ class TZP:
     def localize(
         self, dt: date | datetime | time, tz: tzinfo | str | None
     ) -> datetime | time:
-        """Localize a date, datetime or time to a timezone.
+        """Localize a date, datetime, or time to a timezone.
 
         Use ``tz=None`` to remove the timezone.
 
