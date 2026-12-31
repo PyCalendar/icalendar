@@ -6,6 +6,7 @@ and also https://github.com/PyCalendar/icalendar/issues/657
 
 import pytest
 
+from icalendar.enums import PROXIMITY
 from icalendar.prop import vDDDTypes, vText
 
 
@@ -39,6 +40,18 @@ def test_proximity(events):
     """Check the proximity values."""
     alarm = events.rfc_9074_example_proximity.subcomponents[0]
     assert alarm["PROXIMITY"] == "DEPART"
+    assert alarm.PROXIMITY == PROXIMITY.DEPART
     assert len(alarm.subcomponents) == 1
     location = alarm.subcomponents[0]
     assert location["UID"] == "123456-abcdef-98765432"
+
+    alarm.PROXIMITY = PROXIMITY.ARRIVE
+    assert alarm.PROXIMITY == PROXIMITY.ARRIVE
+    assert alarm["PROXIMITY"] == "ARRIVE"
+
+    alarm.PROXIMITY = "X-CUSTOM"
+    assert alarm.PROXIMITY == "X-CUSTOM"
+
+    del alarm.PROXIMITY
+    assert alarm.PROXIMITY == ""
+    assert "PROXIMITY" not in alarm
