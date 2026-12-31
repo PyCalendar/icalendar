@@ -1,0 +1,1 @@
+Made string enum values case-insensitive when parsed, while preserving their canonical iCalendar spelling.
