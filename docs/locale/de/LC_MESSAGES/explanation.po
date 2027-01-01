@@ -1,0 +1,640 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Plone Foundation
+# This file is distributed under the same license as the icalendar package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: icalendar \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-04 07:59+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: de\n"
+"Language-Team: de <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: a7a5823cd3374ad8ba149d6ea444bd77
+msgid "API design"
+msgstr ""
+
+#: e20e2795b68142928112ad3a46679b00
+msgid "This chapter describes the API design of icalendar."
+msgstr ""
+
+#: 4a820d5155444161bc14fe301fdf0676
+msgid ""
+"icalendar's API aligns with iCalendar components and properties as "
+"defined in :rfc:`5545` and related RFCs."
+msgstr ""
+
+#: 34873416fe7948ac9bb7b182800963cc
+msgid ":doc:`../reference/rfc-support`"
+msgstr ""
+
+#: f2757d41482046e3abe3f6c1c6d9ab9a
+msgid ""
+"This chapter begins with a description of the structure of an iCalendar "
+"file, then proceeds into details of its parts."
+msgstr ""
+
+#: f779a7771d874f879611fa54b3eafe44
+msgid ""
+"At their core, iCalendar components are dictionaries with case "
+"insensitive keys. The preferred way to access their values is through "
+"lower case properties as described in :ref:`property-access`. Advantages "
+"and disadvantages of the other approaches are discussed below."
+msgstr ""
+
+#: f729e06b349147b2bd5c2360381c829e
+msgid "iCalendar files"
+msgstr ""
+
+#: ead8483d4735451a8615b333a5fd27f2
+msgid "iCalendar files have both a format and a structure."
+msgstr ""
+
+#: e1327ab7c8ac4d419b7c97ee86631060
+msgid "iCalendar file format"
+msgstr ""
+
+#: 9b74b7f6ef034952a42906027c7d7905
+msgid ""
+"An iCalendar file is a text file with UTF-8 character encoding in a "
+"special format."
+msgstr ""
+
+#: 933f1bbf40f14654a3f5883a1c96f2dc
+msgid ""
+"It consists of content lines, with each content line defining a "
+":term:`property` that has three parts: name, parameters, and values. "
+"Parameters are optional."
+msgstr ""
+
+#: 374a4ec9fd4543a6913894399f29c1fe
+msgid "The following examples illustrate the file structure."
+msgstr ""
+
+#: 0dcaae4bb71546a697ee83bfebfe84e9
+msgid ""
+"The following example iCalendar file consists of a single content line, "
+"with only a name and value."
+msgstr ""
+
+#: 8be930a1b0d64e8f89ad3a676bac6a20
+msgid ""
+"The next example iCalendar file consists of a property with a name, "
+"parameters separated by a semicolon (``;``), and a value."
+msgstr ""
+
+#: c6aeb063892a4e23960d53c0050a369e
+msgid "In the previous iCalendar file example, its parts are the following."
+msgstr ""
+
+#: 030980d79f854c92a7713139e32d7576
+msgid "name"
+msgstr ""
+
+#: ca71ec16c63d41069ec4ce8385f40cb5
+msgid "``ATTENDEE``"
+msgstr ""
+
+#: 921afedbbb7a4e1186ee862a1f9e4af5
+msgid "parameters"
+msgstr ""
+
+#: 4e326f69a62044e5a9f2eb0b49de82a5
+msgid "``CN=Max Rasmussen;ROLE=REQ-PARTICIPANT``"
+msgstr ""
+
+#: 3ebdac7f5aea420cb74395dab95e7bbf
+msgid "value"
+msgstr ""
+
+#: fb72a016a5164bc1a58cb241656c0b2a
+msgid "``MAILTO:example@example.com``"
+msgstr ""
+
+#: 3bd2b00c762c4f60928aa9d7e7485781
+msgid ""
+"For long content lines, icalendar usually \"folds\" them to less than 75 "
+"characters."
+msgstr ""
+
+#: 051fc8543ebf4edebe09e63ebd9f70b6
+msgid "iCalendar file structure"
+msgstr ""
+
+#: 2f74110b4174477281928fc2d25111f7
+msgid ""
+"An iCalendar file's structure has :term:`components` and may have nested "
+"subcomponents."
+msgstr ""
+
+#: 24f486935e6b4f928493b5d66271ec06
+msgid ""
+"A component consists of one or more properties with values. The values "
+"have special types, including integer, text, and datetime. These values "
+"are encoded in a special text format in an iCalendar file. icalendar "
+"contains methods for converting to and from these encodings."
+msgstr ""
+
+#: 31836902de674495a38e84641a09a228
+msgid ""
+"The following example is a ``VCALENDAR`` component representing a "
+"calendar."
+msgstr ""
+
+#: dcad8ce4bd5b41c7aaa17adabfc84d98
+msgid ""
+"The most frequent subcomponent to a ``VCALENDAR`` component is a "
+"``VEVENT``. This following example is a ``VCALENDAR`` component with a "
+"nested ``VEVENT`` subcomponent."
+msgstr ""
+
+#: aadc7b2fd6cf469b86ad703c163fc215
+msgid "Components"
+msgstr ""
+
+#: a59c6ac1678d4bb0b0b69e71e9e8c8eb
+msgid ""
+"Components are the building blocks of an iCalendar file. Typically, you "
+"would create a calendar, then create a component, such as an event, and "
+"add the event component to the calendar. Components may be nested."
+msgstr ""
+
+#: a713935b8a534602bff9eb6c9c627d21
+msgid ""
+"Components are represented in icalendar as Python classes. icalendar "
+"offers shortcuts to import its classes. This is the preferred, stable, "
+"public interface. Avoid using their fully qualified Python path, as these"
+" paths may change, and break your project."
+msgstr ""
+
+#: fd667e94df194c3db7c718fe714c4ab8
+msgid "Property access"
+msgstr ""
+
+#: e594042109264d51a9f64a75cfaeaee5
+msgid ""
+"As described in the foregoing section, icalendar builds components and "
+"subcomponents. It then adds, modifies, or removes properties to "
+"components and subcomponents, all within the RFC requirements. All "
+"property value data types specified by :rfc:`5545#section-3.3` and "
+"subsequent RFCs can be found in :mod:`icalendar.prop`."
+msgstr ""
+
+#: 4de31066ba784dafb7ff27fbcfb0c79b
+msgid ""
+"Accessing components by their properties is preferred over using the :ref"
+":`dictionary-access` for the following reasons."
+msgstr ""
+
+#: 82d6136865414862930a22010788ba8a
+msgid "Values are checked for correctness."
+msgstr ""
+
+#: d7a285367989473f8ee9fd7e0f2da272
+msgid "Values are converted to the correct type."
+msgstr ""
+
+#: 67cf7bb0776145c28076a54df4917c4a
+msgid ""
+"Properties and parameters are typed for type checking and auto completion"
+" in editors when writing code that uses the icalendar package."
+msgstr ""
+
+#: f01acd651b0e41679047d75931509173
+msgid "Default values require fewer logical coding checks for presence."
+msgstr ""
+
+#: 80724e8c8dec4ee0ae92fa7adc907895
+msgid ""
+"The example below creates an event with useful default values, using "
+":meth:`~icalendar.cal.event.Event.new`. :rfc:`5545` requires ``DTSTAMP`` "
+"and ``UID`` values to be present. They are automatically added."
+msgstr ""
+
+#: 506dabdaba04494a90a0961c946ad1db
+msgid ""
+"Based on the created event above, the following example shows how to "
+"access values by their properties."
+msgstr ""
+
+#: 52b0028151a44402b5655419e2e6fe27
+msgid "Property naming convention"
+msgstr ""
+
+#: 490187bb100a44ce8e1b304a59dbe0f1
+msgid "Property names are either in lower case or upper case."
+msgstr ""
+
+#: 5d432abc599a482d8ad41f05a3e63690
+msgid ""
+"Upper case property names refer simultaneously to both the Python "
+"component property name and the iCalendar :rfc:`5545` property name. For "
+"example, ``DTEND`` occurs in :rfc:`5545#section-3.6.1` and as a property "
+"in :class:`~icalendar.cal.event.Event`."
+msgstr ""
+
+#: 1b15183ac1904a71838100e66067ddb0
+msgid ""
+"Lower case property names refer to only the Python component property "
+"name. These properties are calculated from one or more upper case "
+"properties. For example, :attr:`~icalendar.cal.event.Event.end` is "
+"calculated either from :attr:`~icalendar.cal.event.Event.DTEND` or from "
+"both :attr:`~icalendar.cal.event.Event.DTSTART` and "
+":attr:`~icalendar.cal.event.Event.DURATION`."
+msgstr ""
+
+#: e760f7662969435389f47581b47e2939
+msgid "All properties can be accessed as attributes."
+msgstr ""
+
+#: 89d83be3842f446bbb70503644436ec9
+msgid "Lower case properties"
+msgstr ""
+
+#: f955a3a2c221449a8214bbc49be0694a
+msgid ""
+"Continuing from the previous example, the next example shows how to "
+"access values by attributes."
+msgstr ""
+
+#: f18119d4ab3a4e7a90f36b7e8b4717fe
+msgid ""
+"While some values are not set, they can be calculated from other values. "
+"The event in this example has a duration of one day."
+msgstr ""
+
+#: 7a6c05d5c4dc4009a34152bed6b85b57
+msgid "While some attributes might be empty, they can have useful default values."
+msgstr ""
+
+#: 637a6fa9692549f5acead9f6e8a6338d
+msgid "Upper case properties"
+msgstr ""
+
+#: 48f41599cee94acd94af8e368bc88533
+msgid ""
+"Upper case properties are either empty, or :obj:`None`, if they're not "
+"set. They can be accessed as attributes."
+msgstr ""
+
+#: 02635551ca3249389e0ab5504a820c91
+msgid "Parameter properties"
+msgstr ""
+
+#: 0c05d2b5d0d34d839f2c4174d059ff6d
+msgid "Parameters can be accessed using specified properties."
+msgstr ""
+
+#: 99b517592214498ea8aed61876234c50
+msgid ""
+"The following example creates a new attendee for the previously created "
+"event from above."
+msgstr ""
+
+#: d9a06fe9975d4d54979190304ab7df39
+msgid ""
+"Similar to the casing of names of properties, lower case parameters "
+"calculate the property, whereas upper case parameters directly access the"
+" iCalendar property."
+msgstr ""
+
+#: 0ead9b9f494247119982c5ba500971f3
+msgid "The parameters turn up the iCal representation."
+msgstr ""
+
+#: 9a3b7a917a5a42e3b3ef4da4a3437426
+msgid "Dictionary access"
+msgstr ""
+
+#: 8d41f3f5211a49b0ab633b245cab6bd5
+msgid ""
+"The lowest level is the dictionary interface. It is stable since version "
+"4.0."
+msgstr ""
+
+#: 1cc66de4be8c498f9bf9d21db1ecd2ff
+msgid ""
+"Although it's possible to directly set :obj:`str` values, it's preferred "
+"to use :meth:`~icalendar.cal.component.Component.add()` instead. As "
+"mentioned in :ref:`property-access` above, some properties won't get set "
+"or validated through this method."
+msgstr ""
+
+#: 4fed76dd6b9946388def4cf1261175cd
+msgid ""
+"The component is a dictionary, so you can access properties by key. All "
+"keys are case insensitive. This is implemented in "
+":class:`~icalendar.caselessdict.CaselessDict`."
+msgstr ""
+
+#: cb97491d36684f2a9017f2bb18661397
+msgid ""
+"The values can be retrieved by using "
+":meth:`~icalendar.cal.component.Component.get()`. The values are encoded "
+"as property values specified in :mod:`icalendar.prop`."
+msgstr ""
+
+#: 6e5f36b5f6884e819f18837546622f5b
+msgid "Parameter dictionary"
+msgstr ""
+
+#: 5ef9d38f7dd04886b6f602b729576249
+msgid ""
+"All property values are defined in :mod:`icalendar.prop` and have "
+"parameters. :class:`~icalendar.prop.text.vText` is used for ``VERSION``, "
+"``PRODID``, and ``DESCRIPTION``. Preferably, use the :ref:`parameter-"
+"properties` to get and set the values. You can also access them using "
+"``.params``."
+msgstr ""
+
+#: 424c67efad76459c86dc58a87ed0496b
+msgid ""
+"The following example sets the ``DESCRIPTION`` from  "
+":rfc:`7986#section-5.1`, and adds a ``LANGUAGE`` parameter:"
+msgstr ""
+
+#: e4faf2db5e7046bbbff68c49bd41b4c4
+msgid "Import shortcuts"
+msgstr ""
+
+#: d02723a95e4b4c829fef68125024abf1
+msgid ""
+"icalendar offers shortcuts to import its Python classes, which align with"
+" their counterpart iCalendar components. The iCalendar :rfc:`5545` refers"
+" to components, such as events and alarms. In the foregoing examples, you"
+" might have noticed imports such as the following."
+msgstr ""
+
+#: 619965bed1ff4debaa5b4eabb75bb31d
+msgid ""
+"By virtue of placing imports into each module's :file:`__init.py__` file,"
+" it brings in its Python classes and functions to the root of the "
+"icalendar package. Without this convenience, imports would require the "
+"fully qualified Python path."
+msgstr ""
+
+#: 9c2cbaf8efad45389c8d64cd2871bc7a
+msgid ""
+"This provides a nice API for developers, and establishes consistency "
+"across the API, ensuring backward compatibility as much as practical."
+msgstr ""
+
+#: afa4166b7aaf435da04f6e6dca9b3ee7
+msgid "Strictness during parsing"
+msgstr ""
+
+#: 9c233979728c4e1a960b1789a0bb0e59
+msgid ""
+"icalendar parses :rfc:`iCal <5545>`, :rfc:`xCal <6321>` and :rfc:`jCal "
+"<7265>`. When calendars are not constructed according to the RFCs, "
+"icalendar may have issues parsing them."
+msgstr ""
+
+#: 28e6beb3ea6c41239448959d90504220
+msgid "When implementing parsing support in icalendar, follow these guidelines:"
+msgstr ""
+
+#: 72664d64e66444159af84d66f7040c6a
+msgid "Serialization should stay close to the standard."
+msgstr ""
+
+#: 0e80213fa95d4b3092523911b16e0791
+msgid "Raise errors when values are wrong."
+msgstr ""
+
+#: 89eaa8630b6145378567fc6c8f00048c
+msgid ""
+"If an issue with parsing of a practical example is provided, then adjust "
+"the strictness of parsing accordingly."
+msgstr ""
+
+#: 46dd136d2a964f5ab1aa036d624cf90f
+msgid ""
+"icalendar also offers conversion between the different calendar formats "
+"of :rfc:`iCal <5545>`, :rfc:`xCal <6321>`, and :rfc:`jCal <7265>`. "
+"Conversion follows these guidelines:"
+msgstr ""
+
+#: 42726aedb8044a299af5c63e52c7c779
+msgid ""
+"Calendars must :term:`round-trip` with all examples provided. Exceptions "
+"can be made for broken calendars. Round trips are, for example, iCal ⇨ "
+":class:`~icalendar.cal.calendar.Calendar` ⇨ iCal and "
+":class:`~icalendar.cal.calendar.Calendar` ⇨ iCal ⇨ "
+":class:`~icalendar.cal.calendar.Calendar`."
+msgstr ""
+
+#: 8374ef03795d423b8d598846d2cba32c
+msgid "icalendar should correct values where examples are already provided."
+msgstr ""
+
+#: 1e1bea008fd04f30a5a6fe2bc1b232bb
+msgid ""
+"When calendars round-trip, they should not lose any information. Invalid "
+"values behave differently from valid ones and should not lose invalidity "
+"during round-tripping."
+msgstr ""
+
+#: f143da66755649d3a019c2c1677ddccc
+msgid "Examples for preservation:"
+msgstr ""
+
+#: 951869556aca4478bc0e09e030d74b74
+msgid ":class:`~icalendar.prop.broken.vBroken` preserves invalid values."
+msgstr ""
+
+#: 99877a2737c14e17bce35c66bdcf2001
+msgid "Examples for correction:"
+msgstr ""
+
+#: a469f785391349f8b2629c08f389e57f
+msgid ":class:`~icalendar.prop.text.vText` corrects the character set."
+msgstr ""
+
+#: 01658471440c4d5d804d31bcede481cd
+msgid "Examples for checking:"
+msgstr ""
+
+#: 09258d266b8643cfb3b911a30b59ad84
+msgid ""
+":attr:`~icalendar.cal.event.Event.sequence` accepts only positive values."
+" :class:`~icalendar.prop.integer.vInt` has ``MAX`` and ``MIN`` values to "
+"check if the value is in range. "
+":class:`~icalendar.prop.request_status.vRequestStatus` returns default "
+"values for invalid ``code``."
+msgstr ""
+
+#: 9ebade66e8894c1c817614359843b728
+msgid "Examples for errors:"
+msgstr ""
+
+#: 2433e49538bb42b6bea63a668625d016
+msgid ""
+":attr:`vEmpty.ical_value <icalendar.prop.empty.vEmpty.ical_value>` raises"
+" :class:`~icalendar.error.InvalidCalendar` when accessed, whereas "
+":attr:`vText.ical_value <icalendar.prop.text.vText.ical_value>` returns "
+"the text."
+msgstr ""
+
+#: c6a1dbb8a9214db998365754a8eb609a
+msgid ""
+"Not all of the calendar is interesting to the developer. Sensible default"
+" values and error-tolerant parsing enable compatibility to a wide range "
+"of faulty calendar files. A value that is not of interest should not "
+"prevent the calendar from being parsed. If the value is not parsed but "
+"raises an error, then all interesting values would get lost along with "
+"it."
+msgstr ""
+
+#: 0e91e2e759a0475eacbecc16b081adf5
+msgid ""
+"In summary, icalendar's approach to parsing is tolerant of errors, while "
+"raising errors or providing defaults when the values are used for "
+"calculations as described in :ref:`lower-case-properties`."
+msgstr ""
+
+#: 3755a81ea91e4996849e49c8f3a7c888
+msgid ":issue:`1888`"
+msgstr ""
+
+#: 6aa8fa3e98f344d3b0c479e0d9363954
+msgid "Explanation"
+msgstr ""
+
+#: 3d0b452d69114bed9adff1e9ac850b77
+msgid ""
+"This part of the documentation explains concepts of icalendar, the Python"
+" package, and its relationship to the iCalendar standards and other "
+"related standards."
+msgstr ""
+
+#: ffccc42456484048abd5032ca4a3db8f
+msgid "Safe XML parsing"
+msgstr ""
+
+#: b75513c457fa4ca5b6eb36ed2d69694b
+msgid ""
+"This chapter explains the design decisions made for safe XML parsing in "
+"icalendar."
+msgstr ""
+
+#: 2b9104a63de2428295b2facc9578c9d0
+msgid ":rfc:`6321` specifies how to represent calendars as XML."
+msgstr ""
+
+#: 4b2e93d344504271917835ff6127983c
+msgid ""
+"In summary, Python's built-in XML parser is reasonably safe to parse XML "
+"for xCal."
+msgstr ""
+
+#: 9fc464faa5fb4481b17ac6876a325a56
+msgid "Sources"
+msgstr ""
+
+#: 7ec162523c494dc28cd4bcbd21c3de0b
+msgid "The following sources have been taken into consideration:"
+msgstr ""
+
+#: 5383c206428f49fd90301614fc20eb3e
+msgid ""
+"`Python 3.12 XML package <https://docs.python.org/3.12/library/xml.html"
+"#xml-vulnerabilities>`_ still mentions `defusedxml "
+"<https://pypi.org/project/defusedxml/>`__."
+msgstr ""
+
+#: 57046dfcbd4a44ca81c7cbc85a55235f
+msgid ""
+"`Python 3.13 XML package <https://docs.python.org/3.13/library/xml.html"
+"#xml-vulnerabilities>`_ does not mention `defusedxml "
+"<https://pypi.org/project/defusedxml/>`__."
+msgstr ""
+
+#: 2b116926b10d417ea5c934cbe76dc94d
+msgid ""
+"`Amended documentation recommendation "
+"<https://github.com/python/cpython/pull/135294>`_"
+msgstr ""
+
+#: f3bc3426ea3147a08fc1267a3af0345a
+msgid "\"Python 3.11-3.15 include expat 2.7.1 which is not vulnerable.\""
+msgstr ""
+
+#: 2f7341c69ec64466860a7d570816f3ae
+msgid ""
+"`Discussion on defusedxml <https://discuss.python.org/t/status-of-"
+"defusedxml-and-recommendation-in-docs/34762/21>`_"
+msgstr ""
+
+#: 3aac84fbe0c44fa09cf87b9df27da1a7
+msgid ""
+"`RUFF checker flagging built-in XML parser <https://github.com/astral-"
+"sh/ruff/discussions/3697>`_"
+msgstr ""
+
+#: e4fa3c6f838c43e38cc71a749fa191a0
+msgid ""
+"`defusedxml analysis "
+"<https://github.com/tiran/defusedxml/blob/c7445887f5e1bcea470a16f61369d29870cfcfe1/README.md"
+"#python-xml-libraries>`_"
+msgstr ""
+
+#: 90434797f6864b5782681994a8b36c3e
+msgid ""
+"`xinclude support "
+"<https://runebook.dev/en/docs/python/library/xml.etree.elementtree"
+"/xinclude-support>`_"
+msgstr ""
+
+#: 7abea3dab8464c9b80f079b4039e0bcf
+msgid ""
+"People who use icalendar may parse unverified, external XML. Therefore, "
+"the XML parser should be safe. If it isn't safe, then icalendar can "
+"refuse to parse content, and raise a exception that refers to a solution."
+msgstr ""
+
+#: f5763125ae8d4333aa95dc52ac43a417
+msgid "Conclusion"
+msgstr ""
+
+#: d3503d0d4cc84670baadd49e5babebab
+msgid ""
+"Python 3.10 ships with expat >= 2.4.1. According to `defusedxml "
+"analysis`_, XML parsing is safe in Python 3.10."
+msgstr ""
+
+#: ea3cc7c0dffa4c3fa28e3cc0123e0936
+msgid ""
+"Python 3.11 or later ships expat >= 2.7.1. According to `Amended "
+"documentation recommendation`_, in these Python versions, XML parsing is "
+"safe."
+msgstr ""
+
+#: c079a2c6d40248f285e1d6280d88f19a
+msgid ""
+"icalendar's :file:`pyproject.toml` file requires a Python version that is"
+" safe for XML parsing. Therefore, icalendar is safe to use its configured"
+" built-in XML parsing."
+msgstr ""
+
+#: 2e2e9506a77f4c8b8f81112171aebe05
+msgid ""
+"Developers can `open an issue "
+"<https://github.com/PyCalendar/icalendar/issues/new?template=empty-"
+"issue.md>`_ to use a different XML parser. The parser is configurable "
+"through the setting :func:`icalendar.config.parse_xml`."
+msgstr ""
+
+#: 6c17d97f35dd426baf1096d902675419
+msgid ":file:`icalendar.tests.rfc_6321_xcal.test_xml_parser`"
+msgstr ""
+
