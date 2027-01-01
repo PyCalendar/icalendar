@@ -299,3 +299,67 @@ def test_from_xcal_preserves_invalid_code():
     r = vRequestStatus.from_xcal(xml)
     assert r.code == ()
     assert r.description == ""
+
+
+def test_to_ical_does_not_escape_field_separators():
+    """The semicolons separating the fields stay plain.
+
+    See :rfc:`5545#section-3.8.8.3` and
+    https://github.com/PyCalendar/icalendar/issues/2123
+    """
+    r = vRequestStatus.new("3.1", "Invalid property value", "DTSTART:96-Apr-01")
+    assert r.to_ical() == b"3.1;Invalid property value;DTSTART:96-Apr-01"
+
+
+def test_to_ical_escapes_field_content():
+    """Semicolons inside the fields are escaped."""
+    r = vRequestStatus.new((1, 2), "escape;semicolon", "data;escape")
+    assert r.to_ical() == rb"1.2;escape\;semicolon;data\;escape"
+
+
+def test_to_ical_escapes_line_breaks_in_fields():
+    """Line breaks can not be part of a content line and stay escaped."""
+    r = vRequestStatus.new((2, 0), "line1\nline2")
+    assert r.to_ical() == b"2.0;line1\\nline2"
+
+
+def test_event_to_ical_writes_plain_field_separators():
+    """A component writes the REQUEST-STATUS as the RFC requires."""
+    event = Event()
+    event.add(
+        "REQUEST-STATUS",
+        vRequestStatus.new("3.1", "Invalid property value", "DTSTART:96-Apr-01"),
+    )
+    assert event.to_ical() == (
+        b"BEGIN:VEVENT\r\n"
+        b"REQUEST-STATUS:3.1;Invalid property value;DTSTART:96-Apr-01\r\n"
+        b"END:VEVENT\r\n"
+    )
+
+
+def test_from_ical_keeps_escaped_semicolon_in_fields():
+    """An escaped semicolon in a field is not turned into a field separator.
+
+    See https://github.com/PyCalendar/icalendar/issues/2123
+    """
+    ics = (
+        "BEGIN:VEVENT\r\n"
+        r"REQUEST-STATUS:2.0;Success\; with note;x\,y"
+        "\r\n"
+        "END:VEVENT\r\n"
+    )
+    rs = Event.from_ical(ics)["REQUEST-STATUS"]
+    assert rs.code == (2, 0)
+    assert rs.description == "Success; with note"
+    assert rs.data == "x,y"
+
+
+def test_roundtrip_with_escaped_field_content():
+    """Escaped field content survives a round trip."""
+    rs = vRequestStatus.new((1, 2), "escape;semicolon", "data;escape")
+    ics = b"BEGIN:VEVENT\r\nREQUEST-STATUS:" + rs.to_ical() + b"\r\nEND:VEVENT\r\n"
+    parsed = Event.from_ical(ics)["REQUEST-STATUS"]
+    assert parsed == rs
+    assert parsed.code == (1, 2)
+    assert parsed.description == "escape;semicolon"
+    assert parsed.data == "data;escape"
