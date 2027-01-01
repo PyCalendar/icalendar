@@ -1,0 +1,1 @@
+Reading :attr:`~icalendar.cal.event.Event.RESOURCES` preserved the original value in ``event["RESOURCES"]``, including single resources parsed from calendar data. I used OpenAI Codex to implement the fix and write the regression tests. :user:`mvanhorn`

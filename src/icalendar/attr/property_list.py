@@ -50,8 +50,10 @@ class PropertyListView(MutableSequence):
 
         :meta private:
         """
-        with self._values() as values:
-            return values[index]
+        values = self._component.get(self._name, [])
+        if not isinstance(values, list):
+            values = [values]
+        return values[index]
 
     def __setitem__(self, index: Any, value: Any) -> None:
         """Set an item or slice in the property list.
