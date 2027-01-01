@@ -14,6 +14,7 @@ from .text import vText
 
 if TYPE_CHECKING:
     from icalendar.compatibility import Self
+    from icalendar.parser.content_line import Contentline
     from icalendar.parser.xcal.base import XCalParser
 
 CODE_REGEX = r"^[0-9]\.[0-9](?:\.[0-9])?$"
@@ -67,6 +68,42 @@ class vRequestStatus(vText):
     """
 
     __match: re.Match | None = None
+
+    def to_ical(self) -> bytes:
+        r"""Serialize this REQUEST-STATUS value without escaping the field separators.
+
+        A REQUEST-STATUS value consists of TEXT fields joined with plain
+        semicolons, see :rfc:`5545#section-3.8.8.3`. The field content is
+        already escaped, for example by :meth:`new` or by parsing, so the
+        value is serialized verbatim. In contrast,
+        :meth:`vText.to_ical <icalendar.prop.text.vText.to_ical>` would also
+        escape the semicolons that separate the fields.
+        Line breaks can not be part of a content line, so they are escaped
+        here.
+
+        Examples:
+
+            .. code-block:: pycon
+
+                >>> from icalendar.prop import vRequestStatus
+                >>> vRequestStatus.new("2.0", "Success; note").to_ical()
+                b'2.0;Success\\; note'
+
+        """
+        value = str(self).replace("\r\n", "\n").replace("\r", "\n").replace("\n", r"\n")
+        return value.encode(self.encoding)
+
+    @classmethod
+    def get_value_from_content_line(cls, line: Contentline) -> str:
+        r"""Return this type's value from ``line``, taken verbatim.
+
+        The value of a REQUEST-STATUS property is split into fields by
+        semicolons, see :rfc:`5545#section-3.8.8.3`, and only semicolons
+        inside a field are escaped. The value is taken verbatim, with the
+        backslash sequences of the field content, so :attr:`description`
+        and :attr:`data` can tell them apart from the field separators.
+        """
+        return line.raw_parts()[2]
 
     def _get_match(self) -> re.Match | None:
         """Return a match for parsing.
