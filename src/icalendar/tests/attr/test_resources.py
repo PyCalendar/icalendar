@@ -77,3 +77,23 @@ def test_new_with_resources(component: ET):
     """We can use new with resources."""
     component = component.__class__.new(resources="EASEL")
     assert component.RESOURCES == ["EASEL"]
+
+
+def test_read_preserves_stored_resource():
+    event = Event.from_ical("BEGIN:VEVENT\r\nRESOURCES:projector\r\nEND:VEVENT\r\n")
+    stored = event["RESOURCES"]
+
+    assert event.RESOURCES[0] is stored
+    assert event["RESOURCES"] is stored
+    assert list(event.RESOURCES) == [stored]
+    assert event["RESOURCES"] is stored
+
+
+def test_slice_preserves_stored_resources():
+    event = Event.new(resources=["projector", "easel"])
+    stored = event["RESOURCES"]
+    resources = event.RESOURCES[:]
+    resources.clear()
+
+    assert event["RESOURCES"] is stored
+    assert stored == ["projector", "easel"]
