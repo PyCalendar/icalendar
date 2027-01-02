@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: icalendar \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 07:59+0000\n"
+"POT-Creation-Date: 2027-01-02 00:47-0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: de\n"
@@ -19,104 +19,104 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: 3010703b70fb4947963c9e7ee4ff2f48
+#: 29fab6a5a085415e9b2710fbced17f08
 msgid "Code of Conduct"
 msgstr ""
 
-#: 98c09903bb344fe2bf4d7f73a80bf839
+#: 2744345f3e914a7d8cbb952abc20a35a
 msgid ""
 "Contributors are expected to follow the Python Calendaring Ecosystem's "
 "`Code of Conduct <https://pycal.org/code-of-conduct/>`_."
 msgstr ""
 
-#: 6d5b0d5e59dc4b7d99e583d24a8c2357
+#: 18886245e2fb465489803c9a6178954e
 msgid "Credits"
 msgstr ""
 
-#: 964aa027a011444c8e651e907aec9c5f
+#: 3c5e750ad88a4b0db67e72936e7c2763
 msgid ""
 "When you :doc:`contribute <index>` to icalendar, your name will appear as"
 " in the list of contributors, provided you have not set your GitHub "
 "profile to be anonymous."
 msgstr ""
 
-#: af212bd90d89409c80f6a91a88159c10
+#: 565563499d4f4a1eb3b23f678ad3a274
 msgid ""
 "The following people have made contributions to icalendar. The "
 "maintainers of icalendar are grateful for their support."
 msgstr ""
 
-#: d1ffd6d2957541e6a987e9d08d09243f ed6edcf2f0ae490b81809e3060407a99
+#: 70609848753f40a191be61a73b91d08a f7a9fc726070415ab6ca3f2aa73c2f89
 msgid "Maintainers"
 msgstr ""
 
-#: 50faa3ad25874e02aa20f2ace7c2ca0b 7db8b1f6830a40ce96a17344918bfb00
-#: f26e126fe3b84470ba97913662fcd2d5
+#: 3b7f854868484d27ab6b5c48b9c762b6 8ffe2352f7854903862806d2e21b087a
+#: fd5dcafdbb734c14a5cb688aeb4efdc2
 msgid "`@geier <https://github.com/geier>`_"
 msgstr ""
 
-#: 640dd9bb1f614b1cbd0a57e88d2e411b 8c01095c81624ed199c069f36b688524
-#: d5e4c56c583544db9c89c35bdcab97a6
+#: 36492d6f64734f0daa959ea70667bc68 c272c235cb1547b0a9ede87a2a534f50
+#: eec8db34df1b4d3b9214aa0cd667f709
 msgid "`@jacadzaca <https://github.com/jacadzaca>`_"
 msgstr ""
 
-#: 182ad44061934be298ed8ffb795cbbaf 3b698779c109405f8fd868f2f7ebf9d1
-#: e51a787507cd4ed3a0fb7be68afe8e26
+#: 17bc04becec945e6ba8c3a73f6fb4e27 371a17811cda4cc89469af48081ea3ed
+#: b32f689c90cf4d81b3bb842e0011c57f
 msgid "`@niccokunzmann <https://github.com/niccokunzmann>`_"
 msgstr ""
 
-#: b94c8ababe2843d2b8351344647905a4 d46c74d534244d9eade64653c8fead89
-#: d93a0570b97243198a409b5ee36f1cca
+#: 11859a547cfc448586749eb9d5a0c89a 81ca11e5d39d485d8acf8f2a4edffdcd
+#: f7bd45d8670b4a73bcf316db3a2e4fc1
 msgid "`@SashankBhamidi <https://github.com/SashankBhamidi>`_"
 msgstr ""
 
-#: f8bcce84b97b4745891dd68e2428568b fb80969f4c89437ebc39c7906f06feb5
+#: 5bf36e2b4dbe4bc088c1cb207a9a7799 abc0fffc6ae1464aa6f736af484004da
 msgid "Documentation lead"
 msgstr ""
 
-#: 0a654a40619040e29738383b27315a68 fb36ab3de9054e018f468046f75a54be
+#: 9d995d67511948a8876ba1a7d92a272e d312164e29be402ba88e743688dea03d
 msgid "`@stevepiercy <https://github.com/stevepiercy>`_"
 msgstr ""
 
-#: ba3cb054b46c4aada9f3a64936afa378
+#: 30bd49746b3b4905aa71426ef4784b41
 msgid "Original author"
 msgstr ""
 
-#: 09e36dc49276406c8bf1dd569ce61068
+#: ce62b98ca56f4f129439c7dbaa1d3bd8
 msgid "Max M <maxm@mxm.dk>"
 msgstr ""
 
-#: de09eccc5d7e40228d648a0a30e41e4d
+#: 52a62de2c558408186e590649c091687
 msgid "Contributors"
 msgstr ""
 
-#: e9b37a39afd14f0ab945fdd0595af4c3
+#: e44301780d9d463a9424c0351003eddd
 msgid "Become part of the list of :doc:`contributors <index>`."
 msgstr ""
 
-#: f6e35186a2bf474b9115798dc3722c4a
+#: bee83e1050d64fc895614b328b3214d1
 msgid "icalendar contributors"
 msgstr ""
 
-#: 20fb2dbe0ca84e3ba5e30e807c782ee6
+#: 826c84a2314e498aadb2339815743c3b
 msgid ""
 "To print complete a list of all contributors sorted by their name and "
 "commit email address with their count of commits, issue the following "
 "command from your checkout."
 msgstr ""
 
-#: 418a1aabf7a4411aa0d03b9d6c66b50d
+#: 979bd7710df14462ab270f7e29133978
 msgid "Supporters"
 msgstr ""
 
-#: aab71ce6a56240aa8a53107b169d7336
+#: 35068e187fe74c1fa38f493a6a8af153
 msgid ""
 "Financial support of the developers of icalendar makes it possible to add"
 " features, fix bugs, write documentation, and create an amazing community"
 " around the project."
 msgstr ""
 
-#: e265fafd15f14edf801a211489efdcb9
+#: 69560e157b364f869a3bb1adba909b29
 msgid ""
 "We're grateful for the financial support of `Nicco Kunzmann "
 "<https://github.com/niccokunzmann>`_ by the following kind people and "
@@ -124,80 +124,80 @@ msgid ""
 "<https://github.com/sponsors/niccokunzmann>`_."
 msgstr ""
 
-#: 1f0c64013acf402e971532218af8e28e
+#: f4d8cedf05c04b48b97568b8893da17f
 msgid "`Kraken Tech <https://github.com/kraken-tech>`_"
 msgstr ""
 
-#: 3a062f04701f4cd587cbbac833e1e242
+#: 037301d0df204a1cba8981cfa11a1eb7
 msgid "`Abe Hanoka <https://github.com/abe-101>`_"
 msgstr ""
 
-#: 2753721edd7d41e1bd993b6bcd98e2a4
+#: 816bac4e34b64a6aa45319b8415acad1
 msgid "`RPdenBoer <https://github.com/RPdenBoer>`_"
 msgstr ""
 
-#: 4e0070cbfbd6480ea6dae1c7bdd0143e
+#: 16f42246cec5412e9d39848f931b33eb
 msgid ""
 "You can also donate to the icalendar project through `icalendar's Open "
 "Collective donation page <https://opencollective.com/python-icalendar>`_."
 msgstr ""
 
-#: 0c22598e75534dffa6a558ef5f87d2a6
+#: bd50dcc2db404e9cab79ebd08f8c2868
 msgid "History"
 msgstr ""
 
-#: 799e14e191de4a29810c2804f8834fa5
+#: 09fa138148bc4535a11a35080be1bc01
 msgid ""
-"`Max M <http://www.mxm.dk>`_ had often needed to parse and generate "
+"`Max M <https://mxm.dk/>`_ had often needed to parse and generate "
 "iCalendar files. Finally, he got tired of writing ad-hoc tools. This "
 "package is his attempt at making an iCalendar package for Python. The "
 "inspiration has come from the email package in the standard library, "
 "which he thinks is pretty simple, yet efficient and powerful."
 msgstr ""
 
-#: 0cf73fd264da468e97f600cf4727a552
+#: ff9e2f1130a648dea8974f0a5ba0f4ca
 msgid "Development"
 msgstr ""
 
-#: c39a565666e14f39a160259726f0d598
+#: 8f6c458b10774d159856eb33a9a2ba1a
 msgid ""
-"This chapter describes how to set up icalendar for development and to "
-"contribute changes."
+"This chapter describes how to set up icalendar for development, "
+"documentation, and translations, and to contribute changes."
 msgstr ""
 
-#: 1df17cd0d57249c6b6970da81571dedd c058662fcea74f3a961eed722d6b7473
+#: a47ba0ced5f5441093dbe0e62a45bf09 e755459880ec439baf5105187ff29eea
 msgid "Prerequisites"
 msgstr ""
 
-#: ace629c4c31b471eab7a1e17ac71b7b6 dd9598ad86284967ba1d6fd317e57ea5
+#: 0de6eebee5494677b89e501771e0f049 5dd032b8536d4d108a189332ad91b2a9
 msgid ""
 "You'll need to first install prerequisites on, and clone the icalendar "
 "repository to, your local computer."
 msgstr ""
 
-#: 0b97c367c4174dc3971eface93145b66 f164eb90740841f3b48b737b0cb9f392
+#: 884c5c9abf9e42c28b2ef42529ee6de1 d55ba8aef5f84af4aaac69153add075f
 msgid ""
 "Tests, code formatting, and documentation builds and checks require that "
 "you install :program:`GNU Make`, :program:`uv`, and :program:`Git`."
 msgstr ""
 
-#: 6520c83dc453474685ff9f47f23dd14a fb2093c6c6e24282bcd2db774def9f3b
+#: 7900c04c639c4b0286bc242ceaf54196 84478df9b5b44633a00ba3e42c07e97c
 msgid ""
 ":program:`uv` handles the installation of Python and all dependencies for"
 " icalendar."
 msgstr ""
 
-#: 69d97e418a5843e1a49a2a4195256976 ff6f41c1edba4f49b1253d047eec2c31
+#: 7d7cb3653c434b92b71a48fdde40eb11 882d237becc644dca920ab7ca654b3d4
 msgid ":program:`Make`"
 msgstr ""
 
-#: c0a7ada8b6b94899b3593b68348b8125 f58c3a61e4a0418ab68ffcebe5046c34
+#: 0bcbd1fd01da4766954608b1663785b2 3733b04863744339910eb3466968f026
 msgid ""
 ":program:`Make` is used to provide an interface to developers to perform "
 "repetitive tasks with a single command."
 msgstr ""
 
-#: 7cb221911d8741409c450f302430df2f e2ce6d86c30e492599457cdc9a174026
+#: be0cad31d2e8401aa97d50fb5de02e8b c4205fe71c59407381dfe08005f9a0c0
 msgid ""
 ":program:`Make` comes installed on most Linux distributions. On macOS, "
 "you must first `install Xcode "
@@ -207,7 +207,7 @@ msgid ""
 "us/windows/wsl/install>`_, which will include :program:`Make`."
 msgstr ""
 
-#: 7104e5508ee94bf484e6fe9ab97a1ee3 96cf0f46cd31443884802be3a41ce800
+#: 54dddad6f9f64e078958f0c62d06ea1f a9d8c6df7e0944249d91a7a3cc5bf3ac
 msgid ""
 "Finally, it is a good idea to update your system's version of "
 ":program:`Make`, because some distributions, especially macOS, have an "
@@ -215,56 +215,56 @@ msgid ""
 "resource for how to update :program:`Make`."
 msgstr ""
 
-#: 0d97dbace69a4ee78849c17b13f07c2f 730b097ed83d431199ae3d6fcc3b9b13
+#: b91cc9c6514f414f97714c2cbeed955b f0607ed93eb54c92bfb90619e37d46b4
 msgid "uv"
 msgstr ""
 
-#: 6d4c8372777d4b7e9fe2c80243a156df d7434ac533f04400b038eb60671b1f0e
+#: 41b06ffbc3fa46fd8bc0dbe70c2660fe b600c23a536e4b66a6f0ef887aa89f6f
 msgid ""
 "`uv <https://docs.astral.sh/uv/>`_ is used for installing Python, "
 "creating a Python virtual environment, and managing dependencies for "
 "documentation."
 msgstr ""
 
-#: 2c1f6ef34d1844ec89f26ab012f73652 b6d2ac03cfe942f7b835cfaac9de4896
+#: 84c89bfdea9c41c4a9c205292ae69253 dba2759659134bb3985e5c93d885be33
 msgid ""
 "Install :program:`uv`. Read the console output for further instructions, "
 "and follow them, if needed."
 msgstr ""
 
-#: cb2843c4757e4366bab435c6a438c242 f89400b0b41844769e1eb9e35ff70070
+#: 1fa03c37e0e14e86b781fad3024e6808 98a45711dc074a5092039944cc95a463
 msgid "macOS, Linux, and Windows with WSL"
 msgstr ""
 
-#: 1486a5ff4be84e118792299d01dd0664 75e0f84bbec840cda7c1ae23b7967363
+#: 2ac043f0943f4c7da5ddc62c6dd5f044 4c1d2ef979d049b28a78235a637765fc
 msgid "Windows"
 msgstr ""
 
-#: 26595cae0b1249ff97897400e43563bb 5f2a5a359fa44f0bbcedb31635c32bb8
+#: 15069e3e117744aaa48782f1decc83f6 e48c6796b4cb4758abd9d87a3b345ab4
 msgid "Other"
 msgstr ""
 
-#: 281ffd9b70954ca8811ae65e07f70989 e8296791d1784f2b8790ce3c862cb97a
+#: 0a2fc32dc7124229a693851c98129e89 26a02a824ae44c1aabb00925f97ddfa6
 msgid ""
 "`Other uv installation methods <https://docs.astral.sh/uv/getting-"
 "started/installation/>`_"
 msgstr ""
 
-#: 41fac9e836d142769bc26cc6c5565d51 55c1095ea2bc4ad3b258096f35b39e07
+#: 17e3c4b703d84bc18158f3efd46b41a8 576c9c1055c44bb097620b0350f126ad
 msgid "Git"
 msgstr ""
 
-#: 60a0ad5687794cda863ae24365a4334f 8191922e114041d0b7226b1ff977a909
+#: 9445175821754d138ef5bebdee179731 cad0151531d04e618b32385793782e14
 msgid ""
 "Install `Git <https://git-scm.com/book/en/v2/Getting-Started-Installing-"
 "Git>`_ for your operating system."
 msgstr ""
 
-#: 33f040eb5a7142f1b3cab2e1ddb5de93 bed43103867b4d8b9f8ce0afc40c29fb
+#: 0b3baf1cb4164a6aa5611222443b4b9b d39f9dac45b240fe8899081bedbbe9bb
 msgid "Configure Git"
 msgstr ""
 
-#: 5b37a6325a5642b0896122b22ab7a1a7 e4ead2bc8f2d49228f43ff15117c0900
+#: 3ad5822cf4854e45a74f8a61cab0e10e fd1071d86a8b42619f03b77329ec7a8f
 msgid ""
 "Unless you're a maintainer or administrator, you don't have write access "
 "to push commits to GitHub repositories under the PyCalendar organization "
@@ -275,62 +275,61 @@ msgid ""
 " upstream icalendar repository."
 msgstr ""
 
-#: 043984de112a48c9882514da336f6158 34af6f925301422b8f29b705c64f861a
+#: 87bab304c7d448ca960d8207862f513c fe748120eae94ec78de863b5226be33f
 msgid "icalendar git workflow"
 msgstr ""
 
-#: 0c3bd96e4f4847bc9d64dfccdef48ce0 326847400e6a4e609e071acaa3ff170a
+#: 09ec470080e84d21b6610bab675e269b 547539f7c7b3434289d4b6e1d3f38cc8
 msgid "*icalendar git workflow*"
 msgstr ""
 
-#: 7599178a4b69455fb747db9adc2f782c b7c16700a4c44d138087249a46e4c1c1
+#: 1e1f2f5bf1fe4d44b5e7b4ff82a67bcf a8722d03a802465889843824d786e48e
 msgid ""
 "Start by `forking icalendar's repository "
 "<https://github.com/PyCalendar/icalendar/fork>`_ to your account through "
 "the GitHub interface."
 msgstr ""
 
-#: 44b77633df114a7fbc023e1e18b29706 d063e5be4e354c3e84096be48e5a70ee
+#: 9fa1e93dbea54d9ca72bfdb9525b7356 b120c877e2424317a27935ecb6433925
 msgid ""
-"`Fork a repository <https://docs.github.com/en/pull-requests"
-"/collaborating-with-pull-requests/working-with-forks/fork-a-repo>`_"
+"`Fork a repository <https://docs.github.com/en/pull-requests/how-tos"
+"/work-with-forks/fork-a-repo>`_"
 msgstr ""
 
-#: 0e64a17cb2474519a5174795830442cb 4d08daa3d9e3408ead5b9670902df43c
+#: 814c901ac2514d51b8206993c39cb4ef c2971af48ac540a8823e76b2b2d09e12
 msgid ""
 "`Clone your forked repository <https://docs.github.com/en/pull-requests"
-"/collaborating-with-pull-requests/working-with-forks/fork-a-repo#cloning-"
-"your-forked-repository>`_."
+"/how-tos/work-with-forks/fork-a-repo#cloning-your-forked-repository>`_."
 msgstr ""
 
-#: 005f53d5d45b4253bb2a0fb80953eb16 b1f13090afed44e7b6e19f6613898ac1
+#: 9e226eabc8b342feabebecad571c4c96 f3decc3c1b1f4251ac7d71b41573c0bc
 msgid ""
 "`Configure Git to sync your fork with the upstream repository "
-"<https://docs.github.com/en/pull-requests/collaborating-with-pull-"
-"requests/working-with-forks/fork-a-repo#configuring-git-to-sync-your-"
-"fork-with-the-upstream-repository>`_."
+"<https://docs.github.com/en/pull-requests/how-tos/work-with-"
+"forks/fork-a-repo#configuring-git-to-sync-your-fork-with-the-upstream-"
+"repository>`_."
 msgstr ""
 
-#: 4095ead962d449e3a5da919084b9b624 d2011e012a6946fe9b0fc68faa808018
+#: 6b161c79639b4821985cdb930a80fb95 e882c9362bda485b806d1afe02f2bf42
 msgid ":ref:`branch-policy`"
 msgstr ""
 
-#: ae984f546128471996623fc03dd72c41
+#: 1a36f6a32f86477d951cee5cb3d3f810
 msgid "Install icalendar for development"
 msgstr ""
 
-#: 67346269861443d0a956941ac597a4f9
+#: 69a91bdd86984e94828eb62cb2c415e7
 msgid ""
 "To install icalendar for development—including all of its dependencies "
 "for tests, documentation, and formatting code, as well as a Python "
 "virtual environment—run the following command."
 msgstr ""
 
-#: bfccded321844f02974bb877137fef87 e93aaa09c4e348fc97968a14a6773b07
+#: 4d8c1c3d286b408f9f88888ccc109532 8670fb2a5b944391a1c20446dc0cbca6
 msgid ":program:`Make` commands"
 msgstr ""
 
-#: e0906835d49c43aeb220164b8e6c120c
+#: 0a720e04f9bf4c66b9a1e38e7d5a06c6
 msgid ""
 "With all :ref:`prerequisites <development-prerequisites>` installed, you "
 "can run tests, reformat code, make various documentation builds, perform "
@@ -338,21 +337,48 @@ msgid ""
 "use the file :file:`Makefile` at the root of the repository."
 msgstr ""
 
-#: b7444d8d76ac4f449aefd8d540b79126
+#: 298ad9bcd03548b89b41c7f9b99b1c3c
 msgid ""
 "The :program:`Make` commands may invoke :program:`uv`, :program:`tox`, "
 ":program:`Sphinx`, :program:`Vale`, shell commands, and other programs."
 msgstr ""
 
-#: 11a5e80144ed425495a24b568071e31a
+#: 8a8a2c7e0b1b4a0baf5c3dbc83b13b77 dcbc4390608d43b0b5d421d1d9921916
+msgid "Help"
+msgstr ""
+
+#: c3fd62ba2ceb411ca6baa8621e0f02e0 f21b157b32ff4643b0bb92153be9aaac
+msgid ""
+"To get help and see descriptions of the ``make`` commands, use the "
+"following command."
+msgstr ""
+
+#: 253612565c95421e9c1093965be2a877 7108e320be57451ca4c5c6aea9edbf5b
+msgid ""
+"Alternatively, the :file:`Makefile` file at the root of the repository "
+"contains all available commands."
+msgstr ""
+
+#: 1c63ed91ea4a406e861b6e66be491fbc 5dc50fc111f84648a86349d97e482cb6
+msgid ""
+"In the :file:`Makefile`, all commands that call the ``.venv`` target will"
+" create a Python virtual environment and install requirements. These same"
+" commands support the variable ``PYTHON_VERSION`` that you can set to "
+"install a specific version of Python that is not the latest version "
+"supported by icalendar, which is also the default. For example, the "
+"following command will initialize a development environment using Python "
+"3.12."
+msgstr ""
+
+#: 5ea39d3ddee5450b90a62cd55241f4be
 msgid "prek"
 msgstr ""
 
-#: 82295de1d019470f848ea8bea2215150
+#: 6174cb26875849d1a89363eee9f0ceec
 msgid "Replaced :program:`pre-commit` with :program:`prek`."
 msgstr ""
 
-#: e3893785eadf44ebbc922e2310c94b1b
+#: c78cf8b4b0014f488478fc3da36f7432
 msgid ""
 "`prek <https://prek.j178.dev/>`_ is a fast Git hook manager written in "
 "Rust, a drop-in replacement for :program:`pre-commit`. :program:`prek` is"
@@ -360,76 +386,76 @@ msgid ""
 "running the following command."
 msgstr ""
 
-#: e72133b5a45845edba4f781de7b61c25
+#: 9ff45b3bbfb442e9af32a6a6881d35cf
 msgid ""
 "That command installs a supported Python, creates a Python virtual "
 "environment, and installs package and development requirements."
 msgstr ""
 
-#: f84201d1443f4a89baf6ebd9d111fc89
+#: 3dd5243ff3ef4899abd933c79a76cf9e
 msgid ""
 "When you commit code to icalendar with ``git commit``, prek runs the "
 "following code quality checks and reformats code automatically for you."
 msgstr ""
 
-#: 16218862d3ef445686bb25d502609e74
+#: 232c3422a82945e6b07c0dfbf269a6be
 msgid ""
 "`debug-statements <https://github.com/pre-commit/pre-commit-hooks#debug-"
 "statements>`_"
 msgstr ""
 
-#: ffcb25157e6d44c1899fa4d9fb60836f
+#: 4f596fa3ad334142a7a32c0626ede55b
 msgid ""
 "Checks for debugger imports and Python 3.7+ ``breakpoint()`` calls in "
 "Python source code."
 msgstr ""
 
-#: 61fcf38a4a8f4474a800afc17a31a2c8
+#: ad31055e32fe49cb85318b35dba868b3
 msgid "`ruff check --fix <https://docs.astral.sh/ruff/linter/#ruff-check>`_"
 msgstr ""
 
-#: aab7d84bac2f42659c196bf88d218786
+#: e030093b594648da94570ba63d9a932f
 msgid ""
 "Runs the Ruff linter on Python files and fixes issues according to the "
 "configuration in :file:`pyproject.toml`."
 msgstr ""
 
-#: 3dd2240947c749b5a75717512db0692c
+#: d7b1c315edd1492da2dc3d93e3ab8da8
 msgid "`ruff format <https://docs.astral.sh/ruff/formatter/#ruff-format>`_"
 msgstr ""
 
-#: 638202f674504622b31576c07e20fa85
+#: e97fed5e6b344c1f94a099d744eb9613
 msgid ""
 "Runs the Ruff formatter on Python files and fixes issues according to the"
 " configuration in :file:`pyproject.toml`."
 msgstr ""
 
-#: 6d63ec18845f4a56a77e1d8ea683a63f
+#: ba3e2bc2762e4d1f943d821a9264518b
 msgid ":program:`ai-prompt-auto-commit`"
 msgstr ""
 
-#: 7a26e49368be4a1baf1c81e70364f88b
+#: 54c1afdb47414196ab711e9c3dfc78e2
 msgid "Automatically records AI prompts and appends them to your commit messages."
 msgstr ""
 
-#: dbd80c9085df481fb7c7098e06e0e2ea
+#: dde80260d229449fb64910337b42a653
 msgid ""
 "The configuration file, :file:`.pre-commit-config.yaml`, is compatible "
 "with :program:`prek` and is located at the root of the repository."
 msgstr ""
 
-#: 4f82f4c7d6bf4cde88f6a552b64074e0
+#: 4c0d89026a5f4177bb0fbb6be9787266
 msgid "AI prompt automation"
 msgstr ""
 
-#: be42a432ce9b45119f4da71ac537ede0
+#: 233df4fdccf84c9895c02099049e5de2
 msgid ""
-"To comply with the :ref:`artificial-intelligence-policy`, you must "
-"include AI prompts in your commit messages. You can automate this by "
+"To comply with the `AI policy <https://pycal.org/ai-policy/>`__, you must"
+" include AI prompts in your commit messages. You can automate this by "
 "using the :program:`ai-prompt-auto-commit` hooks."
 msgstr ""
 
-#: baf209d2d58e4bcbac2e54b892e97f2d
+#: 32250b614787423684d3b1a6964c24b8
 msgid ""
 "If you use :program:`Claude Code`, recording is automatic, once the "
 "repository is prepared. For other AI tools, you may need to manually "
@@ -438,7 +464,7 @@ msgid ""
 "/ai-prompt-auto-commit>`_."
 msgstr ""
 
-#: 78cb2a1a26544d09a7793da4b7693536
+#: 8decfe1b222748eb82839179b156ab6b
 msgid ""
 "Contributors to icalendar are encouraged to use prek. Any issues that "
 "would be caught by prek shall be caught by GitHub workflows when you push"
@@ -446,66 +472,66 @@ msgid ""
 "your pull request."
 msgstr ""
 
-#: 0ac8a0f5dfe94cfb87d1dbfc8261f069
+#: 07d1768064324fc0aa1e8d7226f6687e
 msgid ""
 "However, you may opt out of using prek. You can use the ``--no-verify`` "
 "flag for the ``git commit`` command."
 msgstr ""
 
-#: cf15de56bec84ec8bf3885613e514d39
+#: 33e98e067979497e8a119bd430adf5bc
 msgid ""
 "Alternatively, configure your editor to use ``--no-verify`` for all "
 "commits. The screenshot below shows how to configure PyCharm to disable "
 "prek by searching for \"git commit hooks\" in its settings."
 msgstr ""
 
-#: 8c4e8b50434e4ee6b85c0c6d03973e86
+#: 9c5e6d019e8e4566a7e6219589df07de
 msgid "Disable prek in PyCharm settings"
 msgstr ""
 
-#: 11a35e2e54e34a7888d12a6a1303789b
+#: f5a91281033d423bb3151f9f5c2e85e8
 msgid "*Disable prek in PyCharm settings*"
 msgstr ""
 
-#: bbd2f96f1d834f72bea301de3a9af39c
+#: 6685915c29a541418387f70ef4a66305
 msgid "Run tests"
 msgstr ""
 
-#: ef5fb60b66174543a0e5cc01cac7fc3a
+#: e4a1664b88af4347a3125292462dfb38
 msgid ""
 "Through :program:`uv`, :program:`tox` manages all test environments "
 "across all Python versions."
 msgstr ""
 
-#: 1341880dfdf348c28bcee8c0e36e06bd
+#: ef5805029c7a4be7b87247f42a4f9ca0
 msgid "To run all tests in all environments, run the following command."
 msgstr ""
 
-#: e2fec259e8ca4493ba24454522107ea6
-msgid "The following command shows how to run tests in Python 3.14."
+#: 516a152fe54344a9bdf849308fdd6d32
+msgid "The following command shows how to run tests in Python 3.15."
 msgstr ""
 
-#: 1c21062d70424916975d39836ed612d8
+#: 917a1ca32f8c4663b59f9a7a275f7e30
 msgid ""
 "tox's `CLI interface documentation "
 "<https://tox.wiki/en/stable/reference/cli.html>`_."
 msgstr ""
 
-#: 2f6655403b914f15b0d7b957214b257f
+#: 9725256cb6114c43818d76de29c84edf
 msgid "Format code"
 msgstr ""
 
-#: 48486d4c98134b4094f3c24fa3ffaaa6
+#: e243e9ece6644cf3974756068a05ed8a
 msgid ""
 "icalendar requires code formatting. You can run the following command to "
 "automatically format the code."
 msgstr ""
 
-#: 7573730956114b3b8b057c7d64697cc4
+#: 53460a97d4d54168a627985a25b6fab4
 msgid "Run zizmor"
 msgstr ""
 
-#: c05e6dad9c4a40b19917f572e19be8b9
+#: 7a5a045714a94167a7b3b8972e5ef270
 msgid ""
 "`zizmor <https://docs.zizmor.sh/>`_ is a static analysis tool for the "
 "security of GitHub Actions workflows. The command ``make zizmor`` runs "
@@ -513,78 +539,78 @@ msgid ""
 "workflow."
 msgstr ""
 
-#: 30ac3ee2319645a680a7684bf904b266
+#: 4b18f8a55d0842eb8e68fbf6f3e24ff5
 msgid ""
 "Pass options to zizmor in the ``ZIZMOROPTS`` environment variable. In the"
 " following example, generate a SARIF report of the results."
 msgstr ""
 
-#: 24454131f51c4a519bd206136d27e6be
+#: d2276a0d22854f6fa4dee03ec0f53914
 msgid ""
 "The command ``make zizmor`` automatically installs zizmor into your "
 "Python virtual environment when you invoke it the first time. If your "
 "virtual environment already exists, update it with the following command."
 msgstr ""
 
-#: 4db9e9b06e5e48d1b24a44d63cae2efb
+#: b4f695d8c9f34613878a8beb545ecf24
 msgid ":file:`.github/workflows/zizmor.yml`"
 msgstr ""
 
-#: 08a9f7fe1c6f42e894c49cc51f71a71e
+#: 5cbe1c068c444156a147c2461a94d3a1
 msgid "zizmor's `documentation <https://docs.zizmor.sh/>`_"
 msgstr ""
 
-#: 32473fd8bddd4a239e891f27bc6ff8ad
+#: f13137cd86f24423934727c8d8a23ba0
 msgid "Test distribution files"
 msgstr ""
 
-#: c28f12539b6b40a1b1d9c0f1f077093e
+#: f1f2be6c632b4cd3b365989c14857070
 msgid ""
 "To build the source distribution and wheel, check that required files are"
 " included and unwanted files are excluded, and verify the package "
 "metadata, run the following command."
 msgstr ""
 
-#: 657f9d7f82934b1b8007a0030b18bf9d
+#: 10e021ffc6b14f30aa723f98658830ba
 msgid "Code conventions"
 msgstr ""
 
-#: 042270c1e7cc49c986e44f87f991e096
+#: 7b73822b50b44d6995de4e132ee38ab6
 msgid ""
 "icalendar has adopted code conventions to help make its code more legible"
 " and understandable."
 msgstr ""
 
-#: d3956b9ffabb4258bf580a72d4cc7d37
+#: fefe94652a234ddd843d6cca625dcaad
 msgid "Internal use only"
 msgstr ""
 
-#: 8795de786b924de19da5f6c3226f2168
+#: 1fc95dfafce34057a209a706e9f121be
 msgid ""
 "There are no truly private methods in Python. However, icalendar follows "
 "the :pep:`8` Python style guide regarding the use of a single leading "
 "underscore character ``_`` to the object as \"internal use only.\""
 msgstr ""
 
-#: 4c4ce1321cc84a9ba3e3915afbcf42a3
+#: bc8f0cf12173415dbf997742bca27f47
 msgid ""
 "\"Internal use only\" methods and variables are not part of icalendar's "
 "public API, and developers should not use them in their code. These are "
 "implementation details that may change without notice."
 msgstr ""
 
-#: 4bc8183f4be34e839bd90e13f6d2c15c
+#: 2977556f7785433ea7266cc4dade81ba
 msgid ""
 "In addition, \"internal use only\" objects are not displayed in the "
 "documentation. Their docstrings, of course, remain in the Python source "
 "code."
 msgstr ""
 
-#: 23d02327a2e94c539a1b186f56af3c83
+#: fb97e9f6c660470bb2e315ce3275156b
 msgid "Type hints"
 msgstr ""
 
-#: 4554bab72b5744eb9cbd0993fda458e1
+#: 48b1a5f9c76c4549990f7db623244836
 msgid ""
 "Type hints in Python help developers catch errors early, improve code "
 "documentation, and enhance the functionality of IDEs and linters. "
@@ -592,14 +618,14 @@ msgid ""
 ":doc:`reference API documentation </reference/api/icalendar>`."
 msgstr ""
 
-#: 631bdf1b7b0f41f4b1a36abc6895f17a
+#: ba68d959aceb41908a81780db2c43bb7
 msgid ""
 "icalendar was originally written before the existence of type hints in "
 "Python. As such, there are many Python objects in the code base that lack"
 " type hints. The icalendar team welcomes contributions to add type hints."
 msgstr ""
 
-#: e819e1159589460bba1887ef75248d67
+#: 4a1f047f1f5346a6b46a3067c8a14097
 msgid ""
 "When the type hints in the standard library are not sufficient, you can "
 "use subtyping through :doc:`protocols <typing:spec/protocol>`. The "
@@ -609,52 +635,52 @@ msgid ""
 "implementation details aren't necessary."
 msgstr ""
 
-#: d644e0ddd4ef495cb67ac633d2b8452e
+#: b8460877ff1f46f094c484ea4429428b
 msgid "GitHub issue :issue:`Add type hints <938>`"
 msgstr ""
 
-#: 47bfda23baf44c51abed56833a549371
+#: e65e331212d2409e8221e7e483764804
 msgid ":ref:`markup-and-formatting`"
 msgstr ""
 
-#: 51278ad7188c4c4295bf08914b6a0061
+#: f64c5ff95cde470cb4df3dbac88c93b0
 msgid ":doc:`typing:index`"
 msgstr ""
 
-#: 711e1e57651b4df19b3663a45fda347a
+#: 41ba35e01e16497691d8703cf174bb62
 msgid "Python standard library :mod:`typing`"
 msgstr ""
 
-#: 79cf9fab2eae4d5480ebc3c71eb295c0
+#: cb0020bfd3cc4b5b8e5db645209d87ab
 msgid ":ref:`annotating-callables`"
 msgstr ""
 
-#: f01d97eb8a344f74af89b5d2b622de88
+#: 4f38a2b2e37f4da88976571be7418ec3
 msgid "Activate a tox environment"
 msgstr ""
 
-#: 8934784a121c440d9059d864249d37d2
+#: 41917d43589b4927b5f9a721d303640b
 msgid ""
 "If you'd like to activate a specific tox virtual environment, use the "
 "following command, replacing the Python version accordingly."
 msgstr ""
 
-#: f2a0576ea6174fb9ad415db90e6aa6fb
+#: b5d3d20fa6aa4a408e537b5c78f6d015
 msgid "Install icalendar manually"
 msgstr ""
 
-#: 2e38bb89d6b24f03933f90f67d02d43a
+#: cddb16ed6e744a6b8c3852bec3d5fb60
 msgid "The best way to test the package is to use tox as described above."
 msgstr ""
 
-#: e752324672f74737a4f89da569daa235
+#: 62fe949c8edc47d3822aef59e5c960ae
 msgid ""
 "However, if you can't install tox, or you'd like to use your local copy "
 "of icalendar in another Python environment, this section describes how to"
 " use your installed version of Python and pip."
 msgstr ""
 
-#: 0e318a90219e49a386d738926fa5ff84
+#: f7c4c7b213cb4365952ad085cc99a22a
 msgid ""
 "The above commands install icalendar and its dependencies in your Python "
 "environment so that you can access local changes. If tox fails to install"
@@ -662,77 +688,351 @@ msgid ""
 ":file:`.tox` folder and manually set up icalendar as shown above."
 msgstr ""
 
-#: ca0a5d8da5a14186981590095cd3f283
+#: d8984281a6af4520abc554e032f941fd
 msgid ""
 "To verify installation, launch a Python interpreter, and issue the "
 "following statements."
 msgstr ""
 
-#: 0222ca96ccf24659a9c4b4914c7c19f6
+#: 6245ac28474648899468b82b684c6a28
 msgid "Manage dependencies"
 msgstr ""
 
-#: 89d4887e0c92457580262030639d0479
-msgid "Use uv to manage dependencies."
+#: 7f481d0de3094fab8848c306af43e4c9
+msgid ""
+"When updating a dependency for icalendar to a higher version, it's a good"
+" practice to read its release notes to verify whether it's compatible "
+"with the current version of icalendar and its supported versions of "
+"Python. The dependency might also benefit from reporting potential issues"
+" in its issue tracker."
 msgstr ""
 
-#: 7a7ed876342d4603836087c852221d41
+#: 970c5a3df60048f380b2ed79d661f437
+msgid ""
+"In this context, a dependency includes the requirements specified in "
+"icalendar's :file:`pyproject.toml` file, its GitHub workflow files in "
+":file:`.github/workflows/`, and any other requirement to test or build "
+"icalendar distributions and documentation."
+msgstr ""
+
+#: b8e4d83a12a24790b6f5ed1126fbaacb
+msgid "Use uv and make commands to manage dependencies."
+msgstr ""
+
+#: 5b00ce34b8484d059e277c05c2d76c1b
 msgid "Check package updates"
 msgstr ""
 
-#: f3289afef1f94cf7a584f19e53db0cdf
+#: 9719ace06ddb4305a71891e24c4588f9
 msgid ""
-"The following command shows all of icalendar's dependencies that are "
-"installed in your local project. You can use the output to compare "
-"against :file:`pyproject.toml`."
+"Dependabot often notifies maintainers of dependency updates in both "
+"icalendar's requirements and workflows, but not in development "
+"dependencies. For the latter, it's a good idea to periodically check "
+"them."
 msgstr ""
 
-#: d63a23cd799444bc9c6ae26cf09d66a5
+#: 3ccc9c0b8f224761ad1f06215e649a00
+msgid ""
+"The following command will check all first-level dependencies in "
+":file:`pyproject.toml`, and return a list of their pinned versions and if"
+" there is an update available for the given Python version."
+msgstr ""
+
+#: da1e534d8326460f983e9fc4f93c0f63
+msgid "Alternatively, you can use uv commands."
+msgstr ""
+
+#: f9b31077912242e9a2e48c37fba3607e
+msgid ""
+"Run either of the previous commands once per supported Python version as "
+"declared in the ``requires-python`` table in :file:`pyproject.toml` and "
+"the version matrix generator function in "
+":file:`.github/workflows/generate_matrix.py`. You can use the output to "
+"compare against :file:`pyproject.toml` and determine which, if any, "
+"requirements should be updated."
+msgstr ""
+
+#: cf16a98621b14bb383f30c7767b186fd
 msgid "`uv tree <https://docs.astral.sh/uv/reference/cli/#uv-tree>`_"
 msgstr ""
 
-#: d89b729b4c6e40f18097415c71a9273a
+#: 9c2b2537f9f64d97a2d9ac6eafbbb16d
 msgid "Add or upgrade dependencies"
 msgstr ""
 
-#: 8fd0e59dd6704c7587fad3c781bc2afb
+#: 8b395f4149124c3f9c37a1f40aa807c0
+msgid ""
+"Group names are defined in the ``dependency-groups`` table in "
+":file:`pyproject.toml`."
+msgstr ""
+
+#: 086c61fd84ab46b2be240c02e498f5ad
+msgid ""
+"To add the first level dependency, use the following command and adjust "
+"to the appropriate group, package name, and version."
+msgstr ""
+
+#: 92a4773e203546b589252d155d29d1c5
 msgid ""
 "To add or upgrade a specific dependency within a given group, use the "
 "following command."
 msgstr ""
 
-#: f46db62941de49349f68fc19c6a03210
+#: 9947f3b9f9624e298617e13cd011fc9c
+msgid ""
+"When a dependency requires a specific version of Python, use `environment"
+" markers <https://packaging.python.org/en/latest/specifications"
+"/dependency-specifiers/#environment-markers>`_. The following example "
+"sets an appropriate package version depending on the Python version."
+msgstr ""
+
+#: 337453a5e20740939e78e3a4c39d584a
 msgid "`uv add <https://docs.astral.sh/uv/reference/cli/#uv-add>`_"
 msgstr ""
 
-#: 020d8e0f4bbc413c907b123304c6b087
+#: 8747cb4a8f114ae19cfdcfd0b0dca656
+msgid "Remove a dependency"
+msgstr ""
+
+#: 78f459f7990946538cf72c8b43b9e7c2
+msgid "To remove a dependency, use the following command."
+msgstr ""
+
+#: 565f0ebfbf6842bd8a769b9041d92c01
+msgid "Sync dependencies"
+msgstr ""
+
+#: 73352f53de59495395db046459816aa2
+msgid ""
+"After managing dependencies, check which packages would be synced using "
+":command:`uv sync` with the ``--dry-run`` argument. Optionally set the "
+"Python version with the ``--python`` argument."
+msgstr ""
+
+#: cff8327909984b0ca1dd65bf8d76ac43
+msgid ""
+"If the output matches what you expect, then synchronize the lockfile and "
+"virtual environment to align with their declaration in "
+":file:`pyproject.toml`."
+msgstr ""
+
+#: 68744b4ed9a04202ad6c340c8b568ea9
+msgid "`uv sync <https://docs.astral.sh/uv/reference/cli/#uv-sync>`_"
+msgstr ""
+
+#: db2df38cc7ed49928789f4d80e2812a4
+msgid "Translation"
+msgstr ""
+
+#: 8f6c458b10774d159856eb33a9a2ba1a
+msgid "This section describes how to translate icalendar's documentation."
+msgstr ""
+
+#: 374cf2e0217d4f569c9e1ce8ff9a729c
+msgid "There are two workflows for translations of the documentation."
+msgstr ""
+
+#: b458528e5c964a90851ef4bfc5621fe5
+msgid ""
+"Update docstrings in icalendar source files or narrative documentation. "
+"Whenever you write code and update the docstrings or write narrative "
+"documentation, you'll need to :ref:`update the translation files "
+"<development-update-translation-files>`. These files contain the strings "
+"that multilingual authors may translate into any language."
+msgstr ""
+
+#: ba350f8fae844758bacd4fee7ceff13b
+msgid ""
+"This is also where to :ref:`add new languages <development-add-a-new-"
+"language>` for translations."
+msgstr ""
+
+#: f3cea0c890884ea09be8ba1bb0a0d6e3
+msgid ""
+"Translate strings in :ref:`development-weblate`. Using the Weblate web "
+"interface, edit the translation files. When your changes are accepted, "
+"the documentation will be published with your translations. This workflow"
+" requires almost no technical knowledge."
+msgstr ""
+
+#: 920827183e5e4151a3737c8c11d91982
+msgid ""
+"Weblate provides an `overview of the workflows "
+"<https://docs.weblate.org/en/latest/admin/continuous.html>`__."
+msgstr ""
+
+#: f13137cd86f24423934727c8d8a23ba0
+msgid "Update translation files"
+msgstr ""
+
+#: cf40472392514078afccd2e103debd36
+msgid ""
+"First satisfy the :ref:`development-prerequisites`, :ref:`development-"
+"configure-git`, and :ref:`install-icalendar-for-development`."
+msgstr ""
+
+#: 6812ae88f5d54eaaa8c6b3fd4ec981fc
+msgid ""
+"After you've updated docstrings in icalendar's source files or updated "
+"its narrative documentation, you'll need to perform the following steps."
+msgstr ""
+
+#: 3a1bb5489cb944bcb9735c528f92c343
+msgid ""
+"Extract the text strings into translation files, or files that end with "
+"``.pot``."
+msgstr ""
+
+#: 23eca632efb845da8288f502bd3fff87
+msgid ""
+"Build the translation files for supported languages, or files that end "
+"with ``.po``."
+msgstr ""
+
+#: b80e8d2ffdbc414696d3936310c56999
+msgid ""
+"Create a pull request, following icalendar's :doc:`index` policy and :ref"
+":`pull-request-requirements`."
+msgstr ""
+
+#: a6db034b38a64f9b975d3f7326856a7c
+msgid "`gettext <https://www.gnu.org/software/gettext/gettext.html>`_"
+msgstr ""
+
+#: 8a3022f5b57c427a9a5ec6af17b8c0c0
+msgid "`sphinx-intl <https://sphinx-intl.readthedocs.io/en/master/index.html>`_"
+msgstr ""
+
+#: 93d83303facd49a595ee55ab48817c78
+msgid "Add a new language"
+msgstr ""
+
+#: 92a4773e203546b589252d155d29d1c5
+msgid ""
+"To add a new language to icalendar's translations, update the following "
+"files."
+msgstr ""
+
+#: bbca23f75160403d8927817d96534dd2 fb0d604f43d24e6bae93438fc720dc9a
+msgid ":file:`Makefile`"
+msgstr ""
+
+#: 2962e3c70e26431b97d68f690ab8b0dc
+msgid ""
+"In the ``po`` target, append the locale's supported language code as "
+"defined under its :ref:`sphinx:intl-options`. Use the syntax :code:`-l "
+"LANGUAGE_CODE` separated with a space character. In the following "
+"example, the locales for German and Spanish are already defined."
+msgstr ""
+
+#: 74e0298e955d447a92212deb4f8a2b58
+msgid "Then run the target to build the translation files."
+msgstr ""
+
+#: 1ad55da3714f4bcc9218b7004dbabfdf
+msgid "To make the new language display on Read the Docs, create a new project."
+msgstr ""
+
+#: a29778706baf47ec93d990b5dc18d320
+msgid "Build the translated documentation"
+msgstr ""
+
+#: 92a4773e203546b589252d155d29d1c5
+msgid ""
+"To build the translated documentation locally for all locales, run the "
+"following command."
+msgstr ""
+
+#: cdec58bb91394955a4fd0f6393b9625f
+msgid ""
+"For a specific locale, pass its language code. The following example "
+"builds only the German translation of documentation."
+msgstr ""
+
+#: 02324c2d90fa41748991902bfcd30c34 b809051572a24842ad157def68474239
+msgid "Weblate"
+msgstr ""
+
+#: f95cb119249c490b93dd8c1051aab5a5
+msgid ""
+"Weblate is a web-based interface through which translators may provide "
+"translations of icalendar's documentation without setting up icalendar "
+"for development. To get started, `view icalendar's Weblate landing page "
+"<https://hosted.weblate.org/engage/pycalendar/>`__. Weblate requires that"
+" translators `register an account "
+"<https://hosted.weblate.org/accounts/register/>`__ or use an existing "
+"account."
+msgstr ""
+
+#: f33be329e0994b9b8c562684c73888d9
+msgid ""
+"On Weblate, the icalendar project lists its `currently available "
+"languages <https://hosted.weblate.org/projects/pycalendar/icalendar/>`__."
+" Its default language is American English."
+msgstr ""
+
+#: 2212f065a10d4942a145726cf7aeec63
+msgid ""
+"Request a new language by either `opening a new issue on GitHub "
+"<https://github.com/PyCalendar/icalendar/issues/new/choose>`__, sending "
+"an email to team@pycal.org, or sending a message in the `PyCal Matrix "
+"space <https://matrix.to/#/#pycal:chat.pycal.org>`__ in the `#icalendar "
+"room <https://matrix.to/#/#icalendar:chat.pycal.org>`__."
+msgstr ""
+
+#: 285a10e1775c4422947b4aef026adbb2
+msgid ""
+"Alternatively, start a new language translation. Either create a pull "
+"request, following :ref:`development-add-a-new-language` and "
+":doc:`index`, or from the list of available languages in Weblate, click "
+"the :guilabel:`+` icon, then search for a language to add and select it, "
+"and finally click :guilabel:`Start new translation`."
+msgstr ""
+
+#: 5515368bb4fc40608c4e8ed7eac240af
+msgid "When making a translation, preserve reStructuredText markup."
+msgstr ""
+
+#: 32a5ec42cb634db2a0317b47465f5497
+msgid ""
+"`Make your first translation "
+"<https://docs.weblate.org/en/latest/user/basic.html#translator-start>`__"
+msgstr ""
+
+#: e2f0ea8a46f846b3977b7fb8a8550648
+msgid ""
+"`Translating using Weblate "
+"<https://docs.weblate.org/en/latest/user/translating.html>`__"
+msgstr ""
+
+#: 3eb6e984801c479f849394f667e08641
 msgid "Build and check documentation"
 msgstr ""
 
-#: ba40c36241af400b83852d1590b603f6
+#: 971b098874944c3c8eb8f6b39628912f
 msgid ""
 "This chapter describes how to build and check the quality of "
 "documentation."
 msgstr ""
 
-#: 4d7a6081f24e4b0896a3470e6e05f780
+#: 4fc3be8eaa6041d7ae3ad0842bbcd74d
 msgid "File locations"
 msgstr ""
 
-#: c612cc220764486e9930b86550262062
+#: 7f06425099204747901fb06bc302e335
 msgid ""
 "Narrative documentation files are located in the `docs "
 "<https://github.com/PyCalendar/icalendar/tree/main/docs>`_ directory."
 msgstr ""
 
-#: b07162b9015b48f6b9864eaa33fa9c6a
+#: 846f1a5cdfc84951bb69cdad60703314
 msgid ""
 ":doc:`API reference documentation files </reference/api/icalendar>` are "
 "located in the `src "
 "<https://github.com/PyCalendar/icalendar/tree/main/docs>`_ directory."
 msgstr ""
 
-#: 74aa4d1b02d94578accd5f45e866cf88
+#: 8ac95c6eadf643d1ad8a0b834b615f0d
 msgid ""
 "With all :ref:`prerequisites <documentation-prerequisites>` installed, "
 "you can make various documentation builds, perform quality checks, and "
@@ -740,153 +1040,131 @@ msgid ""
 ":file:`Makefile` at the root of the repository."
 msgstr ""
 
-#: 513c19b7028f481cad134613e8537c52
+#: f9043fc009904ebd959d0d668759c2fe
 msgid ""
 "The :program:`Make` commands may invoke :program:`Sphinx`, :program:`uv`,"
 " :program:`Vale`, shell commands, and other programs."
 msgstr ""
 
-#: e90e1ed5d26947ab988c9df80c08fd18
-msgid "Help"
-msgstr ""
-
-#: 777edba0dbf4463592d9cbdd3c294294
-msgid ""
-"To get help and see descriptions of the ``make`` commands, use the "
-"following command."
-msgstr ""
-
-#: 6e0be27e35c04e7fa66cd1e135369797
-msgid ""
-"Alternatively, the :file:`Makefile` file at the root of the repository "
-"contains all available commands."
-msgstr ""
-
-#: 90571a7e1e3c484e8f8a145c5fcac149
-msgid ""
-"All commands except the \"clean\" commands will create a Python virtual "
-"environment, and install requirements."
-msgstr ""
-
-#: 93fee0a011e944e6819835d0ef697235
+#: 38e5b56a6e334aebb1ad5384b74d7712
 msgid "Live HTML preview"
 msgstr ""
 
-#: 659f1251294f4ecb9b5fdb06c22daa67
+#: 116545ed1a3749a5b77758eb7d574091
 msgid ""
 "``livehtml`` rebuilds documentation as you edit its files, providing a "
 "preview with live reload in the browser. This is the most useful command "
 "when editing documentation."
 msgstr ""
 
-#: c210cabad9a346b49ee637acfbc55fc6
+#: ee315b8476ba4326a04478d5135b3ec7
 msgid "The console will give you the URL to open in a web browser."
 msgstr ""
 
-#: c825a07c8de5415e8474758ba750f404
+#: 0b66ff90fd6e4ea49d426debbda12c50
 msgid "HTML"
 msgstr ""
 
-#: c1961ca3f8334914afc57575e17343b1
+#: 382ddd602ebb4fb499f06a0e08fbe9fb
 msgid ""
 "To build the documentation as HTML without live reload, run the following"
 " command."
 msgstr ""
 
-#: ed545597f8c2493e83382a69e1087e74
+#: 5456d75787624647afb4e42ddde4ebce
 msgid ""
 "You can now open the output file :file:`_build/html/index.html` in a web "
 "browser to view static content."
 msgstr ""
 
-#: 18fe010e286e496b8755a8392128c49b 2ebf27d8ea964f1aa44a759837f90d23
-#: ec02a71acc794f3f92d3b26f1e9e085b
+#: 3a45053b93ba452ea4719805cc41d24b ba7becd7f5584d738694b6167833e027
+#: bc142155234d48078b71e22a5c50ebfd
 msgid ""
 "This build must be successful in the :ref:`continuous-integration-checks`"
 " for your pull request to be merged."
 msgstr ""
 
-#: d658418a7ee044069f14c8b6c5e640f9
+#: a6ebb32922114bfab33654b09bec6528
 msgid "Check links"
 msgstr ""
 
-#: 9f855a5335774235b1cfd9bf4c3723ff
+#: e764f9bd5acc4259b2af243368e4dded
 msgid ""
 "``linkcheckbroken`` checks all links, returning a list of only broken "
 "links."
 msgstr ""
 
-#: 08daf001fee04dd185a94a6b00db2429
+#: 605ed472e3b744909f72d261e26a5616
 msgid ""
 "Open :file:`_build/linkcheck/output.txt` for the entire list of links "
 "that were checked and their result."
 msgstr ""
 
-#: e6422c24c8a5474ab46a881852ee2b60
+#: 7246314aef5c44398a092450add1db5b
 msgid "Spelling, grammar, and style"
 msgstr ""
 
-#: 6150d17457d246c79eac309a94723aad
+#: c6e1dab4cb2f4102b49318be401c3244
 msgid ""
 "``vale`` checks American English spelling, grammar, and syntax, and "
 "follows the Microsoft Writing Style Guide."
 msgstr ""
 
-#: 871ede27da3d41fd86751d87f14ef5e2
+#: efef33c06f2e4866812e68712f06ccca
 msgid ""
 "Observe the output and adjust Vale's configuration, as described in the "
 "next section."
 msgstr ""
 
-#: a62c55c9790242789f593654d7748a92
+#: 240c69cda9bb40759351ebf2fda66cec
 msgid "Vale options"
 msgstr ""
 
-#: 66e80c31a8434e928a90eb7bb91bd68f
+#: bad1dd650d49429a8327294383b3ee4a
 msgid ""
 "Pass options to Vale in the ``VALEOPTS`` and ``VALEFILES`` environment "
 "variables. In the following example, run Vale to display warnings or "
 "errors only, not suggestions, in the console on a single file."
 msgstr ""
 
-#: 3f0bf29452bb4a80837676bd28190d42
+#: 51c7b67caa6b4f08a7bee5cf7a3b18e3
 msgid ""
 "The command ``make vale`` automatically installs Vale into your Python "
 "virtual environment when you invoke it the first time."
 msgstr ""
 
-#: d390863553104595966ced9464699b06
+#: 221e0bf7c5254f2fa7d844f756fdb199
 msgid "Vale integration"
 msgstr ""
 
-#: 23e87412766f499cb427d75618f32c96
+#: d10dfa6f89a74e18bd3e751c5536209e
 msgid ""
-"Vale has `integrations <https://vale.sh/docs/>`_ with various IDEs. "
+"Vale has `integrations <https://docs.vale.sh/>`_ with various IDEs. "
 "Integration might require installing Vale using your operating system's "
 "package manager."
 msgstr ""
 
-#: 20f9f5c224e24989b152c9caa49a9698
+#: 6080c5dca6f9485c8b1fc0dee2ffe077
 msgid "`JetBrains <https://plugins.jetbrains.com/plugin/19613-vale-cli/docs>`_"
 msgstr ""
 
-#: 6d2c91d9986746ff8222569d70a6096c
+#: 00c5e13105634828ad6e7826bacaa489
 msgid "`Vim <https://github.com/dense-analysis/ale>`_"
 msgstr ""
 
-#: d296e9dc6d8d435ba124c56a43ead67e
+#: 765fe452a4724f41b63bc8cd131dcf41
 msgid "`VS Code <https://github.com/chrischinchilla/vale-vscode>`_"
 msgstr ""
 
-#: df58e57f6d4b491e9d5130576e278066
+#: 974ace38d03f42a6a962e295941978cd
 msgid "Vale configuration"
 msgstr ""
 
-#: 898538e1bc8d4e2b9f4f09cd898a2221
+#: c42be5012cbd47e48c38172d4ef4250f
 msgid "icalendar configures Vale in the following places:"
 msgstr ""
 
-#: 561c80184a984bf9adede24bdb75d617
+#: cde83fecaa824687a6ed8653ddf74615
 msgid ""
 ":file:`.vale.ini` is Vale's configuration file. This file allows "
 "overriding rules or changing their severity. It's configured to use the "
@@ -895,13 +1173,13 @@ msgid ""
 "readers and writers—and attention to non-technical audiences."
 msgstr ""
 
-#: 9ebe572c04814a288a70f6221e647e70
+#: cf9aec7acc0841898ed87c1b589fc3bf
 msgid ""
 ":file:`Makefile` passes options to the ``vale`` command, such as the "
 "files Vale checks."
 msgstr ""
 
-#: cebc30fc60424b379b248415a03ec719
+#: e2b63912cb004b46bf5fc0c52293980b
 msgid ""
 "icalendar documentation uses a custom spelling dictionary, with accepted "
 "and rejected spellings in "
@@ -911,60 +1189,60 @@ msgid ""
 "alphabetically and case-insensitive."
 msgstr ""
 
-#: 3e7357882bc44dbc8df70b4904aa9944
+#: c44619b6bdf7440d916ecf34f7d43739
 msgid ""
 "If Vale does not reject a spelling that should be rejected, then you can "
 "add it to :file:`docs/styles/config/vocabularies/icalendar/reject.txt`."
 msgstr ""
 
-#: 39d60f513e82482f88addccba26c39d7
+#: f8a4cb8a55994520b3e891401c9c94d4
 msgid ""
 "All entries in both files support regular expressions. Use "
 "https://regex101.com/ with the :guilabel:`Golang` option selected to test"
 " regular expressions."
 msgstr ""
 
-#: 36715b9d1dd9493cb570ba7ae8994593
-msgid "Vale's `regex guide <https://vale.sh/docs/guides/regex>`_"
+#: 4449784fc2304988ba5f34402f131143
+msgid "Vale's `regex guide <https://docs.vale.sh/guides/regex>`_"
 msgstr ""
 
-#: 36d31591ffbf42c78ab9cf7e5ba6a6aa
+#: be7b2f7ac1c54a17beac7c35309cd283
 msgid ""
 "Add generic spellings to accept or reject in their respective files "
 "inside the :file:`docs/styles/config/vocabularies/Base/` folder."
 msgstr ""
 
-#: 038450a6401f4488b421028e0ae7d6eb
+#: 9f90116b07fe45839eaf9a8ae635e92d
 msgid ""
 "Because it's difficult to automate good American English grammar and "
 "syntax, it's not strictly enforced."
 msgstr ""
 
-#: facff79f26184df1b56bfb2666d1c94b
+#: 5ccee022f7434d8089bf4cb39d1488a7
 msgid ""
 "You can add spellings to Vale's configuration, and submit a pull request."
 " This is an easy way to become a contributor to icalendar."
 msgstr ""
 
-#: ecb3e04116524999a86b5fbc06df3aa8
+#: 78e3ed13d14043e3becf0307adbc3a66
 msgid "Test code snippets and docstrings"
 msgstr ""
 
-#: 99260fcc23a64149880c83ed12234aad
+#: 90a3235994ae4a07bef1678be248b121
 msgid "To run tests on code snippets and docstrings, use the following command."
 msgstr ""
 
-#: 3ba1f4701acc43ab9eba8e0dccdb1c42
+#: 695787b68851483786039f7e7a471bea
 msgid ""
 "This is a shortcut that calls :program:`pytest` to run on a single test "
 "file."
 msgstr ""
 
-#: 5cf40531de614de4abb04f0cdc4410dc
+#: 8081a752ba564a6586a508560b50758d
 msgid "Build API source files"
 msgstr ""
 
-#: 5a4b5a2463ff4d3e816fedae41b08cad
+#: 6808c3a3dad44ac785c74c90a332e434
 msgid ""
 "Beginning with Sphinx 8.2.0, the extension ``sphinx.ext.apidoc`` "
 "generates source documentation files from which the Sphinx extension "
@@ -972,23 +1250,23 @@ msgid ""
 ":file:`docs/conf.py` for both of their configuration options."
 msgstr ""
 
-#: 7dbe059ecb444389b2f7919232482c6f
+#: 0991e3a88e0341988dfcd2c77f4d4b6e
 msgid "This happens automatically with every build of the HTML documentation."
 msgstr ""
 
-#: ee475ec44de84a66b38166cb9e1f4608
+#: 239f3ba38e584f23a5bf49b9114c51fe
 msgid ":mod:`sphinx:sphinx.ext.apidoc`"
 msgstr ""
 
-#: 725b6051bdc04e44bf7dbcf6ba516a43
+#: efd359f622fe4dc2ba0700e24fd189e7
 msgid ":mod:`sphinx:sphinx.ext.autodoc`"
 msgstr ""
 
-#: dcf45d04fcd349b9a3f89f72b774a962
+#: 21d1336e80ac4daf99a7ac5eab030cfc
 msgid "Purge builds"
 msgstr ""
 
-#: f19d920b25a449cf9ad09502d3e644fa
+#: e25450d21ed844c994709b270ac3bd53
 msgid ""
 "``clean`` removes all builds and cached files of the documentation. Use "
 "this command before a build to troubleshoot issues with edits not showing"
@@ -998,54 +1276,54 @@ msgid ""
 "rebuilds changed files."
 msgstr ""
 
-#: a5281dd3880148be98bde515f359e747
+#: c1090f948d5143aeae0e63d745d81bde
 msgid "Purge environment"
 msgstr ""
 
-#: 1550d43d098f483f8da9fff6110983b5
+#: b2f9d0160a4d41b6aec1d3c3431225c1
 msgid ""
 "``clean-python`` cleans the documentation build directory and Python "
 "virtual environment. Use this command when packages that you have "
 "installed in your virtual environment yield unexpected results."
 msgstr ""
 
-#: ffc6757712734948a26bdd9771a50092
+#: 6c1b21d3469340e0b577f442e657cbde
 msgid "Add features"
 msgstr ""
 
-#: af935034181744daa7e4100629bf2f0e
+#: adddb06fae964863b7217016d83a1d80
 msgid ""
 "To add features to documentation through Sphinx extensions and other "
 "programs, you might need to perform the following tasks."
 msgstr ""
 
-#: 283b2da9566c43d291290b4b2dc2bcae
+#: 18b9f2b128ff41ec80a72d43a72ab4df
 msgid "Add a package"
 msgstr ""
 
-#: 21add798ccc341d999df47fdad4a51b2
+#: 56ead69072174c5391e26aaa26e211ae
 msgid ""
 "To add a package for documentation, such as a Sphinx extension or other "
 "third application, use :program:`uv`."
 msgstr ""
 
-#: 721d17c7990447efa95bc59ed0dc58db
+#: 20f2d2dbe8884208afe372339833bb03
 msgid ""
 "This will add ``new-requirement`` to the list of documentation "
 "requirements in the ``docs`` group in the :file:`pyproject.toml` file."
 msgstr ""
 
-#: c11e44021d1a44c38b902b358a9f0d6f
+#: 866607adee1a45b195ab8584ac18c6d9
 msgid "Configure a package"
 msgstr ""
 
-#: 022a7ba6380b42d7a447a0564b8b8288
+#: 3ade4f9ecf6d45cf97cc7586d79a6766
 msgid ""
 "Most packages require configuration in Sphinx and in the :file:`Makefile`"
 " file. Follow the specific directions of the package."
 msgstr ""
 
-#: d16e19677afd418bb868e3aefd3da753
+#: 8e793a260c44407096d872f58f63ca9a
 msgid ""
 "For Sphinx, you would typically edit the file :file:`docs/conf.py`, and "
 "add both the package's Python name to the ``extensions`` list and its "
@@ -1054,53 +1332,53 @@ msgid ""
 "extension."
 msgstr ""
 
-#: 5366602bcc7d43328291b19addfc094b
+#: 72c9c29422d44442827305b8444ce5f8
 msgid ""
 "If your feature adds a shell command, add helpful options to the "
 ":file:`Makefile` file."
 msgstr ""
 
-#: 44de55da2c03429e920bfa9002ac0de1
+#: b0c848bf873146b2b211896f88bd0575
 msgid "Document a package"
 msgstr ""
 
-#: cd427fc088e14fab88c4d41296e5b4ad
+#: 5673d0b38fd84eed8847ae6228bf93d8
 msgid "\"If it ain't documented, it's broken.\""
 msgstr ""
 
-#: df5683369fd546ee8344865be1559fd0
+#: 56c6d65fa5d3474ea2344f542a4b4acf
 msgid ""
 "After adding and configuring a package, it's important to inform other "
 "people what the feature does and how to use it."
 msgstr ""
 
-#: 918942b78f9e40369b33a8abdd3450a7
+#: d081d71124c244248f6fc86329411296
 msgid "Pull request previews"
 msgstr ""
 
-#: 97f12e8f97a444b28ce77056c3bbee91
+#: 86a75c389c45483baee58423d95f7cca
 msgid ""
 "On every pull request, Read the Docs generates a pull request preview of "
 "the documentation."
 msgstr ""
 
-#: 104e0ce7566a4a93a152610b4991df5c
+#: 85102d1f08144afd8cb918cd0fe397a8
 msgid "Use this feature to:"
 msgstr ""
 
-#: 34eda48605ef456c9329250c17853e33
+#: c66201e42f3c416f978a16fdc43e459f
 msgid ""
 ":ref:`Check the change log entry <check-change-log>` when creating a pull"
 " request."
 msgstr ""
 
-#: 7adeaed462f0495f8281ea7db1a0d6c9
+#: 55991cb006f8485fba88a4f413d245a1
 msgid ""
 "Ensure documentation and docstrings render correctly, including cross-"
 "references to Python objects and documentation sections and chapters."
 msgstr ""
 
-#: d301f05854f24bc19bd5eaad4898de6f
+#: bdbb1ea4f4af4fb9a32e4b1db817f61d
 msgid ""
 "With the `visual diff <https://docs.readthedocs.com/platform/stable"
 "/visual-diff.html>`_ feature enabled, navigate between only those files "
@@ -1108,40 +1386,40 @@ msgid ""
 "changes."
 msgstr ""
 
-#: 84e34d9b94024466923670a96ec6a270 92984cae9dae4eb7bb34593c446db103
-#: b0f267d33c9d4b59b7488c1772d51ee3
+#: 6c3cd03b0b6f434d93d98534318310cd ba9315888e4d46a9917b40230db2bfda
+#: f6e27f8b3413469bbb58fc821681ae4a
 msgid ""
 "After opening a pull request and the CI check "
 ":guilabel:`docs/readthedocs.org:icalendar` succeeds, navigate to view "
 "documentation changes by either of the following routes."
 msgstr ""
 
-#: b1546ee68ba74fee8382d71f755df010 cd4eae9d79884d15952bc352645922e1
-#: fdaf206d73b2470fbd735443985708c1
+#: 1eea484e3b704578aff2d8629fa0a297 3ffa995fdcf145b98f8ba2663b8b279a
+#: a7abd7185208423ba822a1e263309292
 msgid ""
 "`View all builds of documentation on Read the Docs "
 "<https://app.readthedocs.org/projects/icalendar/builds/>`_. Click the "
 "appropriate pull request and view its documentation."
 msgstr ""
 
-#: 2fee05b995ef4c78978cf6937c1b570c 4bd50b9985ca4bf39adb861400c2f75d
-#: 7389719a0ff24d23a419131476a1b9d2
+#: 5732d1629a6c47038b9c888c412e40eb 638ff9848b124300a9300391d813d556
+#: 677db3cea4f04a838bfee84f332f087c
 msgid ""
 "Under the list of CI checks, click the link "
 ":guilabel:`docs/readthedocs.org:icalendar`."
 msgstr ""
 
-#: 1bedcf2e70ff44e49fb5d741fce53ade
+#: 5ec1330660bd4198b6eb1fb06e285e26
 msgid ""
 "This feature is configured in the file :file:`.readthedocs.yml` and the "
 "repository settings."
 msgstr ""
 
-#: 5aee16d8f67f4cd0b1e85487603477b5
+#: 10b84adc17f8430f8987faba44098f1e
 msgid "Continuous integration checks"
 msgstr ""
 
-#: 7e5c63ec15ba40e5a91b06a4896cb485
+#: de9dc3c2104b4994aa3ac3c6fa895f42
 msgid ""
 "On every pull request, continuous integration checks attempt to build the"
 " documentation, run Vale checks, and check for broken links. If any of "
@@ -1150,46 +1428,46 @@ msgid ""
 "can be merged."
 msgstr ""
 
-#: 4f672fdc204a465e86c22e746eb91078
+#: 6044b66f54644de78777ddb2c0db1ba5
 msgid ""
 "This feature is configured in the file "
 ":file:`.github/workflows/documentation.yml`."
 msgstr ""
 
-#: 239268b00323488fbcaa4e192200eb91 3a519c7315a641c0a73607b33f9e74a8
-#: 3b7ad3bea3094cde861307e891bc9a75 868a5633664a43d1b6400f4bb3f2dbcc
+#: 06761f65ade8416d891b548f1c91eb42 2a675354cb114ca79f1e20b70bd198e6
+#: 522c11851e914dc18ca428daaf4e9dfb 74336315b9ad46c4b127c980d4e4b61a
 msgid "Documentation"
 msgstr ""
 
-#: 6b1622fa3c9248aa912e539f4482a7aa
+#: 8439930d68284cf8b130404f54b52c52
 msgid ""
 "This part of the documentation describes how to contribute to icalendar's"
 " documentation."
 msgstr ""
 
-#: 185aa00dd2e54cb1aa94d5d006cd375d
+#: 5538dfcef8f7477aaac5bf68c986da4f
 msgid ""
 "For quick or small edits through the GitHub web interface, read the "
 "chapter :doc:`small-edits`."
 msgstr ""
 
-#: e934ab203956424cb4e88b97c2100694
+#: 803c85a5a67a4d72ae2c55b3c6dbb7ff
 msgid ""
 "For larger edits, the chapter :doc:`build-check` provides a comprehensive"
 " command reference to build and check the quality of documentation."
 msgstr ""
 
-#: 81fc4ac55b6a4e949a9ad805d1f82484
+#: 29fda54a64354c02a16749e9d991955c
 msgid ""
 "Refer to the chapter :doc:`style-guide` when you need examples of "
 "language, terminology, code, or markup."
 msgstr ""
 
-#: a26cdf0bcc704ecaa574facf527856ae
+#: f9631bdee3ee4e9eb7257b9e5fbc01e8
 msgid "Find issues"
 msgstr ""
 
-#: 661edafe2c2f40b08a42a91e9748e9a9
+#: d8a92ecabb1a42c68d5e3e3717631b41
 msgid ""
 "icalendar's documentation may have errors and omissions. Open issues are "
 "available to work on. Contributions to improve the documentation are "
@@ -1197,34 +1475,34 @@ msgid ""
 " the icalendar community."
 msgstr ""
 
-#: 65b3caa62e0d42a98bf9c701d7f53a23
+#: eda2c2f140b845de973b81010be475c4
 msgid "Find open issues to work on by clicking either button below."
 msgstr ""
 
-#: 09918884018b446ead1672e9f09e95e8 5eeca4b1c56041339c749603794fbb65
+#: 7936e962021b43019576eb1b97e11832 f747d24908b34b759b356ccd401ab46b
 msgid "Good First Issue"
 msgstr ""
 
-#: b03a1f5694454fd1a990bd8b0bbdc1e6
+#: db33783db6cd41a1882956d55852f412
 msgid "Contents"
 msgstr ""
 
-#: 8a7210d16f8b4c2ca2868e01bc9578db
+#: 7fa3add4a9b44d0597aa9b316fef230c
 msgid "Make small edits via GitHub"
 msgstr ""
 
-#: 0f6dcd202ee04819ba1aff0a86299609
+#: 9eabf7e872554069b8c0619091946fcf
 msgid "For small edits to the documentation, use the GitHub web interface."
 msgstr ""
 
-#: 87a3e70cb7ad4059add559b407cd561a
+#: 087a8f5eba4047b59f57631195e626e1
 msgid ""
 "On every page in documentation, on the right-hand side, there is a link "
 ":guilabel:`Edit on GitHub`. When you click that link, you'll be taken to "
 "GitHub's web interface where you can edit files."
 msgstr ""
 
-#: e915197c0cac4b5a8bb96f82640d08b9
+#: b9ccb17750644ff5bfa08327810e49ba
 msgid ""
 "Alternatively, for narrative documentation files, you can navigate into "
 "the `docs <https://github.com/PyCalendar/icalendar/tree/main/docs>`_ "
@@ -1235,61 +1513,61 @@ msgid ""
 ":guilabel:`pencil icon` to edit the file in the browser."
 msgstr ""
 
-#: a5d7ea9784d3421da2159e9ba3363dc7
+#: 9dad87e9dc3a4b0fb682fa27e9e81862
 msgid "GitHub Edit this file"
 msgstr ""
 
-#: d99eb5a85dff4aa7aa8fd39e4c86d7c1
+#: 03a1657c1f0748c6afca69ab7b8a4797
 msgid ""
 "Make edits. When done click :guilabel:`Commit changes…`. A modal dialog "
 "pops up."
 msgstr ""
 
-#: e84d4c29543a40659a6fe23d357b232b
+#: fc84c53ca78b488f987de1caba15f48b
 msgid "In the modal dialog:"
 msgstr ""
 
-#: 19ad1670d3aa4215a7d5de7a30b5f64b
+#: 2e49641f283e4d97b7dcc93a3ac06390
 msgid "Add a commit message."
 msgstr ""
 
-#: 0c3f2dcebb68457995cf16e87ac64e02
+#: f066a2588a7d447b9f6c8f19964ec22a
 msgid "Optionally add an extended description."
 msgstr ""
 
-#: d2cadf8720714148828f1fd856d60082
+#: 74b8cd29e6c14ebcaf94a7a31827b760
 msgid ""
 "Select :guilabel:`Create a new branch for this commit and start a pull "
 "request`."
 msgstr ""
 
-#: d257a48cf0f3451f8ec8f02ece2f4870
+#: 4b772be732124808b0c3a0ec9bb10115
 msgid "Enter a descriptive name for the new branch."
 msgstr ""
 
-#: 2de0e19216c34574a08cf5d08a41e8fd
+#: 703defff054045b48225d05be1273ee4
 msgid "Click :guilabel:`Propose changes`."
 msgstr ""
 
-#: a2a1218d668940ac8eba1bd762145cee
+#: 49cc82c7c5cc43b1867b1d01882d8615
 msgid "Make your pull request against the ``main`` branch of the repository."
 msgstr ""
 
-#: 49a4d317d3ea432ba38f93370c119493
+#: 36c118e2e6124c638b34f589709eb612
 msgid ""
 "Members who subscribe to the repository will receive a notification and "
 "review your request."
 msgstr ""
 
-#: 44b8c0b8d1374e5ab8b60c3483b4866e
+#: 1ed89c8e991e474fa79ec00aa6f67205
 msgid "Request a review from other team members."
 msgstr ""
 
-#: 861d902f4e454da2ad47c2d59a1e854b
+#: 28f6e696d86e4e648e30a46f9051bcbf
 msgid "Style guide"
 msgstr ""
 
-#: ffc69fc6b307451e9faf11a749204943
+#: 2df1502d6be7401792c75b77be18de59
 msgid ""
 "This chapter is the documentation writing style guide for icalendar. "
 "Refer to this guide when you need examples of language, terminology, "
@@ -1298,17 +1576,17 @@ msgid ""
 " are noted for each."
 msgstr ""
 
-#: ff981000b29e481eaf84dbee9716f0d3
+#: bf30bfd2112b404aa2aac097d0e29184
 msgid "Voice and tone"
 msgstr ""
 
-#: 6ae24a42753f46f189d31c0f24be65ec
+#: c46a0e0c0b73423e87910cc502e63823
 msgid ""
 "The icalendar community is warm and friendly, direct and clear, and "
 "helpful. icalendar's documentation reflects its community."
 msgstr ""
 
-#: 5fb7a80633624e05aa2afbe46f90e3ec
+#: e72b7b23588e47d6b8f51b749eb039fd
 msgid ""
 "For professional technical documentation writing guidance, the icalendar "
 "community selected the `Microsoft Writing Style Guide "
@@ -1316,81 +1594,81 @@ msgid ""
 "aligns with its spirit."
 msgstr ""
 
-#: e073424f5bbc4582a8c3c0cd6a314fde
+#: f377fb41063b4c05a2fc79379cb803ce
 msgid "Key concepts from that guide include the following."
 msgstr ""
 
-#: 4faf4701788f4b01b38743b65fbe3017
+#: 616bceab8ccf41efbf54402fcfd176ec
 msgid "Documentation should be informational, but friendly."
 msgstr ""
 
-#: 6a9976a930724e17ac1a353024b16e9e
+#: 40b373bd67344e2aba32c93740510313
 msgid ""
 "Address the reader by using \"you\" and \"your\" instead of \"the user\" "
 "or \"the user's.\""
 msgstr ""
 
-#: 15984bd80af940af85503bdb83551057
+#: bc6b772da5574c4fbb59662e31351c97
 msgid ""
 "When giving instructions and in headings, use the `imperative mood of "
 "verbs <https://learn.microsoft.com/en-us/style-guide/grammar/verbs#mood-"
 "of-verbs>`_."
 msgstr ""
 
-#: de36c6aabe1a45c593de9bb1c72c0c34
+#: 39e00275a36540deb44f484959b6bc48
 msgid ""
 "Use the `active voice <https://learn.microsoft.com/en-us/style-"
 "guide/grammar/verbs#active-and-passive-voice>`_ whenever possible, "
 "avoiding the passive voice."
 msgstr ""
 
-#: 29f450bfaa5d44a294cb165603f1ca21
+#: e5370fa2108d41e8a31fb6a9511ce0da
 msgid "Headings should be \"Sentence cased,\" not \"Title Cased.\""
 msgstr ""
 
-#: 6e73712e64b141728799e2fd866e0d21
+#: a3112b8db1064c0c8ca10f85044daab0
 msgid "Keep sentences short and understandable."
 msgstr ""
 
-#: ce5fa9bdefa14b93aabedd0415b2b96b
+#: d81c3d73f819407387a518399231815f
 msgid ""
 "The style guide is mostly enforced through the use of Vale, but only in "
 "the narrative documentation at this time."
 msgstr ""
 
-#: c98ecbc3504f414c8b3e951e71ab4c3c
+#: b590f565af6045a59987a685c995ae3f
 msgid "Specific guidelines"
 msgstr ""
 
-#: 165f379ae83b40a8ab8206bb92000662
+#: a0e421f2da434711a4f72c40c7b0e4c3
 msgid "The icalendar developers have adopted additional guidelines."
 msgstr ""
 
-#: b0c3c9239b7f41448fe0fbae55349508
+#: 44a31bae695540a0b14d7304ae1763f7
 msgid "For narrative documentation only, use one sentence per line."
 msgstr ""
 
-#: 7b6cd2a3d4ae459f8924a9a9f45bcf1b
+#: dac47dd503214d178c793f57313f7fc5
 msgid ""
 "For API reference documentation only, line length is automatically "
 "enforced by a Python code formatter."
 msgstr ""
 
-#: 9c1528cf4b2641d5b3be26462ae55338
+#: b80afa6ac9d84d75b5d579d9e3d41ff3
 msgid "Use dashes ``-`` in filenames and avoid underscores ``_``."
 msgstr ""
 
-#: 459ecd11b11c4084b832ab609645a660
+#: adebd26dd4f74e8fba7bddbc95ba37b8
 msgid ""
 "Images should be no wider than 740 pixels to fit within the "
 "documentation's main view port."
 msgstr ""
 
-#: c39084fd891749bb9da5b39915646855
+#: 677fb1dc3e9d4d738f33ce3c092c5ed6
 msgid "Organization and structure"
 msgstr ""
 
-#: d0829cc1d337482f900ade27449d5938
+#: caa287ca09404bac86e970384ea0931a
 msgid ""
 "icalendar documentation uses the `Diátaxis framework "
 "<https://www.diataxis.fr/>`_, a systematic approach to technical "
@@ -1403,17 +1681,17 @@ msgid ""
 "understanding, or experimenting."
 msgstr ""
 
-#: 08d3eba01fdf4c01bfbe2a8391619bee
+#: ac0903b260f040c5b116ee7d88565b6e
 msgid "Markup and formatting"
 msgstr ""
 
-#: 9d477b764a3a4079a535454cf769eb1f
+#: 7fbbc8e93c474b429b8477378961bfd1
 msgid ""
 "When writing documentation, use the `reStructuredText "
 "<https://docutils.sourceforge.io/rst.html>`_ markup syntax."
 msgstr ""
 
-#: bb7fe9946fe348fd8a6c5fe4b2ab45c2
+#: 2d3f3418109647af8d2038a463eff7ff
 msgid ""
 "When writing API reference documentation, write `docstrings "
 "<https://peps.python.org/pep-0257/#what-is-a-docstring>`_ inside the "
@@ -1423,19 +1701,19 @@ msgid ""
 ":doc:`API reference documentation <../../reference/api/icalendar>`."
 msgstr ""
 
-#: 16fca4aa0e6543d1bdeacc87123c886b
+#: 7c66d951325c4a519eb3f806b354aec4
 msgid ""
 "Sphinx and its extensions enhance core reStructuredText with additional "
 "features."
 msgstr ""
 
-#: f976e97388d24514ac2e6bbab2ec38ca
+#: 8c5ca3f70e6841b5bbe74a4d7e8c46c9
 msgid ""
 "automatic API documentation file generation in reStructuredText through "
 ":mod:`sphinx:sphinx.ext.apidoc`"
 msgstr ""
 
-#: f8741d6e8fd94aa2a04f8a06f2899280
+#: 233823128a6142118d414bdc506f1d87
 msgid ""
 "rendering of API documentation files and Python docstrings to HTML "
 "through :mod:`sphinx:sphinx.ext.autodoc`, :mod:`sphinx.ext.napoleon`, and"
@@ -1443,187 +1721,187 @@ msgid ""
 "typehints?tab=readme-ov-file>`_"
 msgstr ""
 
-#: 08a3e048c1e9481691dcc11a383b6156
+#: 7f60e9db85ac40149c8d0c2718cf90a1
 msgid ""
 "rendering of Python source files to HTML through "
 ":doc:`sphinx.ext.viewcode <sphinx:usage/extensions/viewcode>`"
 msgstr ""
 
-#: 70c208b11dd54a268e0b56fd1a82ca14
+#: c5fbf307c00e4c8891fe3aa966ba0389
 msgid ""
 "hyperlinking to internal and external documentation through "
 ":doc:`sphinx.ext.intersphinx <sphinx:usage/extensions/intersphinx>`"
 msgstr ""
 
-#: 127fa3ce2dcc42fc8cd3efc785f959a5
+#: 186a992c2770434b8009b7ad166c3073
 msgid ""
 "display and one-click copying of code blocks through `sphinx_copybutton "
 "<https://sphinx-copybutton.readthedocs.io/en/latest/index.html>`_"
 msgstr ""
 
-#: f240b195f31b4f1ba7b97205d439eeed
+#: 64b8b9f056024c10928fe490597b390a
 msgid ""
 "user interface enhancements, including tabular interfaces, cards, and "
 "buttons through `sphinx_design <https://sphinx-"
 "design.readthedocs.io/en/latest/index.html>`_"
 msgstr ""
 
-#: de843c1f48e74c7b9edb20187d87a50d
+#: 5ce3aa7db5244cf39b6ec57f2533a1de
 msgid ""
 "redirects for moved files through `sphinx_reredirects "
 "<https://documatt.com/sphinx-reredirects/usage/>`_"
 msgstr ""
 
-#: 0475a8eb0c394c4d8a330a468c10c535
+#: 63d7fbe7b5a445ac94e6b1129a506f7a
 msgid ""
 "404 not found page through `notfound.extension <https://sphinx-notfound-"
 "page.readthedocs.io/en/latest/autoapi/notfound/extension/index.html>`_"
 msgstr ""
 
-#: 672aa0a478f3488da8ec2dd8481253f5
+#: f239ac3183be41359677cd7e7b75f758
 msgid ""
 "automatic linking to GitHub issues and pull requests through `sphinx-"
 "issues <https://github.com/sloria/sphinx-issues>`_"
 msgstr ""
 
-#: a1076a8ee36f496098a1d9ee19377080
+#: 9156b1c8eb65404d8c7cf33479a3f275
 msgid ""
 "iCalendar and jCal file syntax highlighting through `sphinx-icalendar "
 "<https://sphinx-icalendar.readthedocs.io/en/latest/>`_"
 msgstr ""
 
-#: 450285d27d4e4ddda770fec254700737
+#: 09793f155c344e2ab5f071476f85c782
 msgid "For configuration of these features, see :ref:`configure-a-package`."
 msgstr ""
 
-#: 458afc1b123541a88038ec00c6e2f351
+#: b55eefab9b49456ca11d988bf6419540
 msgid "Markup examples"
 msgstr ""
 
-#: 40e56556d6b54760bb949ab5d7f45a7c
+#: 2a0a94a9de544c1ebdcea282a32fccbf
 msgid ""
 "All of the following markup examples will work in both narrative and API "
 "documentation. API documentation has additional syntax usage."
 msgstr ""
 
-#: bd3e1881ab8f4b1785f1e3ef64884dcc
+#: 7ce9f8f75fb34ba2b48bd52c641e25a1
 msgid "General cross-references"
 msgstr ""
 
-#: 02bb8bf3e5e0457084726b459c6292be
+#: 26c306b213554530b048a2c4baea10f4
 msgid ""
 "Sphinx supports various cross-referencing roles to create hyperlinks to "
 "other elements in the documentation."
 msgstr ""
 
-#: cdb78d0d2d8f4d9e9641eaa0981c7029
+#: 44b7184f07b742c4aa07d09b5145398d
 msgid ""
 "In icalendar's documentation, the most frequently used roles are the "
 "following."
 msgstr ""
 
-#: 9a8eeceac50940eaaade4b174f651b3e
+#: 8ba4d758b6114e84bab88ebdb748cf71
 msgid ":rst:role:`doc` to link to a file"
 msgstr ""
 
-#: 99675de1cde64d7c8b67e6c5be8abcfd
+#: a32dfdf6d3384c17a78f5a565e6123f8
 msgid ":rst:role:`ref` to link to an arbitrary label"
 msgstr ""
 
-#: bf912f7c74b74bb0912bf48dd462c692
+#: e35a1ac1c4a84191a142d319daf2b51f
 msgid ":rst:role:`term` to link to a glossary term"
 msgstr ""
 
-#: f866f56248e043f0baa6f084188c8cff
+#: ffc1609a15834920bcc90a2cc0d0d3be
 msgid ":rst:role:`rfc` to link to an RFC"
 msgstr ""
 
-#: 14abe698f1024416af936d6d8ca2b6c1
+#: 4746ac4efa8b4c5f858249abcf515d5b
 msgid ""
 "``issue`` or ``pr`` to link to a GitHub issue or pull request, provided "
 "by `sphinx-issues <https://github.com/sloria/sphinx-issues>`__"
 msgstr ""
 
-#: 4bb0596067b9446ebee723d45e6d0fc6
+#: a90ccb55d40746c493a6fd53af0a553d
 msgid ""
 "When referencing a specific section in an RFC, copy the anchor name from "
 "the URL, that is, the part of the URL including and after the pound sign "
 "``#``, and use the following syntax."
 msgstr ""
 
-#: 531c6dd6cce1426bad6f90f6f6f53e67
+#: efbb90c2165d4d978ae0d72b3e038d8c
 msgid "The following example shows how to link to RFC 6350, Section 6.2.2."
 msgstr ""
 
-#: 0a81a4a28eb14545940f19da3ea13de3
+#: e357db79f339475993a147e06efdd3e7
 msgid "Which renders as shown."
 msgstr ""
 
-#: 27c5302f685b443aa38513db548756b9
+#: c874fb913aa14d52a2ed34287d3d7f33
 msgid ":rfc:`6350#section-6.2.2`"
 msgstr ""
 
-#: 6b525b94c0754357a8a6fc94a09234dd
+#: 2a95bb92a8014a5a938c0d32b5ffcf78
 msgid "When referencing a GitHub issue, use the following syntax."
 msgstr ""
 
-#: c55def38ee914e7495d54edb45336413
+#: 90ad01fca2564e9785aca379da1c89a0
 msgid "Which renders as a hyperlink to the issue on GitHub."
 msgstr ""
 
-#: a6b082d853b24e78a9514600807b2b3e
+#: 42d8c2404c514f3b903728800e11bbe8
 msgid ":issue:`1050`"
 msgstr ""
 
-#: b3ec68b3d5d34be6b320b52f9e57d2ea
+#: 2e53da03b0c34e9ab9f6ffc0b5c17492
 msgid "Similarly, for a pull request, the syntax would be the following."
 msgstr ""
 
-#: c944c7a04330427b89f103ed512fcad6
+#: 65edf06abbd7478b8b0341d1c3938c2f
 msgid "Which renders as a hyperlink to the pull request on GitHub."
 msgstr ""
 
-#: 8e2c4a9ec931429e80e6cb4f1ab2c798
+#: 123c0e341df442ee9479aa47235f6749
 msgid ":pr:`808`"
 msgstr ""
 
-#: e4304115887e42d49e63a9b8ceb555f0
+#: 9c17569823ee45ac93ab52034afb3a30
 msgid "For a GitHub username, the syntax would be the following."
 msgstr ""
 
-#: 17938aff7c8348afa875f6ef9f010559
+#: aed28aee931c4260b3defa17e0ea1f6c
 msgid ""
 "Which renders as a hyperlink to the user's GitHub Sponsors page, which "
 "redirects to their profile page if it doesn't exist."
 msgstr ""
 
-#: 8ba61fb476994bbc8682091b2117f9ff
+#: 954964ea6eeb4ad4a75b547b3e048399
 msgid ":user:`stevepiercy`"
 msgstr ""
 
-#: 58430295b62c44899677479d42acfda1
+#: df22881f980a4ccab5fda084960fca32
 msgid ":doc:`sphinx:usage/referencing`"
 msgstr ""
 
-#: e0ac1cf44391498385c4bbad6543239b
+#: 7791a2a80d694415a332749f184409df
 msgid "For general Sphinx cross-referencing."
 msgstr ""
 
-#: 49c19fccbb17403eaca836c93df2408d
+#: cc7ad815a6fc4561a4774529f0aa2f9b
 msgid "`sphinx-issues <https://github.com/sloria/sphinx-issues>`_"
 msgstr ""
 
-#: bb16d5dca7794c0ab26d968c85f8b87c
+#: 79df1b1e8a09462380138da6dd55c7d4
 msgid ""
 "For additional usage examples of the ``issue``, ``pr``, and other GitHub "
 "roles."
 msgstr ""
 
-#: 934f6598c3e2490c93b32118254ce492
+#: c3ea30c2950a4bccb50d7e3f3e01679f
 msgid "Cross-reference Python objects"
 msgstr ""
 
-#: 9be55ad5bc8c40bebb71509d41e48a19
+#: e9c03763b40b4c438b49c8d8ddeda0a3
 msgid ""
 "In addition to the general cross-references, Sphinx supports various "
 "cross-referencing roles to create hyperlinks to Python objects. As with "
@@ -1631,7 +1909,7 @@ msgid ""
 "optional custom label, and an optional modifier."
 msgstr ""
 
-#: a0169cf5f54849ebb2ec9a5e5237896d
+#: 66f34db99c134f17b63d7013b7aad884
 msgid ""
 "icalendar objects that are intended for :ref:`internal-use-only` "
 "shouldn't use cross-references because they won't link in the rendered "
@@ -1639,50 +1917,50 @@ msgid ""
 "qualified path to disambiguate its location."
 msgstr ""
 
-#: 40f1bcdb05a04ccf9e2e9a8092ebf70c
+#: 95dcaba0d2cb45938fda311e8d3f7749
 msgid ""
 "In icalendar's documentation, the most frequently used roles in the "
 "Python domain are the following."
 msgstr ""
 
-#: 8c82d18f39c64f81a01560efe9519764
+#: 8f19c6fc112a457d891c3f8788f17301
 msgid ":rst:role:`class <py:class>`"
 msgstr ""
 
-#: 27fa68f9519f44ae90c482ba3362f467
+#: 236a59f61bb94dd3b1f72df847b56f39
 msgid ":rst:role:`mod <py:mod>`"
 msgstr ""
 
-#: f5ac18c4be9442fab948cbf1dfa2988a
+#: fa8abf6630964cba8ac345463827dc05
 msgid ":rst:role:`func <py:func>`"
 msgstr ""
 
-#: 728ba87527ff45d790e7cf10d71dc541
+#: 8f67ccc3790f4c2eb954f5e29c41fae6
 msgid ":rst:role:`attr <py:attr>`"
 msgstr ""
 
-#: 3d0b516322fa44dca2b7fdbf40b36baa
+#: b8d52571f07c4906ba238d87bcf626f6
 msgid ":rst:role:`exc <py:exc>`"
 msgstr ""
 
-#: bdac5dd1c0d149d9b46034993b20b516
+#: c56951025a43424c85a0e5e53d776bb0
 msgid ""
 "The target must be either a full dotted Python path or use a shortcut to "
 "disambiguate to which object it should be hyperlinked."
 msgstr ""
 
-#: fdbc264b1cbe4a5f932dd24cf3824703
+#: 8053ffc9c7f34990bc1e34d5e64b4050
 msgid ""
 "The following reStructuredText source examples show which form to use to "
 "get the preferred display. These examples are ordered from most to least "
 "preferred."
 msgstr ""
 
-#: 73aba69794da4afeacba109a48c3ab59
+#: 819052f63ade48e4a966f7ca20b388c5
 msgid "object only"
 msgstr ""
 
-#: 6be972bc3ef04c61ada9189a80a68f04
+#: 8ce934864c69495f9ed1b9bd1069f9e8
 msgid ""
 "Use this form only when the object exists in the rendered HTML page. Thus"
 " the object's context is clear to be that within its Python module or "
@@ -1690,35 +1968,35 @@ msgid ""
 "the role and target, to display only the object when rendered."
 msgstr ""
 
-#: 2b4c88dd83384b4e94373a25caf279f8 9177f97267ee48a7a985dfded994d1b3
-#: 97df027c915444c1a4b79eb4bf9cb22a f891a40f133040a2b915d969ddc1e8e9
+#: 4b4949beaff94dc9afcb5a7f079c7709 71c6031a7e6a4bf8b42b46a22f946166
+#: 76feef3ecb5f417ea30a3dac6b15ff32 e0a90324e3f24cd18f8c3aa621c6afe4
 msgid "The above example will render as shown."
 msgstr ""
 
-#: c0b5d6af6f7940078b3dd49bde8ae0bf
+#: 37ab7a00dabf457c92e5283d2036693a
 msgid ":class:`~icalendar.prop.xml_reference.vXmlReference`"
 msgstr ""
 
-#: c6cfdafe1fa140dc93751f69b1349126
+#: fe9b2ced618e477e8a43af10c4487436
 msgid "full dotted Python path"
 msgstr ""
 
-#: ee29fcfbe32641ebb9b6e7030aa25dbc
+#: fb22847f38d6422dbfe20081e0317e62
 msgid ""
 "Use this form only when the object exists outside the rendered HTML page,"
 " such as in a superclass. To do so, use the following syntax consisting "
 "of a role and target only."
 msgstr ""
 
-#: 62e779ce68eb4e13b3ba6e9c12aa1b57
+#: 60fa57a01d0f4e0499e6536ff5646e81
 msgid ":class:`icalendar.prop.xml_reference.vXmlReference`"
 msgstr ""
 
-#: b1fcae515b1e48768e3e956a4ef89562
+#: f3fa44c2004547f590fd96b09df21e33
 msgid "custom text label"
 msgstr ""
 
-#: 4b73aa6e58d344659c671e5e6161423c
+#: 2dc7008a9d0743ee8bea44b8be67608a
 msgid ""
 "As a compromise to showing the full dotted Python path, while retaining "
 "sufficient context of the object's location when displayed, use a custom "
@@ -1726,27 +2004,27 @@ msgid ""
 "rendered to HTML."
 msgstr ""
 
-#: e52496f017de40009b7c3b9408f69399
+#: 1bfb6814b26446758b050572c2ce8eeb
 msgid ""
 ":class:`prop.xml_reference.vXmlReference "
 "<icalendar.prop.xml_reference.vXmlReference>`"
 msgstr ""
 
-#: e4f48a07e466440799982ac7a3d9ef5d
+#: 6eb60b04acee4742900f028e4d403678
 msgid ":doc:`sphinx:usage/domains/python`"
 msgstr ""
 
-#: 68894446c75947a99bdd89ee47791837
+#: ac9c41f7ce83462d92aaebc6a78f5b38
 msgid ""
 "Because icalendar uses the Python domain exclusively, it's safe to omit "
 "the ``:py`` prefix when creating references to Python objects."
 msgstr ""
 
-#: 84571e60f84d46f8b4361474056d0080
+#: 367324220e9640f49c10c2eab2d4f736
 msgid "Target shortcut"
 msgstr ""
 
-#: 105713a9e2ed48e1bf733764de953a5f
+#: 82492cb56d76400dbd777e35e87be063
 msgid ""
 "As well as the above forms, you can use a shortcut to avoid repeating the"
 " full dotted path in the target. In the page in which the reference "
@@ -1754,15 +2032,15 @@ msgid ""
 "directive and omit the name of the current module."
 msgstr ""
 
-#: 82bbc2ea72f441369b6ee930629834a7
+#: 64fd88d6cf104393b664e0e7f757124b
 msgid "The class :class:`vXmlReference` is useful."
 msgstr ""
 
-#: 51c68318ea764047b0fd3e0e02aa5648
+#: d086d05455194094a31eeeec91fcb21c
 msgid "Python and RFC objects"
 msgstr ""
 
-#: 39350652dd784ce888cdba3bbe9d11e8
+#: 6325f6c822e64b53b48a145a3d11a1c1
 msgid ""
 "In Sphinx, the role `literal <https://www.sphinx-"
 "doc.org/en/master/usage/restructuredtext/basics.html#roles>`_ represents "
@@ -1772,28 +2050,28 @@ msgid ""
 "displayed as a link via a cross-reference."
 msgstr ""
 
-#: bd13b4838e844d08a4780dbf3a8c872b
+#: 7311cc3da8a34f81a38b16960efe634c
 msgid ""
 "The example below shows how to display a Python string as an inline "
 "literal:"
 msgstr ""
 
-#: 9efda4fcc9fc4d08a571679645653d03
+#: 1ba50e7315e54abebd381a0459f271b6
 msgid "Which renders as shown below."
 msgstr ""
 
-#: 2788d26da240476598a8a8902554ca47
+#: 0dbc5122701942e7883e1a3429de8c30
 msgid "My program outputs ``\"Hello World!\"``."
 msgstr ""
 
-#: 1e87571853594360a0b39450007f6217
+#: b75791d16f5d43748c264ad1512e3e85
 msgid ""
 "If the same Python object appears multiple times throughout a paragraph "
 "or section, it's better to apply a cross-reference to the first object "
 "only and use inline literals for the rest for better legibility."
 msgstr ""
 
-#: 83d77d7607a64baf85640867b506ea91
+#: 2b613ec31d31473fac883da49a08d49a
 msgid ""
 "Although RFCs often quote RFC component or property names with double "
 "quotation marks such as \"VCALENDAR\" don't quote them in icalendar "
@@ -1802,24 +2080,24 @@ msgid ""
 "distractions and improves legibility for the reader."
 msgstr ""
 
-#: 61a9565601734e4eb2014348f19dcf8f
+#: a9b07bf3011a41248e7a6abec84eb1e8
 msgid ""
 "To summarize, Python objects should be represented as either cross-"
 "references or inline literals, whereas RFC objects should be ordinary "
 "text."
 msgstr ""
 
-#: 94a5e14ab4424513ab265cb3e3b14cc1
+#: 664429ba18104207b2dbd659c224e4a8
 msgid ""
 "Some of the documentation is inconsistent with this guidance, and pull "
 "requests to make corrections are welcome. Reference :issue:`2146`."
 msgstr ""
 
-#: 89a48006a02e4ab29bf3c4bc1a646e7c
+#: 72e6b36de2a74a2d9171618ce84026e8
 msgid "Calendar file code blocks"
 msgstr ""
 
-#: 2afc6215e8f4461fa79b9d982e2e6ce1
+#: 08694413ed3f4f2985926ec21cf85b0f
 msgid ""
 "Sometimes reading raw calendar files is challenging, especially when the "
 "file contains multiple events. To make them easier to read, use either "
@@ -1827,7 +2105,7 @@ msgid ""
 "different lexers, ``calendar``, ``ics``, or ``jcal``."
 msgstr ""
 
-#: a94fa6453ba444d4a6d7daa1455f15e7
+#: 250eb1cb285c44eaac507a06a129e6c7
 msgid ""
 "The ``calendar`` lexer will generate a tabbed interface. The first tab "
 "displays the calendar's event names and their start and end dates. The "
@@ -1835,21 +2113,21 @@ msgid ""
 "format."
 msgstr ""
 
-#: 50171f1882554625b7d25bbf27f4cdbf
+#: 08cdcdfaae394a9595bf16eb097b46c9
 msgid "sphinx-icalendar supports both iCalendar and jCal source file formats."
 msgstr ""
 
-#: e1ba0d0947fc4074af79807e3ac16927
+#: 72a929b715f644d7893fe26034e1b040
 msgid ""
 "See more examples and usage in the documentation of `sphinx-icalendar "
 "<https://sphinx-icalendar.readthedocs.io/en/latest/>`_."
 msgstr ""
 
-#: 89863da7e6954b1194c6d032c74972b8
+#: 551116ba29684986b1f986229a976339
 msgid "Python docstrings"
 msgstr ""
 
-#: 074fbe9fba714a2887c8acfd85abe628
+#: b61f5af9e8014fc595eddab8ef4f1665
 msgid ""
 "Python docstrings provide clear explanations of what code does, making it"
 " easier for people to use and maintain it. Sphinx generates documentation"
@@ -1858,13 +2136,13 @@ msgid ""
 "usability."
 msgstr ""
 
-#: 48ab45291485498ba50682c4d550ff9b
+#: 3ef1955b149a44abb531c6a01c0e4d92
 msgid ""
 "Python docstrings typically include reStructuredText markup, often "
 "including cross-references to narrative and API documentation."
 msgstr ""
 
-#: c756736e8afe4378862c63df4bd7c682
+#: 6853bbefa44a4f0ea1f8ed7b13d1a90e
 msgid ""
 ":pep:`257` describes core docstring conventions. To enhance the display "
 "of its API documentation, icalendar uses the Sphinx extensions "
@@ -1877,18 +2155,18 @@ msgid ""
 "functions."
 msgstr ""
 
-#: 1ce05b011c524dcb9fa3bc1f2b4e1406
+#: 3cf410d0815b474395459d6290b8ce37
 msgid ""
 "`Google Python Style Guide "
 "<https://google.github.io/styleguide/pyguide.html#38-comments-and-"
 "docstrings>`_ for more examples of docstrings and their format."
 msgstr ""
 
-#: ad1c18c59c934c06981a01268648856a
+#: b62845b25ffc4c72bee839bccd681812
 msgid "Docstring structure"
 msgstr ""
 
-#: 1f922432e2a04409ac5afcb9349a59b4
+#: fec09e8e5d524054a5f0cd467f8d8406
 msgid ""
 "In addition to the structure of docstrings as defined by :pep:`257`, "
 "icalendar has adopted conventions from the `Google Python Style Guide "
@@ -1896,13 +2174,13 @@ msgid ""
 "docstrings>`_."
 msgstr ""
 
-#: d40c657afdf54ca39ebbf1408a580188
+#: 3e199f2cda154180a9ec2239fff7e6bb
 msgid ""
 "A docstring consists of a summary, followed by a possible description, "
 "then any helpful sections usually ordered by inputs then outputs."
 msgstr ""
 
-#: 6d9411c07a7147d59099d7d7272a4ff7
+#: fb1ef118bd8d41c392777696e74ab9f9
 msgid ""
 "To create a docstring section, use either one of the supported "
 ":ref:`section headers <sphinx:Sections>` or any string for a custom "
@@ -1912,63 +2190,38 @@ msgid ""
 "headers render as just a heading and content."
 msgstr ""
 
-#: 826f134a148342999b3dde3787d3677d
+#: 9ad60ab2bd33453286b9dca3eaa3bf87
 msgid "All items should terminate with a period."
 msgstr ""
 
-#: f1cb9a19e7ea41aeaec7620dafbf0156
+#: 50a056c2d2234ec5963dd5414e2b6abd
 msgid ""
 "The following docstrings items are the most frequently used in icalendar,"
 " although there may be others."
 msgstr ""
 
-#: bdcc4e37c9044b838762dab7100f9a1f
+#: a1948832f55c42bba842d5c880bd0aff
 msgid ""
 "Don't write docstrings for a class's ``__init__`` or ``__new__`` methods,"
-" if they're present. Instead, write a docstring for the class itself."
+" if they're present. Instead, write a docstring for the class itself. "
+"Sphinx is configured to render only the class's docstring."
 msgstr ""
 
-#: e60b50bc9a744050b187ba02a26c2a81
-msgid ""
-"Sphinx will automatically append the ``__init__`` or ``__new__``  "
-"docstrings to the class's docstring, which may render the documentation "
-"in a confusing manner to the reader."
-msgstr ""
-
-#: 3344a3c8018944aebcb4cafa5d161b62
-msgid ""
-"If you find docstrings in a class's ``__init__`` or ``__new__`` methods, "
-"then please create a pull request that moves and merges their content "
-"into the class's docstring, leaving their docstrings empty."
-msgstr ""
-
-#: d52ef2a435564074be3863e8976f5c89
-msgid ""
-"`Document __new__ methods "
-"<https://github.com/PyCalendar/icalendar/issues/1118>`_"
-msgstr ""
-
-#: f73cb828a2cd4619abf969e916ca0442
-msgid ""
-"`Merge __init__ or __new__ docstrings into their class's docstring "
-"<https://github.com/PyCalendar/icalendar/issues/1620>`_"
-msgstr ""
-
-#: aad4e63430244b12981af927af6220a6
+#: 7ab9838c44f1402ca8aa528390d8073c
 msgid "Summary"
 msgstr ""
 
-#: 90b4ef89d8384378a5d1a2ba0080c8f6
+#: eccaad22ad0149f9a400ef90c4716de9
 msgid ""
 "Docstrings must begin with a one-line summary of the Python object, "
 "terminated by a period."
 msgstr ""
 
-#: ef54281c1f124b22bc1ff0492485a504
+#: b36bc3fa45ef45f3adda0f03a0fe9d34
 msgid "Private flag"
 msgstr ""
 
-#: 10c727d040464586b7bbebe8c70c8ebc
+#: 712562eb7aa947e7828ccf3d45c47b68
 msgid ""
 "Use `:meta private: <https://www.sphinx-"
 "doc.org/en/master/usage/extensions/autodoc.html#marking-objects-as-"
@@ -1976,11 +2229,11 @@ msgid ""
 "use-only` methods."
 msgstr ""
 
-#: 50e0e94921d24f3fa3590c7a2752274a
+#: d25974f84917443aae4fa57d9a88c872
 msgid "Description"
 msgstr ""
 
-#: c56fad7ccd594e30a398c2045279ec0b
+#: 511020f56c13482e8647739ba035c54d
 msgid ""
 "When the one-line summary is insufficient to describe the Python object, "
 "then write an overall description of what it does, without going into "
@@ -1988,63 +2241,63 @@ msgid ""
 "optionally inline code comments."
 msgstr ""
 
-#: e630d22c810649d884878fe02555a3f1
+#: 70e3391d2a024b7a96462d53a73b66db
 msgid "Separate the summary and description with a blank line."
 msgstr ""
 
-#: c0db654683d64131b8eddff28ad2a3b4
+#: 107de0decead4a8daf19f2562511be35
 msgid "``Attributes``"
 msgstr ""
 
-#: 054b0fc4726d4c4ab0822fc88bbc71ae
+#: d482422c34004d219c13dd97027005a6
 msgid "Each attribute should consist of its name, type, and a brief description."
 msgstr ""
 
-#: c5bd1cfecc8941249a84977e7d0751ce
+#: 634ceec4c6074a0cb719f2ebcce90bd0
 msgid "``Parameters``"
 msgstr ""
 
-#: d4075d8a34fa4ab992fb00b75ba99878
+#: 32335b1cad834137a389d0394361c394
 msgid "Each parameter should consist of its name and a brief description."
 msgstr ""
 
-#: 883e7bafaa3643a8a509ba2b06416c4f
+#: 2203869db7c24a39b00ef26a37b63d2c
 msgid "Parameters should be sorted, according to the following guidance."
 msgstr ""
 
-#: ce53443e817c4fa2bf3bc1be218bb075
+#: 6c2e51dbcf134cfbad9410892baf5fb1
 msgid "There may be up to two groups of parameters, required and optional."
 msgstr ""
 
-#: 89ca09570e2d4dbe9275a61b49262fa3
+#: 8dbd750adbab4736bfe1417235860b03
 msgid ""
 "The parameters in the Python signature should retain their existing "
 "order, as changing their order may be a breaking change."
 msgstr ""
 
-#: 10bfa2fc8e4744af8af6c574ccf26ccd
+#: 0108d041786e402eb5d9c0c8dda3e247
 msgid ""
 "Required parameters must always appear before optional, both in the "
 "Python signature and in the docstring."
 msgstr ""
 
-#: 50f172d8ec8d4e48a3a439bb87e56a59
+#: c954e1b7de4b465c96d4ab9a05c5c73e
 msgid ""
 "Within each group of required and optional parameters, sort them in "
 "alphabetical order in the docstring."
 msgstr ""
 
-#: 2dcd7d4d40b94e64a88ed558ef35fc1d
+#: 8a899d0661e3488db4417f21d7e1f984
 msgid ""
 "Required attributes should have a term of \"Required.\" in their "
 "description, preferably immediately after their name."
 msgstr ""
 
-#: babcc020b42e4362ac687f1162590991
+#: 26986add5dbe40e6a058143bd337c75b
 msgid "The following abstraction illustrates a typical example."
 msgstr ""
 
-#: 8fd8f906bf2c4a29837405c91d732431
+#: 209974dae2904075aa0e05a2aecf2d6d
 msgid ""
 "If the Python signature for a parameter lacks type hints, you must either"
 " add :ref:`type hints <type-hints>` or specify the parameter's type "
@@ -2052,11 +2305,11 @@ msgid ""
 "render the type for you. Using type hints is preferred."
 msgstr ""
 
-#: 662065a74312476bbdb501ffc7a109df
+#: 9e40fecee0824199b72c9d45adf50f9d
 msgid ":ref:`type-hints`"
 msgstr ""
 
-#: 4e94a3fa29fd49e0bfd57b0243624f35
+#: 436b4e7a95d946eca8ce20b0b084e1af
 msgid ""
 "Use \"Parameters\" instead of \"Args\" or \"Arguments.\" The term "
 "\"Parameters\" is preferred for consistency with Python's official "
@@ -2066,52 +2319,52 @@ msgid ""
 "sections <sphinx:Sections>`."
 msgstr ""
 
-#: 078625543e5f41e6a4f6bf089ca94570
+#: e04504e97a9044c696ace817da83b5cd
 msgid "``Returns``"
 msgstr ""
 
-#: ea583c7b301445c98e84686e56d12aad
+#: 7e124397689c4bf4920a9041bc621d63
 msgid "The return value consists of its return type and a brief description."
 msgstr ""
 
-#: c2cc19e8842746bda414440711b4c450
+#: 724a67c72f4b4cbba15cb6c0fa7bdd72
 msgid "``Raises``"
 msgstr ""
 
-#: c1ad39715ceb4ad4b1531113551c754e
+#: ca59e2c377864b19989fdaf5ee30af1d
 msgid ""
 "The ``Raises`` section is a list of all exceptions that are relevant to "
 "the interface."
 msgstr ""
 
-#: bed4642576b44c6d96483d67579c1270
+#: e3cec050641549ce8acf115d88471606
 msgid "``Examples``"
 msgstr ""
 
-#: f196e3ef3c9f4a289b8ebfdb9d53fa92
+#: 519319287f214de08e305dcd54fd6f1a
 msgid ""
 "Usage examples of the Python object. These must be valid examples, "
 "including imports, as they must pass tests. Not only are these helpful to"
 " developers, but they're fun to write, and rewarding when they pass."
 msgstr ""
 
-#: 84e26892f62641cdb9b473a10e47c792
+#: c4d762b48f0341a98e8252bcfee6b4e3
 msgid ":ref:`sphinx:Sections`"
 msgstr ""
 
-#: a14ca31960704778955aac67c8c0f8af
+#: f40be5d519aa478288efabab4cb9f7f9
 msgid "Test docstring structure"
 msgstr ""
 
-#: 7bc201ae7784418b97d7238e0a477362
+#: a769c7e7b75f4e25b64405c280f44b2f
 msgid "To test whether docstring structure is valid, run the following command."
 msgstr ""
 
-#: 945cd3d390e141d3b5a20cf52a6f0446
+#: 1cac70ad752d49f6ad450b0f5c2b0f94
 msgid "Escape docstrings"
 msgstr ""
 
-#: 37b5dd50154e43348bf458249a2d54b0
+#: c2044f7eaab348d68155b2454e69c0f3
 msgid ""
 "Avoid double-escaping in docstrings. Use the raw ``r`` indicator "
 "immediately before the leading docstring delimiter ``\"\"\"``. Thus the "
@@ -2119,69 +2372,69 @@ msgid ""
 "It will also be less confusing for readers of the source code."
 msgstr ""
 
-#: 34ac3796b1ca4d97a32a061e1cdfac08
+#: fb2ad145cafe436bbf78444ecba7656f
 msgid ":ref:`parser-split_on_unescaped_semicolon` example."
 msgstr ""
 
-#: 4f0ce32fbf1b43db9a7f0a0d6d5e1da1
+#: 4dd6d4561ff248d59988ed61cb0c14eb
 msgid "Docstring examples"
 msgstr ""
 
-#: d3ff15e2a43e4b22bcfeb21b409e5798
+#: 69736d9db3ec44cca88b5f96871b5a05
 msgid ""
 "The following examples are actual docstrings in icalendar that will "
 "render properly."
 msgstr ""
 
-#: 20621ccf8dad4ca2a569bf4f0c0b2c16
+#: 0a91b590d2a44376b03c22f841665a94
 msgid "``Event.new()``"
 msgstr ""
 
-#: 9991b9b4013f460f89b22c27afb08b1d
+#: c640037ef7be45e38c47503ebe7c838a
 msgid ""
 "See the rendered view of this class method at :meth:`Event.new() "
 "<icalendar.cal.event.Event.new>`."
 msgstr ""
 
-#: ae703b22fd5e40baa5d1a7305d8baf78
+#: 8a2e26221a86458d8fe841c8cdc15776
 msgid "``Component.register``"
 msgstr ""
 
-#: 293967cb43014e6e81e0db868586ef22
+#: ebe755c2da2748b1b5a5bb4ab3095cc4
 msgid ""
 "See the rendered view of this class method at :meth:`Component.register "
 "<icalendar.cal.component.Component.register>`."
 msgstr ""
 
-#: 45cd21e34911449a91af37f354b3f255
+#: 20d11acba1cc4727bce85a9de949b8d6
 msgid "``parser.property.split_on_unescaped_semicolon``"
 msgstr ""
 
-#: 93860371a27146af9e26c916ee9e3a20
+#: c9d6bb23fe844768a10763c019baae53
 msgid ""
 "See the rendered view of this class method at "
 ":meth:`parser.property.split_on_unescaped_semicolon "
 "<icalendar.parser.property.split_on_unescaped_semicolon>`."
 msgstr ""
 
-#: 0aaa0fdd484f4f83a2a776bcda768840
+#: 40f05f0e42af485cac557c8dec29d99f
 msgid "Style and quality checks"
 msgstr ""
 
-#: 4b7388a907bf444aa989e69f4a9af69e
+#: fe6f094f30e04dc18f9b39b067b09e52
 msgid ""
 "When making a contribution to documentation, style and quality checks "
 "must pass both locally while developing and in continuous integration "
 "after opening a pull request."
 msgstr ""
 
-#: 4022e944a4af4831a59bf09f0b79a646
+#: fa33c83fd4a14b2d9b361e0495c881fe
 msgid ""
 "See :doc:`build-check` for how to set up and run the builds and checks on"
 " documentation."
 msgstr ""
 
-#: 72237e9caff54b858cb973ed8a6cf964
+#: 97b9c4c4e0504e8abda2386cdb77f529
 msgid ""
 "In addition to automated checks, perform visual checks to ensure that "
 "documentation renders as intended. Read the Docs' `visual diff "
@@ -2189,36 +2442,36 @@ msgid ""
 " might help find what you've changed."
 msgstr ""
 
-#: 6374bbba756a4f5aa86b052a6b1739ce
+#: 70fc3706af5e4ac8883fdb5d9c78a65c
 msgid ""
 "Always pay attention to errors and continuous integration failures, and "
 "attempt to resolve them. Warnings may provide helpful information."
 msgstr ""
 
-#: 1b487581908043c5ba414211c2d46a24
+#: ad548eed9174439baa9187ba733130c2
 msgid "Link checks"
 msgstr ""
 
-#: 2c60bd7750f54c55a69b6d6be71badb6
+#: d9c27c6dc8df4f64b3ebe398d11b4a8e
 msgid "All links must be valid."
 msgstr ""
 
-#: c8419c0e0e294e9a8d698e9633f3742a
+#: 21641bcab5e04055853196b75309f817
 msgid "See how to check links in :ref:`make-linkcheckbroken`."
 msgstr ""
 
-#: 59059e728b2f4dc1ab85126da448921d
+#: 4475a1e47a36478d84fe63a1c5dbab6a
 msgid "Spelling and grammar"
 msgstr ""
 
-#: c837f6a644d241b9afd500103ba56696
+#: d96fe278fc3e4729b097a356f78c0eda
 msgid ""
 "`Vale <https://vale.sh/>`_ is a linter for narrative text. It checks "
 "spelling, English grammar and syntax, and style guides. icalendar uses "
 "American English."
 msgstr ""
 
-#: 5c1febb0a3b242b2bbb048b6f82ff0da
+#: 54bec8c140f34bdb901e2feeb94b6064
 msgid ""
 "Because it's difficult to automate good American English grammar and "
 "syntax, it's not strictly enforced. It's understood that contributors "
@@ -2230,22 +2483,22 @@ msgid ""
 "are fluent in English to fix grammar and syntax. Please ask!"
 msgstr ""
 
-#: 563dda10cb37494abf4e38d0926d4c97
+#: 00b0f144e8814218855c916e58426114
 msgid ""
 "More corrections to spellings and Vale's configuration are welcome by "
 "submitting a pull request. This is an easy way to become a contributor to"
 " icalendar. See :ref:`vale-configuration` for details."
 msgstr ""
 
-#: 61bf93d476414a70a53982ca0be0ee16
+#: e67e8b90387546b99a2b9b60c8a7509f
 msgid "See how to use :ref:`Vale <make-vale>`."
 msgstr ""
 
-#: ae45ea6ee1ea48a294b1774b6060a3f4
+#: 383cacb7e0994b96877afa1a5e093500
 msgid "Contribute"
 msgstr ""
 
-#: 1039c71dba7d425ca07d21fe07dc112e
+#: 2867331347274e069f465e9cf6490651
 msgid ""
 "Until further notice, maintainers alone are unable to respond to the high"
 " volume of new pull requests. To help improve this situation, it's "
@@ -2253,11 +2506,11 @@ msgid ""
 "opening a new pull request."
 msgstr ""
 
-#: 97acefa0769a43a18f85abfa7f7c9519
+#: e65f679880e24fb0a7ce6ff74adebf6d
 msgid "This guide describes how to contribute to icalendar."
 msgstr ""
 
-#: aa487353ee0745938230a5fe6e42ed5e
+#: 8ad8d64b91b842ed94796f1edcfeb047
 msgid ""
 "A key purpose around icalendar is to foster a warm and welcoming space "
 "for people to learn, grow, and contribute. Contributors in the icalendar "
@@ -2265,7 +2518,7 @@ msgid ""
 "contribute again and improve."
 msgstr ""
 
-#: da00c3aba43f4f47af2fa6b906475277
+#: 0eb68531b3f44d9baf4827a91bec89a9
 msgid ""
 "People in the icalendar community strive to uphold the spirit of the "
 "Python Calendaring Ecosystem's `Code of Conduct <https://pycal.org/code-"
@@ -2273,153 +2526,157 @@ msgid ""
 " would enjoy being a part of the icalendar community."
 msgstr ""
 
-#: 13323c195a78423ea6f0b91d32e10818
+#: 62c80097382a4368823fcb61cf5f6119
 msgid "Examples of how to contribute"
 msgstr ""
 
-#: ffc05259550646dc95efa315550bdd2c
+#: 9e7df90070114c9fb81bd126bb94cf71
 msgid ""
 "There are many ways you can contribute to icalendar. If you have "
 "questions or want to get in touch before you begin, see the "
 ":ref:`Community <contribute-community>` section below."
 msgstr ""
 
-#: 3d0f7712d18b49ba8d8ae313aa19d8d0
+#: 8289438a805c49b48c4481f841a98302
 msgid "Code contributions"
 msgstr ""
 
-#: 73c2bb4d28404f4da825b41ce7fb6269
+#: 14573f0d84754f43b3d4ebbc56a6018d
 msgid ""
 "Report security issues per the `Security Policy "
 "<https://github.com/PyCalendar/icalendar/blob/main/SECURITY.md>`_."
 msgstr ""
 
-#: 34db815e94244051bbf9581ed5f5763c
+#: d442698e081e47d5865cd05d03e1ccf5
 msgid ""
 "Report all other issues in the `issue tracker "
 "<https://github.com/PyCalendar/icalendar/issues>`_."
 msgstr ""
 
-#: fa76c672157046a9a7390085f4bf3696
+#: 4e2ef85c68c44a6d95cbd5afc567d465
 msgid "Submit pull requests from your fork of the icalendar repository."
 msgstr ""
 
-#: a3900d09d42d437d8bd9b14e0ab05b1a
+#: d697ab9282674131ad123458eef2ba32
 msgid "Triage and review"
 msgstr ""
 
-#: f85498e527e745d5925a7208675d8630
+#: 8e0630df3d1a4aaf882a04fd1fdcb574
 msgid "Comment on and resolve issues."
 msgstr ""
 
-#: 84f0a60486ad4e5cba771682ab8da89f
+#: d4931dd904424f6c87a6b4b0bb73200d
 msgid ""
 "Triage open issues and `pull requests "
 "<https://github.com/PyCalendar/icalendar/pulls>`_."
 msgstr ""
 
-#: 669e6feb1d794133a74c239b72459a5e
+#: 4efd04e715894338838865eb3c401b05
 msgid ":ref:`Give a peer review <peer-reviews>`."
 msgstr ""
 
-#: 5a185de7778946119fc1b58cb509939f
+#: 0051cba93b084c9c94aefb5587f8395e
 msgid "Reproduce an issue and add a comment with your findings."
 msgstr ""
 
-#: fe6be6a5bf4c4aecb69512262759fe23
+#: fd37cd05f2444bd88f0976cd18998f12
 msgid ""
 "Write guides, tutorials, or usage examples to expand the "
 ":doc:`documentation/index`."
 msgstr ""
 
-#: 1e325535d9d34abba193475e4d13cb38
+#: 3d918634a8fb4ee7ba35e989467a5143
 msgid "Fix typos, improve clarity, or suggest improvements to the documentation."
 msgstr ""
 
-#: 4d553560834243bfa63e1baee12c57ae
+#: f131ea75dbfc43f6a4757809e165c5d7
+msgid "Write a :ref:`development-translation` of icalendar's documentation."
+msgstr ""
+
+#: ff49d655b6d54f6a82bad277539c836d
 msgid "Community"
 msgstr ""
 
-#: 23103b9c8b4b4739b01b90c4f46705c6
+#: 60157cd6b7f04c5aa1e2c9a994259adf
 msgid ""
 "Join the `Python Calendaring Ecosystem (PyCal) space "
-"<https://matrix.to/#/%23pycal:chat.pycal.org>`_ via `Matrix "
+"<https://matrix.to/#/#pycal:chat.pycal.org>`_ via `Matrix "
 "<https://matrix.org/>`_ to access all community channels."
 msgstr ""
 
-#: a9fa8a034fe842cf883ccb9db4ca221c
+#: 212d84cf56784fa2a4c05db303d49f07
 msgid ""
 "Create or comment on a topic in `Discussions "
 "<https://github.com/PyCalendar/icalendar/discussions>`_."
 msgstr ""
 
-#: 7b4e2c3d33444b329aee794b6bc9787d
+#: e5fd6ea4a8da4a8c9addcce4d9ed0980
 msgid "Write a blog post about icalendar."
 msgstr ""
 
-#: 80a8241bad5940b2a7c5bd07c9519a6f
+#: 49a645e77b5941db9ab1cee7908061b3
 msgid "Star or watch us on `GitHub <https://github.com/PyCalendar/icalendar>`_."
 msgstr ""
 
-#: 91a6567188fe49c7882399b49f0b1c0a
+#: 975b81d2c843480090262eb25695703e
 msgid "Follow us on `Mastodon <https://fosstodon.org/@pycal>`_."
 msgstr ""
 
-#: f397dfd66da94534b3eb7aa52750f48c
+#: f42a31a5398f44cebb840f728e7dbab9
 msgid "Follow us on `LinkedIn <https://www.linkedin.com/company/pycal/>`_."
 msgstr ""
 
-#: e1a3a59da34e4f3ea5dbca8105cd8eee
+#: f1caced01ba44a99a569c1e6763e347a
 msgid ""
 "Share announcements on social media from :doc:`core contributors "
 "<credits>` to icalendar."
 msgstr ""
 
-#: 3ed84c0621c445b186fdc0b66ba91caa
+#: 192e94cdd9734af5987e4d385183206e
 msgid "Financial support"
 msgstr ""
 
-#: f0d4130e15044b8fba9fc2cb0d71d6d8
+#: 876e46992ef74cc280016867489785b5
 msgid ""
 "Sponsor development of icalendar through `Open Collective "
 "<https://opencollective.com/python-icalendar>`_."
 msgstr ""
 
-#: d6ab92dc788746e69347a5ffa3fbc9dc
+#: da5077e92b48439f92ea15d48e898a23
 msgid "First-time contributors"
 msgstr ""
 
-#: 19432227688b4d07802c3c256877db23
+#: f6ca1e7ad8a944b2801e5970f9e4cb38
 msgid "Contributions to icalendar from people new to icalendar are welcome."
 msgstr ""
 
-#: 5c64340c7aa54f30bf879c8f88def196
+#: 39a8b2eef9c244579c452f972ed81677
 msgid ""
 "Like most free and open source software, icalendar promotes the \"free\" "
 "part, meaning freedom or liberty."
 msgstr ""
 
-#: 10f932ae80a94b659168ab5930e2efc7
+#: 29da3e34a5eb4052ba41dbec1fd9e0d6
 msgid "You're free to start work on issues without asking."
 msgstr ""
 
-#: a479a6b9164d43af8e31f08bb33afe27
+#: 56f337e5fb7c478384e94c3cb4e9d8c1
 msgid ""
 "You're free to ask questions to clarify the scope of work before you "
 "start."
 msgstr ""
 
-#: 6c3d631375744d439959f362ddf886af
+#: 61a37d81b70f407394dd371978c6cacc
 msgid "We don't assign issues."
 msgstr ""
 
-#: faf1ad3f28dd497688545fda6a6f5e23
+#: 3d8f1deed5ba45a3ba5cb41448729bc4
 msgid ""
 "Free other contributors from duplicating your effort by opening a pull "
 "request as soon as you can."
 msgstr ""
 
-#: 9530125ac0f44871b720d91980b0da0c
+#: 336cf289675d42f1ac4b1335439fbe0a
 msgid ""
 "For people participating in programs to encourage first-time "
 "contributions, `Good First Issue "
@@ -2431,173 +2688,32 @@ msgid ""
 "request that you would like recognition for your contribution."
 msgstr ""
 
-#: 78c53d25fbb64b44b857f2c4425788d6
+#: ac2c8645e21445ea92465c9b1af71ffb
 msgid "Find open issues."
 msgstr ""
 
-#: eee619b589d44f608d9020873b5e3366
+#: 74034814326744fa9cd424de7e157219
 msgid "Artificial intelligence policy"
 msgstr ""
 
-#: 5574fd8d4ba84ffa9e0c97adb3a9854d
+#: 1e58bcad9b2f46218db34b7ce3f12684
 msgid ""
-"We want to protect the joy, goodwill, and volunteer time of the "
-"maintainers and contributors of icalendar. Pull request reviewers want to"
-" train people, not AI. As such, we take a strong stance against "
-"artificial intelligence (AI) abuse."
+"Contributors to icalendar must follow its `AI policy <https://pycal.org"
+"/ai-policy/>`__."
 msgstr ""
 
-#: 9de28c769c5a4de2b9d715bea96984cd
-msgid ""
-"Contributors to icalendar must follow icalendar's AI policy as described "
-"in this section."
-msgstr ""
-
-#: 1eb5a37961c644539379c76e10f40adf
-msgid "Responsible AI use"
-msgstr ""
-
-#: 5e266c07448140fe91c60eb3ef6b0829
-msgid ""
-"You may responsibly use AI as a tool to draft a pull request. That means "
-"you must comply with :ref:`pull-request-requirements` and follow the "
-"Python Calendaring Ecosystem's `Code of Conduct <https://pycal.org/code-"
-"of-conduct/>`_."
-msgstr ""
-
-#: 1a166eab63c041cdaaa02fe6f86335ec
-msgid "If you use AI in your work:"
-msgstr ""
-
-#: 487998d5ea934ec790a1cb9e18eb92ba
-msgid ""
-"Before you begin work, you must open an issue per :ref:`issue-"
-"requirements`."
-msgstr ""
-
-#: 7959b6516e4247199ed4a7602670bef1
-msgid ""
-"In your git commit messages, you must specify both (1) which AI model and"
-" version you used, and (2) how you used it, by either including the "
-"prompts and interactions you used or summarizing them. See the example "
-"commit message below."
-msgstr ""
-
-#: 5e91365877bd495fbaa6d54ffd140fd4
-msgid ""
-"You can automate this by using the :program:`ai-prompt-auto-commit` prek "
-"hook. See :ref:`AI prompt automation <prek-ai-prompts>` for setup "
-"instructions."
-msgstr ""
-
-#: 4fda34cf36f84dbaad333fa938f8bdb2
-msgid ""
-"You must disclose that you used AI in your change log entry. This may be "
-"a brief disclosure, not as detailed as the git commit messages."
-msgstr ""
-
-#: 80a128428c2b420c94b85534c98b6142
-msgid ""
-"You must take responsibility for the output, including reviewing and "
-"validating the output for accuracy and ensuring it resolves an issue."
-msgstr ""
-
-#: 0744f791bd194bce837776464b4d642d
-msgid ""
-"You must check the AI's terms of use, and ensure that outputs are not "
-"reconstructed from copyrighted sources."
-msgstr ""
-
-#: 779d368fd32e4615b6beb8d455e76a8a
-msgid ""
-"You are expected to understand and be able to explain design and code "
-"decisions."
-msgstr ""
-
-#: 2e21eacc631949a5960da3283a2416e0
-msgid "You shall be held accountable for your AI-generated content."
-msgstr ""
-
-#: ad0cbbe788484ce4a9eca51f8857b166
-msgid "AI abuse"
-msgstr ""
-
-#: 855511c4bf704b64affd11250fd87405
-msgid ""
-"You may not abuse AI to generate a pull request, issue, or comment that "
-"is disruptive to the icalendar community or does not adhere to :ref"
-":`responsible-ai-use` described in the previous subsection. Examples of "
-"such abuse and irresponsible use include the following actions."
-msgstr ""
-
-#: 4976bbb008a74254a352159fdba08d20
-msgid "You claim no responsibility for the output of AI generated content."
-msgstr ""
-
-#: 5f948d9665b64b3cadf5ab4167495e2c
-msgid ""
-"Your pull request demonstrates no understanding or thought whatsoever to "
-"solve an issue."
-msgstr ""
-
-#: 5d0bf200424c4211b4baa241922f019d
-msgid ""
-"Your pull request plagiarizes copyrighted or other material to which you "
-"have no legal claim."
-msgstr ""
-
-#: 8498cb0245614076ab90d0eac2ab200d
-msgid "You ignore or don't respond to feedback."
-msgstr ""
-
-#: e11577f5cba943219187eadf073391b7
-msgid "The GitHub account is itself an AI agent."
-msgstr ""
-
-#: 14e28490b0d3442f94787a228c6357b4
-msgid ""
-"Never copy-paste AI generated content verbatim. It's verbose, unhelpful, "
-"and wastes the readers' time."
-msgstr ""
-
-#: f3a3501a76334377b768bb4d4cca1d02
-msgid ""
-"You cite anything that is recorded or duplicates features in the GitHub "
-"user interface, including test results and counts in CI checks, code "
-"changes that can be seen in the diff viewer, and commit messages."
-msgstr ""
-
-#: 866977645f924e81ad6eeca922a17467
-msgid "Report suspected violations"
-msgstr ""
-
-#: a376f53d7f7a4873a9f75333f2c9a1e0
-msgid ""
-"To report a suspected violation of this AI policy, see the `Reporting an "
-"issue <https://pycal.org/code-of-conduct/#reporting-an-issue>`_ section "
-"in the Python Calendaring Ecosystem's Code of Conduct. The maintainers "
-"will investigate and collect information from various sources, including "
-"but not limited to the use of automated GitHub workflows to identify "
-"suspected AI use. The maintainers may close pull requests without "
-"providing feedback that they deem to be spam, AI slop, abuse, or that do "
-"not comply with :ref:`pull request requirements <pull-request-"
-"requirements>`. The maintainers may also take further action, including "
-"suspend, ban, or report GitHub users, as described in Python Calendaring "
-"Ecosystem's `Code of Conduct <https://pycal.org/code-of-conduct/>`_."
-msgstr ""
-
-#: fc3e0984dfb94ba3b0eae23e190db7fb
+#: f1e1c10493e448a29eeb7b56e291bba1
 msgid "Peer reviews"
 msgstr ""
 
-#: 1a98c7ab9f7c49ada4880cd38041c4fa
+#: a0c8053d047342999571e58ffe9342a3
 msgid ""
 "Until further notice, maintainers alone are unable to respond to the high"
 " volume of new pull requests. Read this section for information about how"
 " you can help improve the situation."
 msgstr ""
 
-#: 182a4877e6e2459abbfb7d3426f1b295
+#: 143e537b5d7c455a95c7a25c10714f43
 msgid ""
 "A peer review is when you look at an open pull request of another "
 "contributor, and make comments and suggestions to improve its quality. "
@@ -2608,44 +2724,44 @@ msgid ""
 "conducting final code and documentation reviews."
 msgstr ""
 
-#: 87044a6e81744430ace1acf8fda0df6a
+#: 83840ab02d424afc9f189a8e9392264f
 msgid "You can give a peer review to a colleague or request one from a colleague."
 msgstr ""
 
-#: 7036ebc52e17412e934aee30bec54467
+#: b698422e34764754bc06e2b0947dd1ee
 msgid "To request a peer review, you can either:"
 msgstr ""
 
-#: 2419b36405eb47509a79af28ee2b565b
+#: 90c0044addb343de8db5a8094a1e7745
 msgid ""
 "Mention your colleague in a comment by typing the ``@`` symbol followed "
 "by their username ``@github-username``."
 msgstr ""
 
-#: 4a5a1674831b43048235fde5737bd658
+#: f6b54f890989457e8f2dd892104c9f4c
 msgid ""
 "From the pull request's :guilabel:`Reviewers` panel click on the gear "
 "icon, and start typing a username and select them from the list. Users "
 "who aren't a member of the PyCalendar organization won't appear."
 msgstr ""
 
-#: e79b3116f6ce45b48c63a8e1b9ab1cdf
+#: 7936e962021b43019576eb1b97e11832
 msgid "Good peer review"
 msgstr ""
 
-#: d1a5d33fa95944dc8bef8de96f77af0c
+#: b4c70dc4b0b34d909f2d58510a97f67e
 msgid "A good peer review includes the following steps."
 msgstr ""
 
-#: 64dc60fc9f3847b39a3a071760b361be
+#: 0fecef51a6614919ae1049e859a42db0
 msgid "Find an open pull request that interests you, and open it."
 msgstr ""
 
-#: 29a071fd29aa43df877793af27d3f98e
+#: 1c86872cd5794c12b577a5ac0f575b91
 msgid "Click its :guilabel:`Files changed` tab."
 msgstr ""
 
-#: e90bd529b47c44ff99801db9afc737e7
+#: 2297ce9bf84c47838e7da37f87c1dfc0
 msgid ""
 "Add questions, comments, or suggestions. You can also provide code to "
 "replace their change. See the GitHub documentation `Starting a review "
@@ -2653,64 +2769,65 @@ msgid ""
 "/reviewing-proposed-changes-in-a-pull-request#starting-a-review>`_."
 msgstr ""
 
-#: c946cb68363741f8beab05a2f21b7fc6
+#: a217b713eb484e6fb6debefdb45fa129
 msgid "Ensure that the change log entry complies with :ref:`change-log`."
 msgstr ""
 
-#: e93fbc954f0b46eb8d369e744f259424
+#: 49a1f3cb83874037b1ff21c1b808111a
 msgid ""
 "Ensure that the documentation renders correctly—including the change log,"
 " docstrings, and narrative documentation—according to :ref:`pull-request-"
 "previews`."
 msgstr ""
 
-#: 328c63a1a72645348e31703d070b4c06
+#: b1e4a4037e5244f38aaa1c6cdfabecbf
 msgid ""
-"If you use AI, follow our :ref:`artificial-intelligence-policy`. "
-"Thoughtful suggestions are especially helpful."
+"If you use AI, follow icalendar's `AI policy <https://pycal.org/ai-"
+"policy/>`__. Thoughtful suggestions are especially helpful."
 msgstr ""
 
-#: 2f62efec6d63443e91571d1fc87d229c
+#: 9c05bc91cbd7420499417cf236ebdd74
 msgid ""
 "Some IDEs have pull request interfaces that replicate the features of "
 "GitHub's web interface."
 msgstr ""
 
-#: 243dd83acbd44486bdf7710c1d785a47
+#: 08d5dacc97944923ad9354360806f252
 msgid "Poor peer review"
 msgstr ""
 
-#: ff27b96e2c7d414d9a289175123e76e7
+#: 95b005a177fa4e7b82605134946de521
 msgid ""
 "A poor peer review is unwanted and unnecessary. Examples of poor peer "
 "reviews include the following."
 msgstr ""
 
-#: 4842e8ecefd443dd91a29d4c44da2698
+#: 9864007519904a67a932ea5abb7c6eaa
 msgid ""
 "Creating a single comment in the pull request's :guilabel:`Conversation` "
 "tab."
 msgstr ""
 
-#: 550b7c81adcc41bf835f91cc5fe4dadb
+#: 6b43fbc56d6d4031a5d0bc6811ed7d67
 msgid ""
 "Copy paste AI-generated content without you reviewing and editing it. See"
-" :ref:`responsible-ai-use`."
+" `What you may not use GenAI for <https://pycal.org/ai-policy/#not-"
+"allowed>`__."
 msgstr ""
 
-#: 44239dd456844650836b88d74c75e6b3
+#: 1d665a250ca14e43b5b4a9e15613e827
 msgid "Restating the obvious."
 msgstr ""
 
-#: 8fe19220397a4cbea938fc879efc0f7a
+#: 95659468f83c41a2b0831cf4a8b86ae4
 msgid "Issue requirements"
 msgstr ""
 
-#: adc9c460cd344e0496f1827fcacd6d7a
+#: 0dfd473cc4f24db685f9172fab30b2aa
 msgid "An issue should precede a pull request."
 msgstr ""
 
-#: fc8c341bca0e4bc7b709bad417716232
+#: 89d96563f40a47d69c928a2affce1c30
 msgid ""
 "When `creating a new issue "
 "<https://github.com/PyCalendar/icalendar/issues/new/choose>`_, you'll be "
@@ -2718,65 +2835,65 @@ msgid ""
 "as practical."
 msgstr ""
 
-#: 6b0572bf7e964007b652657368c44680
+#: 8e8bcbd463ce4fd59dbc1e1f8f350e52
 msgid ""
 "It might be helpful to include an iCalendar file to help reproduce your "
 "issue and to use in a test to ensure a bug fix actually resolves your "
 "issue. To remove private information from an iCalendar file, use :program"
 ":`icalendar-anonymizer`, either through its `website <https://icalendar-"
 "anonymizer.com/>`_ or install it locally. See icalendar-anonymizer's "
-"`Installation <https://docs.icalendar-"
-"anonymizer.com/latest/installation.html>`_ and documentation for details."
+"`Installation <https://docs.icalendar-anonymizer.com/latest/how-"
+"to/install.html>`_ and documentation for details."
 msgstr ""
 
-#: 99128df813194d71a2ddd55c9c155deb
+#: 84a4174010f0420eb9a5006bc61fd3ff
 msgid ""
 "Anyone may comment on an issue. Discussion of the issue helps "
 "collaborators understand its importance and how to resolve it."
 msgstr ""
 
-#: 8d45cf3c36704566b7583453c27a0b68
+#: feb9892597c3440993d07695e46f40ac
 msgid "Pull request requirements"
 msgstr ""
 
-#: dea6920dbfe9455ab40aae238cc9008d
+#: a50c9d26ad4d4adaa1856e64fbdf8267
 msgid ""
 "When submitting your pull request, complete the description template on "
 "GitHub, and ensure you have met the following requirements."
 msgstr ""
 
-#: e2c5f4c401d848b6bdab234578b7798e
+#: f919c605b4e4457382ec4caffb69b405
 msgid "In your pull request description, link to relevant issues."
 msgstr ""
 
-#: fba19e907c594e00b139791bb77c6235
+#: 8db3a7e937774448ac2324e3611b65f7
 msgid ""
 "Add a change log entry as described in :ref:`change-log`. This is "
 "required and enforced by GitHub checks."
 msgstr ""
 
-#: 1b9be08ac036411d915792c53f56c7b0
+#: fb5f3b09306b4e26ab19a3bcb517ded1
 msgid "Add a test which proves your fix and passes."
 msgstr ""
 
-#: 5956990a35d445fba122ad5b48409b93
+#: badf2e63a8774d73ba6a2dfca8d1e127
 msgid ""
 "Run all tests to ensure your changes don't break any existing "
 "functionality."
 msgstr ""
 
-#: 2378292ae7264a71a6bacc8faba7ba74
+#: 16df34b474ef45d68f647b0f2a2340e7
 msgid ""
 ":doc:`Add or edit documentation <documentation/index>`, both as "
 "docstrings to be rendered in the :doc:`API reference documentation "
 "<../reference/api/icalendar>` and narrative documentation, as necessary."
 msgstr ""
 
-#: acfa2f943e7940cc97f4178f29e0e1ef
+#: fb3957eb107b4adba94fbae70c22bea6
 msgid "Request a :ref:`peer review <peer-reviews>`."
 msgstr ""
 
-#: 80c6e47fadb6463cafbb862185556635
+#: c189257789754eaf9482c3c9f0400f18
 msgid ""
 "The maintainers may close pull requests without providing feedback that "
 "they deem to be spam, AI slop, abuse, or that do not comply with pull "
@@ -2786,34 +2903,34 @@ msgid ""
 "conduct/>`_."
 msgstr ""
 
-#: 3aee5ac4dc0f48dfbc6038050c943586
+#: aebfdefa33e84660af0a1ce12c72777d
 msgid "Change log requirements"
 msgstr ""
 
-#: d9ea5b4a3e334342bfdc5249d91abe20
+#: 9765a5e27fd74da6a32a80d7da0c2e23
 msgid ""
 "This section describes how to write a change log entry that satisfies the"
 " requirements of its :ref:`file name <change-log-file-name>` according to"
 " :ref:`types <change-log-types>` and which :ref:`summarizes changes "
 "<write-a-good-change-log-entry-label>` in your contribution, including "
-"compliance with icalendar's :ref:`responsible-ai-use` policy."
+"compliance with icalendar's `AI policy <https://pycal.org/ai-policy/>`__."
 msgstr ""
 
-#: 22658b9687a54c36b77f9432a2b5dae0
+#: d387f437173f4adb904bbb3cc2e9be97
 msgid "Change log entry file name"
 msgstr ""
 
-#: d634d3dcf78a4fc99a6c25f7993d24b9
+#: 5558d5612d614154b67e9f3d23580fd6
 msgid ""
 "To create a change log entry or news item, create a file in the "
 ":file:`news` directory, located in the root of the package."
 msgstr ""
 
-#: 5b41f74aff5f4ec79ad8b8c2ad7cfff3
+#: 983c17fba0d3456ab77d862624eb5ae7
 msgid "Never edit a change log entry that you didn't create."
 msgstr ""
 
-#: 6923b92a625b47dcb676a4766e3680b5
+#: 0e0374d3f3e141249c791796b203837e
 msgid ""
 "The change log entry's format must be ``#.type``, where ``#`` is the "
 "referenced GitHub issue or pull request number, ``.`` is the literal "
@@ -2821,7 +2938,7 @@ msgid ""
 "described in the next section, :ref:`change-log-types`"
 msgstr ""
 
-#: aa6e38b3d60442fc9ab56fa6971a829a
+#: d8836e09820a4e988a3e7219ecb9852b
 msgid ""
 "To avoid a filename conflict with an existing file or another pull "
 "request for the same issue number, append a period (``.``) and an integer"
@@ -2829,7 +2946,7 @@ msgid ""
 "unique."
 msgstr ""
 
-#: 1b3356c3bcdb49d9adf463d01c0fc383
+#: 64971e7adb504746877e995ba49d4199
 msgid ""
 "For orphan change log entries—that is, those that don't need to be linked"
 " to any issue ID or other identifier—start the file name with ``+``. The "
@@ -2837,7 +2954,7 @@ msgid ""
 "category corresponding to the file extension."
 msgstr ""
 
-#: e9f91df90e654e888343ced8ddefabca
+#: b85432b601104663bcb3cde602e12f31
 msgid ""
 "icalendar uses `towncrier <https://pypi.org/project/towncrier/>`_ to "
 "automatically update the :doc:`../reference/changelog` from entries "
@@ -2846,11 +2963,11 @@ msgid ""
 " according to their filename issue numbers and types for each release."
 msgstr ""
 
-#: 2259fb9102d6460ea1762b7384781ce8
+#: 190ab3e6e3ee40c6afa83cdc85b709ea
 msgid "All types except ``chore`` will be published."
 msgstr ""
 
-#: f1be2a52d4764a87b342f54ddceed2f0
+#: d665bb09beb14bb58033695ed214c836
 msgid ""
 "Changes in the ``breaking`` type will be released in the next major "
 "version. Changes in the ``feature`` type will be released in the next "
@@ -2858,123 +2975,123 @@ msgid ""
 "the next version."
 msgstr ""
 
-#: 358f6a30b9ad4e369fbaf289e62c30da
+#: c43ae9b77a9e4973ba3c4866aa627637
 msgid "Change log types"
 msgstr ""
 
-#: 3758aa04daa24b3d856e12060bffbe39
+#: 7535aa2ae173442e841dc1145a436d30
 msgid "``breaking``"
 msgstr ""
 
-#: 84d7771a3a8f4ea8844742cd9451ab4f
+#: e8f3bee9d4d7403cb9651ec3856a1ba7
 msgid ""
 "For changes that break the existing API. These also require an entry in "
 "the :doc:`../how-to/upgrade`, and might require the creation of a new "
 "section heading for the next major version number release."
 msgstr ""
 
-#: dcb5ad25e89b46cda0a4c304655a668b
+#: e0ea2aa2bc7742d2b66d1ef805ccec67
 msgid "``removal``"
 msgstr ""
 
-#: 138a5905495b4365b3e51b2c62bc0eca
+#: 00ebd88041604d62be44b76f559ca11c
 msgid "For removals and deprecations."
 msgstr ""
 
-#: 0497e5f9be564829899f6057b0b412ce
+#: cfb58725f7134105b9ba0d2624cb4ba4
 msgid "``feature``"
 msgstr ""
 
-#: 9791411a83844f7c8abf8b41bbfd9911
+#: 7411f99b474e4fddbf4443eefbefb866
 msgid "For new functionality."
 msgstr ""
 
-#: 06e546dc272d4db4b696a93ff4542ed0
+#: 02a30b8e4eb34f848c64d78983af886d
 msgid "``bugfix``"
 msgstr ""
 
-#: 31c918572f2d482a82f35b733e76d66d
+#: d6a9f8d56b9046c686ff1004dadacb88
 msgid "For bug fixes and error corrections."
 msgstr ""
 
-#: cac7c4b7b09e4663881f72b7f5db1dd7
+#: 4b5fc23614cb4f3e8bf08e0cbe2c7c1b
 msgid "``security``"
 msgstr ""
 
-#: b803cf098bda499caa8e178f5458cfaa
+#: 30550c50f7b4494a8e1464ccaa6d1ad2
 msgid ""
 "For security fixes. These must go through the `security report protocol "
 "<https://github.com/PyCalendar/icalendar/blob/main/SECURITY.md>`_."
 msgstr ""
 
-#: 4fa4073121ea4913869c53539d08a393
+#: 06761f65ade8416d891b548f1c91eb42
 msgid "``documentation``"
 msgstr ""
 
-#: b1e951a5a76e4004acbe49a2d2a249e1
+#: 75c09d495b034f74ae94607753d2fd71
 msgid ""
 "For changes to the documentation, docstrings, spelling dictionary, or any"
 " other documentation matter."
 msgstr ""
 
-#: 7fb5d39cb5a4432491b0787a0c55aeac
+#: 57fe361f2c2c433ab706dfadf0633da7
 msgid "``deps``"
 msgstr ""
 
-#: ed6a92ef32554ac79a27200f20890be3
+#: b93af021f1a84d8ab209523b761faea9
 msgid "For changes to project dependencies."
 msgstr ""
 
-#: b8cb8ab4a0ff462185f7fab052938847
+#: eeba04d143b144f4989449b424f85c77
 msgid "``internal``"
 msgstr ""
 
-#: 8c9767d92c6740209be23b865cea39e7
+#: 451ad5cd0b774c448e2efac6ad1bc823
 msgid "For internal changes, such as issue templates."
 msgstr ""
 
-#: fd6db88a9f0f407d952344135b1a15a4
+#: 775c6b86db64492580172c94be4cf3e2
 msgid "``chore``"
 msgstr ""
 
-#: 8af311aca6124f339dcd94469e62c57c
+#: 5198f3d64ef2486987be5a3c85f5bdc7
 msgid ""
 "For routine tasks that shouldn't be published, but will satisfy the "
 "checker for the presence of a change log entry."
 msgstr ""
 
-#: 820260aff1df4178b8e8bc1dd478f7ac
+#: 5d40ceb0bef94c10b039717dddffba1a
 msgid "Write a good change log entry"
 msgstr ""
 
-#: 5058217ded1d4105bdfb2c04e01ce0d6
+#: aa94051083434adc86cf436ed7a4fc25
 msgid "These change log entries become narrative documentation."
 msgstr ""
 
-#: 485b8bb53be14629814051a4cf80c22b
+#: 8d9611feb27e442b9e2d21d5d485a467
 msgid ""
 "The content of this file must be on a single line and include the "
 "following."
 msgstr ""
 
-#: c49c40ff71684506ae2ef9a2333a8e58
+#: 7b3d636da895418d9dfd4a0e9d6e204c
 msgid "A *brief* message that summarizes the changes in your contribution."
 msgstr ""
 
-#: 67a8a29b47a441fba0b603f44aecf296
+#: 72b00f70c494479a8bc51f490dcf92c1
 msgid ""
 "Use :ref:`reStructuredText markup cross-references <markup-examples>` to "
 "link to relevant RFCs, API usage and Python objects, and other "
 "documentation references."
 msgstr ""
 
-#: 9f7ee47f2f1b499b9e9683435e6fa401
+#: e58c0a10f15043d5ad4564606f5fb75b
 msgid ""
-"A *brief* disclosure of AI use, per icalendar's :ref:`responsible-ai-use`"
-" policy, if applicable."
+"A *brief* disclosure of AI use, per icalendar's `AI Policy, Disclosure "
+"<https://pycal.org/ai-policy/#disclosure>`__, if applicable."
 msgstr ""
 
-#: b8a6cc81f5df47cf91d7236e4fd197a4
+#: d09423b3b519400ebfe328781b8d9557
 msgid ""
 "An attribution to yourself, in the format of ``:user:`github_username```,"
 " at the end of the entry. This will render as a link to your GitHub "
@@ -2982,194 +3099,197 @@ msgid ""
 "profile page."
 msgstr ""
 
-#: 79644782eb604d1abfd87b8a975947be
+#: b018b2a00f5d4ccba5ca9ac31250c5e3
 msgid "Write a good change log entry with the following guidance."
 msgstr ""
 
-#: 8cac77acd7b44e1381288b26ae924cd6
+#: 40da9c82c4a54d218d9835567300637d
 msgid "Follow the :doc:`documentation/style-guide`."
 msgstr ""
 
-#: e2044f812a31442fb2cf8b7fb6a1b4b5
+#: 3f4deba950c94bf1b0a942059e4d52a6
 msgid ""
 "Use a narrative format, in the past tense, proper English spelling and "
 "grammar, and inline markup as needed."
 msgstr ""
 
-#: a5f5f1384f0b4414a1678eb4f29b4c67
+#: 1077399825eb45ffb46ef00d16b81833
 msgid "Write your change log entry for its appropriate audience."
 msgstr ""
 
-#: e6c21a49d2fa47f1b99c65db6c767cd6
+#: d417e6786f9e43e5b508791287bae293
 msgid "Most entries should address *users* of the software."
 msgstr ""
 
-#: 041499a1e05642f98c9e0923a5a89011
+#: 78dee86846f8440ca550284b1424b54f
 msgid "An entry for a change to a public API should address *developers*."
 msgstr ""
 
-#: b20f2c549c08406d8b2adb54f4b7987d
+#: efb01dd69e2d4414b6a4bf57747c438e
 msgid ""
 "If you fix a bug, write what was broken and is now fixed. You should not "
 "write *how* you fixed it."
 msgstr ""
 
-#: 23dea8a7cc7a4eef9b44e6e3f67aec13
+#: 1bc1729a3f4e4a48b14df1e8c6fd0d76
 msgid ""
 "If you add or change a feature or public API, write a summary of previous"
 " behavior, what it does now, and how to use it."
 msgstr ""
 
-#: f75891ad3bfd4f308fe02e9ce309c9c4
+#: 97c8727407fa4586ba760c287de7d94a
 msgid ""
 "After opening a pull request and the CI check "
 ":guilabel:`docs/readthedocs.org:icalendar` succeeds, inspect the rendered"
 " change log for accuracy and functional links."
 msgstr ""
 
-#: 5fbd64d4af734a8586b003b1b3389329
+#: 538bd2e4cf9c4aaa89a11dc1cc1fde3d
 msgid ""
 "Click the link :guilabel:`docs/readthedocs.org:icalendar` in the list of "
 "CI checks."
 msgstr ""
 
-#: 641ba41e4049423eb55d775579dde616 e9d371da3b9641218c321e607f886d8b
+#: 6ae587c707a94292836eb9e1852e9fb8
 msgid "Navigate to :menuselection:`Reference guides --> Change log`."
 msgstr ""
 
-#: 7af2484072d341b8ad8f909c99a1fd5a
+#: d471a4bb73dd489e92050032dfa62915
 msgid ""
 "Look for your rendered change log entry and inspect it. Read the Docs' "
 "`visual diff <https://docs.readthedocs.com/platform/stable/visual-"
 "diff.html>`_ feature might help find what you've changed."
 msgstr ""
 
-#: 7f458c54195048418fb26a9f19070474
+#: 03a5fb30ed244f36b275eb0511eeb643
 msgid ""
 "The following text is an example of a good change log entry, placed "
 "inside :file:`/news/1360.feature`."
 msgstr ""
 
-#: 6a2e3272654e40e4a74369faf41e584d
+#: b2c15518b2464886a6d8f1ff7139b1f3
 msgid "The following would be a poor change log entry."
 msgstr ""
 
-#: 695f4518379e4979af8f78d83da66d50
+#: 512b89f409e044f099aa1d9223c2154d
 msgid "Check change log"
 msgstr ""
 
-#: 6536f9ab948a4e0690723c08b7406128
+#: f66d2e35368b41c5bb13adc8ff20b6f3
 msgid "Once you're in the pull request preview:"
 msgstr ""
 
-#: d4fbb8aed6f14908b833d8a07b478791
+#: 64f72df2310f43df8c9ee85abdeb9bc1
 msgid ""
 "Search for your username for the rendered change log entry, and inspect "
 "it for accuracy and functional links."
 msgstr ""
 
-#: bf563aa6a39842bf90f25b1ccf2d50da
+#: 79d33a43f5174f32bbb17247087c4bfe
 msgid ""
 "Read the Docs' `visual diff <https://docs.readthedocs.com/platform/stable"
 "/visual-diff.html>`_ feature might help find what you've changed."
 msgstr ""
 
-#: 10feedd9f2504fe284f61f63e4fb7028
+#: 9ea6507ecb184ebebd7a18ebb18b85df
 msgid "Set up for development"
 msgstr ""
 
-#: c45f518595574ecdb358bce2fa3727d4
+#: 66bbe0dd150a4593982638db3cfc9da5
 msgid ""
 "If you would like to set up icalendar to contribute changes, see "
 ":doc:`development`."
 msgstr ""
 
-#: ec6025e19bc04f23ace6b1cf5b432402
+#: f5054f65bd4b448982948b02d53426f5
 msgid "Join the icalendar team"
 msgstr ""
 
-#: c3ff4b6c888f4074a00f51726f267536
+#: ea91454d2cc44456b6962ec15af365b6
 msgid "This guide describes how to join the icalendar team."
 msgstr ""
 
-#: ec87783eb15144df9bce963804154fb1
+#: 1ab9179240544e24abf0ed814f101f14
 msgid "Purpose"
 msgstr ""
 
-#: 3e36aa010caa48419ed21a1ba1abce47
+#: 4f329a6be6fd4261bbe08d187a9876be
 msgid ""
 "The icalendar team reviews pull requests and issues for quality, makes "
 "releases to PyPI, and protects and promotes the icalendar community. To "
 "familiarize yourself with the icalendar community, read :doc:`index`."
 msgstr ""
 
-#: c2b8374c4cf44abbb0c264eb66bcfced
+#: 4d72a618be0646db8ff57a06eabba37d
 msgid ""
 "To encourage collaboration and community, the icalendar team is actively "
 "seeking contributors who are interested in helping to review and triage "
 "issues and pull requests."
 msgstr ""
 
-#: 923a0b67aea94988bd6ee3c6fa344678
+#: 52ae964175da4186a7f18828c3836a0f
 msgid "Good candidates for the team demonstrate the following qualifications:"
 msgstr ""
 
-#: b97ff944221f402488f08bd661f34ffc
+#: 42dee18644ec4ba39b7a322656245f6f
 msgid "Be friendly, humane, and value diversity and inclusion."
 msgstr ""
 
-#: 4b77786b876b45c2a975243b71c7e190
+#: a11e7ba658c04a0bac984d42c149d875
 msgid "Frequently engage with other contributors."
 msgstr ""
 
-#: bb85d1b36458480094395798d1bf8745
+#: adcc092a694d455898af94014528020e
 msgid "Frequently triage and review pull requests and issues."
 msgstr ""
 
-#: d7d287b091324475bdb85758160133b9
+#: dcbc3dcef85048d0a776ddef8d558d92
 msgid "Members"
 msgstr ""
 
-#: 3eed9db85ed24d23b9db3d3297c4ce78
+#: c1aa9d7757f645fcab2b35dd2ff13695
 msgid "The members of the icalendar team are listed below under their role."
 msgstr ""
 
-#: 8a36bd4d50894f68a455902a4d872067
+#: 5486755d16674daa8d1c2311bc94658c
 msgid "Triage"
 msgstr ""
 
-#: 35aa212816cf46babfe19494210207d3
+#: 47e9beed2e83436c929891bd77f41771
 msgid "Apply to add your name here."
 msgstr ""
 
-#: 36bbc5b04c5b4549b80404336b5afe3a
+#: 6646b79be0734b899c56cbf1bdc83ada
 msgid "Apply"
 msgstr ""
 
-#: cb4f0e96c95d45dc93a01fd5ee203f34
+#: df947ff24cba4676b3402667f7140cd6
 msgid "If you're interested in applying to join the team, you may:"
 msgstr ""
 
-#: 742278860ade4c5ca2fbdeccef228568
+#: 82f9dd6bc4484540a501d09f93d72b50
 msgid ""
 "Create a new `Discussion topic "
 "<https://github.com/PyCalendar/icalendar/discussions/categories"
 "/collaborator-nominations>`_ under the Collaborator nominations category."
 msgstr ""
 
-#: 12118f5d78a44217a32c18811e84eb25
+#: 1167ce389cd941218c386f2fc2ca799c
 msgid ""
-"Post a message to the `Matrix icalendar chat "
-"<https://matrix.to/#/#pycal:chat.pycal.org>`_."
+"Join the `PyCal Matrix space "
+"<https://matrix.to/#/#pycal:chat.pycal.org>`_ to chat in the `#icalendar "
+"room <https://matrix.to/#/#icalendar:chat.pycal.org>`_ or join a `video "
+"call <https://matrix.to/#/#video:chat.pycal.org>`_ to get to know each "
+"other."
 msgstr ""
 
-#: e5d7d85c836640e5a79570c393a89d31
+#: 4e25237aa66c46d789d63b998b719741
 msgid ""
 "Additionally, the icalendar team may contact you to encourage you to "
 "apply."
 msgstr ""
 
-#: fdaeb744bb054b36ad53be39b498cc33
+#: 3c53a80968c94b1bbde5b80a37d92079
 msgid ""
 "The icalendar team recognizes that many individuals might not feel "
 "qualified to apply. Please rest assured that the worst that can happen is"
@@ -3177,7 +3297,7 @@ msgid ""
 "become qualified.\" The icalendar team wants to lift people up."
 msgstr ""
 
-#: c4736541bcfb4881b8240af18ea67885
+#: e225ad8e92f84706a91b2049fc645aaf
 msgid ""
 "The icalendar team values diversity, equity, and inclusion. The icalendar"
 " team encourages women, people of color, LGBTQ+ individuals, people with "
@@ -3188,11 +3308,11 @@ msgid ""
 "variety of backgrounds and perspectives."
 msgstr ""
 
-#: 0564ec1056de422f997f213694e8c558
+#: 0bd015de687042a1a1a1a4c7b5353b82
 msgid "Elevated access roles"
 msgstr ""
 
-#: 5b59e561653c44caaa8cb0ef7e1dc7d5
+#: 9beefa2c00294315baa795aba9462b4a
 msgid ""
 "The icalendar team may grant elevated levels of access—what GitHub calls "
 "\"roles\"—to the icalendar repository for contributors based on "
@@ -3200,106 +3320,105 @@ msgid ""
 "organization <https://docs.github.com/en/organizations/managing-user-"
 "access-to-your-organizations-repositories/managing-repository-roles"
 "/repository-roles-for-an-organization#repository-roles-for-"
-"organizationswhere>`_ in which it defines access levels."
+"organizations>`_ in which it defines access levels."
 msgstr ""
 
-#: ddd173dee2cb40d1bbcaa93a10da4f45
+#: 636cdda396154d82918f182fe99d5203
 msgid ""
 "Because icalendar is a public open source software repository, anyone "
 "with a GitHub account can perform any action granted by the Read role."
 msgstr ""
 
-#: 8c67ecc8403741d9938e897247ae7871
+#: b5c48fce9a3d4d07b12e7aa39d4261dd
 msgid "The Triage role has the following additional permissions:"
 msgstr ""
 
-#: f611f9b285164c00ba8308cdd1c38349
+#: d58df7685d724e848bb2b81c506e012b
 msgid "Apply and dismiss labels."
 msgstr ""
 
-#: 8a8f328cc3694bec883d93f2593dd8bf
+#: 3dcba7d95901432cb86a23930c04b079
 msgid "Close, reopen, and assign all issues and pull requests."
 msgstr ""
 
-#: 38873768826a419d89822c31bdd9a723
+#: ef685e55e59943bdbdac81396ae1be99
 msgid "Apply milestones."
 msgstr ""
 
-#: f81726ea42dd442a804f6d0959339eb1
+#: ed7bd6a6e4fa4bd1a1109d95a2273d04
 msgid "Mark duplicate issues and pull requests."
 msgstr ""
 
-#: a3cff1faeca64bbbb468ef95c5dc9d99
+#: 149405e6120f433c996a18efeea33a4a
 msgid "Request pull request reviews."
 msgstr ""
 
-#: 1ca3eb1563a740beb974a26872e2601a
+#: dfb62821a7604c6cb224428832c62e57
 msgid "Hide anyone's comments."
 msgstr ""
 
-#: f084f4445a264ac8a1be32189f6bc8e2
+#: 1badf3d11c074538845558bf15f28b1e
 msgid "Move a discussion to a different category."
 msgstr ""
 
-#: 00f13bf3c86642ad845e5b9ad14cf310
+#: d4884b3bfc674d8cbd37071c22fce260
 msgid "Lock and unlock discussions."
 msgstr ""
 
-#: 4b7420d096ad4a1db7d09fd8fd1ec107
+#: 21d1dea0129944d6a3ed033dffcd25df
 msgid "Individually convert issues to discussions."
 msgstr ""
 
-#: f23b88df678d4a8681ea1a9a07c5a89e
+#: 34d6803c14aa4432b66a0719800fc2a9
 msgid "Delete a discussion."
 msgstr ""
 
-#: 3848fe0b064a4554879b892e30822754
+#: 5aeaf0782c6e46169c1688763ea3b5ae
 msgid ""
 "The primary criteria that the icalendar team uses to consider whether to "
 "grant elevated access include, but are not limited to:"
 msgstr ""
 
-#: 2fc5cfc9acc24652bdab49ce62b13eb1
+#: fa67c627a87b44a8bc18bb63912f01bf
 msgid ""
 "Previous contributions to icalendar and related projects, especially pull"
 " request reviews and issue triage"
 msgstr ""
 
-#: 1cde9b300cf64388b019f2bbe3962311
+#: ab3c370fd25f42439f7f47d5e786babc
 msgid "Previous contributions to other projects"
 msgstr ""
 
-#: 0d1dcac7814042c5aceccd6d03b9012b
+#: dd319fb5350e4561a24bd2d586f13c34
 msgid "Demonstrated understanding of the RFCs and code base without AI assistance"
 msgstr ""
 
-#: 38be0a0c3ad34dbc9b588647e460454c
+#: eeda1c6d7a574df99e0b67f59ee138dd
 msgid "Two-factor authentication must be enabled on their GitHub account"
 msgstr ""
 
-#: e4ec6806913d4da3a2a9f93c4b88d7c9
+#: ce896eaf592d47eba0c445226b77e8ba
 msgid ""
 "Strive to uphold the spirit of the Python Calendaring Ecosystem's `Code "
 "of Conduct <https://pycal.org/code-of-conduct/>`_"
 msgstr ""
 
-#: 9e1fa07242a84377b1a93c407242ed62
+#: 7df4d6bb77e64486b79824581ce605e0
 msgid ""
-"Join the `#icalendar Matrix chat "
-"<https://matrix.to/#/#pycal:chat.pycal.org>`_"
+"Join the `PyCal Matrix space "
+"<https://matrix.to/#/#pycal:chat.pycal.org>`_ to chat in the `#icalendar "
+"room <https://matrix.to/#/#icalendar:chat.pycal.org>`_ or join a `video "
+"call <https://matrix.to/#/#video:chat.pycal.org>`_ to get to know each "
+"other"
 msgstr ""
 
-#: 04f68b1ca91740ce8e28a5fc9df9c2d3
-msgid "Join a video call to get to know each other"
-msgstr ""
-
-#: 5ab883b8e3ec4b22a645d239c8f03362
+#: 344a101ae4374da098ac387009d9a11b
 msgid ""
 "The icalendar team will review your application, and collect relevant "
 "information for evaluation."
 msgstr ""
 
-#: e733078b8824442c97559e1c42bc28ff
+#: e906cdbd35394b42b6cbbc934365a8e1
 msgid ""
 "If the icalendar team determines that you qualify for elevated access, "
 "then you'll receive an invitation through an email notification from "
@@ -3308,46 +3427,46 @@ msgid ""
 "qualify."
 msgstr ""
 
-#: a1b7a81e059d4fc2a8fcf7b8b1fef280
+#: 3ffc777203804a178de9198e2480b553
 msgid "Maintenance"
 msgstr ""
 
-#: ea2f6902d53449398792d659eaa398aa
+#: ae930c4b3a974336a97198c33235221c
 msgid "This chapter describes the maintenance structure of icalendar."
 msgstr ""
 
-#: 690c81e6896546219bc88a22b3186fe6
+#: 54309e1f04774515b1568227b52925d5
 msgid "icalendar Maintainers"
 msgstr ""
 
-#: e60b22ecb2ca4de792f24b894f89247d
+#: d6a0370ade574f02b54058a65b0b0959
 msgid "Currently the maintainers are the following people."
 msgstr ""
 
-#: 4271a47c07314f819e34d23f8a488862
+#: 023e389dd8f645828aed103a535ff67e
 msgid "Maintainers need the following permissions."
 msgstr ""
 
-#: 6569d015517a4574a63c0f905ec1a7d3
+#: d2ad07e556df45ef8290f825fc505cdd
 msgid ""
 "``Admin`` access to the `repository "
 "<https://github.com/PyCalendar/icalendar>`_."
 msgstr ""
 
-#: 946e320800f648a5a580b82ed4d1a7d4
+#: 359b9a7684a740e5a64fcd2394d0e2cc
 msgid ""
 "These can be enabled by a current maintainer or a GitHub organization "
 "administrator in the `settings "
 "<https://github.com/PyCalendar/icalendar/settings/access>`_."
 msgstr ""
 
-#: 41c78acf3fd1461bb70a988ac69136b8
+#: 890061ad72a34840ab89b3ca5a092670
 msgid ""
 "``Maintainer`` or ``Owner`` access to the `PyPI project "
 "<https://pypi.org/project/icalendar/>`_."
 msgstr ""
 
-#: a430b067c3f441e6ad6bfd514ab3c4ea
+#: bf77b8f63b4c4377bf788adf399a29bf
 msgid ""
 "Each owner and maintainer needs a PyPI account. All PyPI accounts require"
 " two-factor authentication (2FA) enabled. Owners can invite either new "
@@ -3358,26 +3477,26 @@ msgid ""
 " <https://pypi.org/manage/project/icalendar/settings/publishing/>`_ page."
 msgstr ""
 
-#: 75f28dc14224466d932f59d243f835c0
+#: 60b1776d5ad94ad38578ce8668d47657
 msgid ""
 "``Maintainer`` access to the `Read the Docs project "
 "<https://app.readthedocs.org/projects/icalendar/>`_."
 msgstr ""
 
-#: 6bce3d7d6cc149308273d137fe3517e7
+#: 67c926b074734a089f3ebb3193a68018
 msgid ""
 "Existing maintainers can invite another maintainer through the "
 "`Maintainers "
 "<https://app.readthedocs.org/dashboard/icalendar/users/create/>`_ page."
 msgstr ""
 
-#: 6820e188e3d34e628cec86a0de879739
+#: 34f6e1bfc56b42a4a1de3167fb696a41
 msgid ""
 "``Environments/Configure PyPI`` access for GitHub Workflows to grant new "
 "releases from tags."
 msgstr ""
 
-#: 250eee2363504e19afc9c1082d2b9b06
+#: ff8125d8bc5543cebe6352fba71c0662
 msgid ""
 "Organization owners and repository administrators can grant this access "
 "in :menuselection:`Settings --> Environments --> PyPI`, or at "
@@ -3386,11 +3505,11 @@ msgid ""
 "Reviewers`."
 msgstr ""
 
-#: fdbef49bd76f4d4c8e5ea90556174dbd
+#: 7b1cfdc73d2148d29e78c6e35550cbd5
 msgid "``Owner`` or ``Manager`` access to ``icalendar-coc@googlegroups.com``"
 msgstr ""
 
-#: a730da544bbe42758d15a3092ff5b722
+#: fa8163d15743421db370368cfbcd1f43
 msgid ""
 "This Google Group is used for managing `Code of Conduct "
 "<https://pycal.org/code-of-conduct/>`_ infringement reports. "
@@ -3400,68 +3519,29 @@ msgid ""
 "coc/settings>`_."
 msgstr ""
 
-#: 6b7458c41f874e1cb44705c487b5481b
-msgid ""
-"``Registered`` access to the `OSS Fuzz issue tracker <https://issues.oss-"
-"fuzz.com/issues?q=icalendar>`_ for icalendar."
-msgstr ""
-
-#: 9538cf2e8f59457ca9dceffd39c271f0
-msgid ""
-"icalendar contributors use this issue tracker for managing :doc:`../how-"
-"to/fuzz-testing` issues that arise from time to time. New issues do not "
-"get immediately disclosed to the public, and require that you register "
-"with a Google Account. Add your Google Account's email address to `google"
-"/oss-fuzz <https://github.com/google/oss-"
-"fuzz/blob/master/projects/icalendar/project.yaml>`_, and create a pull "
-"request, to request the following access:"
-msgstr ""
-
-#: 9bde794e29cd44419611280863dfadc0
-msgid "instant notification about fuzzing errors"
-msgstr ""
-
-#: 704f1f9f7e404d5f8d55cfb5d109474f
-msgid "undisclosed fuzzing issues"
-msgstr ""
-
-#: 05ebe8b22c554f56b7d4b22a14c0cb14
-msgid "Existing issues will be disclosed after some time to the public."
-msgstr ""
-
-#: 180076faf8fa4acf917f2705a8e49110
-msgid ""
-"`Discussion about how to be added to OSS Fuzz "
-"<https://github.com/PyCalendar/icalendar/pull/574#issuecomment-1790554766>`_"
-msgstr ""
-
-#: e1617c6c11394483b09558ecc7fb77e2
-msgid ":issue:`562`"
-msgstr ""
-
-#: dce3507ba8ec401a83b33ab709a8fdd3
+#: 2d3a56d1a07441edbeba1bc5aa68eba2
 msgid "Maintainer in :file:`pyproject.toml`"
 msgstr ""
 
-#: 8bc01d6dcf504eba8a2fa1c9a74d1d1b
+#: 81f267d67ba24f3488cbd51d36617d91
 msgid ""
 "Maintainers should be mentioned with or without email address in the "
 ":file:`pyproject.toml` file's `maintainers' section "
 "<https://github.com/PyCalendar/icalendar/blob/7ca9db18c0847d1530520e01baf75f8ab8f4fa06/pyproject.toml#L32>`_."
 msgstr ""
 
-#: eead01b490c448fe97d8fe0519020068
+#: 1f1c4ad35d014e4a8b52d468de4b443d
 msgid "Coveralls"
 msgstr ""
 
-#: f34a1aff278d4ab58d05a0cde0b6d695
+#: b695d8895211400782ef01965b6f2b5e
 msgid ""
 "Create an account on `Coveralls "
 "<https://coveralls.io/github/PyCalendar/icalendar>`_. This will allow you"
 " to see the results of Coveralls runs over time."
 msgstr ""
 
-#: 3df759f2970d434b902b0a7a3ae9eb25
+#: c1dcf75355fd478e80c23d91d5ea8a4b
 msgid ""
 "It doesn't grant you permission to configure the Coveralls GitHub app. "
 "That requires Owner permission in the GitHub organization PyCalendar. To "
@@ -3470,57 +3550,70 @@ msgid ""
 "<https://github.com/orgs/PyCalendar/people?query=role%3Aowner>`_."
 msgstr ""
 
-#: a94e094325ea4daa8d28c4a61fbd8a26
+#: e42c8e71e18145408576508c1116ef47
 msgid ""
 "`Generate test coverage report before approval of pull request "
 "<https://github.com/PyCalendar/icalendar/issues/1556>`_"
 msgstr ""
 
-#: fb44def8a1c245b79336a76f755cf502
+#: 6e2a6f431d4e4a28b1d0a9e4d391f981
+msgid ""
+"Register a new account on `Weblate "
+"<https://hosted.weblate.org/accounts/register/>`__ or use an existing "
+"account. Give your Weblate username or email to an existing Owner in the "
+"PyCalendar Weblate workspace by sending either an email to team@pycal.org"
+" or a message in the `PyCal Matrix space "
+"<https://matrix.to/#/#pycal:chat.pycal.org>`__ in the `#icalendar room "
+"<https://matrix.to/#/#icalendar:chat.pycal.org>`__. An Owner will grant "
+"you access to the `Owners team "
+"<https://hosted.weblate.org/teams/82586/#users>`__."
+msgstr ""
+
+#: ce39386f54ae410683dcdf7d824a0d77
 msgid "Collaborators"
 msgstr ""
 
-#: ef2df44d91f1423188dd194bd710f440
+#: 16ea4c67a4804bc6b1a170b4ee5e7e27
 msgid ""
 "Collaborators have write access to the repository. As a collaborator, you"
 " can"
 msgstr ""
 
-#: ade2e854598b4527951229d02439af09
+#: c93fd2ba87fa4180922ac234bc86b26b
 msgid "merge pull requests,"
 msgstr ""
 
-#: 9150def7338f4e26bb02d0a70c087c5a
+#: 8047f6c5955b42b6aa4f0127d5218856
 msgid "initiate a new release, and"
 msgstr ""
 
-#: 0ad7c0b135d4497b9e3dcc1e799a6ec1
+#: 0a581dd8523144a69083362d38bda119
 msgid "become a :ref:`code-owner`."
 msgstr ""
 
-#: e20882cce47c422d8e19c99241afdc45
+#: 1fa5f75eb77f40e687e4e98f67cb3b1d
 msgid ""
 "The maintainers of icalendar want to have as many knowledgeable people "
 "with write access taking responsibility as possible for these reasons:"
 msgstr ""
 
-#: ceec287aa1f5421ba52ae65789079beb
+#: a5cd4882a8894db9891e0baa75c64190
 msgid "a constant flow of fixes and new features"
 msgstr ""
 
-#: a7ed2e0ca6e14dc38db6a28189596029
+#: 5316d9329b674585843fa2ba2f289622
 msgid "better code review"
 msgstr ""
 
-#: a738935d1bd24f10a4227a9510164487
+#: 7acce8248b2f4fc99ddf34f470b65887
 msgid "lower bus factor and backup"
 msgstr ""
 
-#: 6b77adcea0d94a16969d7bbacd0e877b
+#: 0b3dc9382b6a4e6198430af546e51c0a
 msgid "future maintainers"
 msgstr ""
 
-#: d088d8e5b74e48c890b14ec7e94c32b1
+#: 8bf4d14f381148469389f7ad77df08a6
 msgid ""
 "Nobody should merge their own pull requests. If you like to review or "
 "merge pull requests of other people and you have shown that you know how "
@@ -3528,11 +3621,11 @@ msgid ""
 " if you would like to become one."
 msgstr ""
 
-#: 79657f2efc6b4310a5abb89fc7976222
+#: 32123c7dae274e2596057cf5f7ee8baf
 msgid "Code owner"
 msgstr ""
 
-#: 6075590b7af447ab82f04f36ece9846b
+#: b19bbade5805467c8943f330cee0e018
 msgid ""
 "A code owner is a type of collaborator or maintainer who is responsible "
 "for a specific part of the code. Code owners are automatically requested "
@@ -3540,45 +3633,78 @@ msgid ""
 " own."
 msgstr ""
 
-#: 584d62963e34429d90d4763366625c15
+#: 09fc1ca2e109402a84246a9814bf0842
 msgid ""
 "You may ask, or be invited, to become a code owner as part of becoming a "
 "collaborator or maintainer. When doing so, you or the inviter may submit "
 "a pull request to update the :file:`.github/CODEOWNERS` file."
 msgstr ""
 
-#: 15c431925def425bb7171af808d195c2
+#: 1d4c59627d4a412581a14200c1779443
 msgid ""
 "`About code owners <https://docs.github.com/en/repositories/managing-"
 "your-repositorys-settings-and-features/customizing-your-repository/about-"
 "code-owners>`_"
 msgstr ""
 
-#: e694b694e9c7464db054da9d73356685
+#: 8a00f8733c6e4c66bd6053d18c7dd9cb
 msgid "Release versions"
 msgstr ""
 
-#: 6e02507cd0da4414aeddcc5795a5c5bf
+#: d69c398bd11e4514b6f8a6e2996d9261
 msgid ":doc:`/reference/versions-branches`"
 msgstr ""
 
-#: e2c22c97433c4eebb82a178746bc7d32
+#: 56cc79d778964bc0b99a2a0debad97f5
+msgid "Plan releases"
+msgstr ""
+
+#: 179d2355c0e1475b949d74ad13a7c5a6
+msgid "For all releases, it's critical to communicate the release plan."
+msgstr ""
+
+#: 1dd28620c2ff474da251e9f863d08e22
+msgid ""
+"Open a new issue to create and collect sub-issues, create a checklist of "
+"other tasks, and collect feedback."
+msgstr ""
+
+#: 7fe1be976e094e29a860fec3d258d03d
+msgid ""
+"Create a `new milestone "
+"<https://github.com/PyCalendar/icalendar/milestones/new>`__ for the new "
+"release. Add issues and pull requests to the milestone."
+msgstr ""
+
+#: 97187066221d46d29076aecf8f100e6c
+msgid "Draft a release announcement."
+msgstr ""
+
+#: 2518f5b77fa348ab93fd70c3b275636c
+msgid ""
+"For major releases only, ensure that every ``*.breaking`` news fragment "
+"has an entry in the :doc:`../how-to/upgrade`."
+msgstr ""
+
+#: 6402628918794b5db3be73aa73c2c669
 msgid "New releases"
 msgstr ""
 
-#: 0decd843c66f4c5a8eb21ce54ff3b5a6
+#: 1866ed6e657e45889d73ed3eaac992d7
 msgid ""
 "This section explains how to create a new release on `PyPI "
-"<https://pypi.org/project/icalendar/>`_."
+"<https://pypi.org/project/icalendar/>`_. It includes both final "
+"releases—major, minor, and patch—and pre-releases, and follows "
+":pep:`440`."
 msgstr ""
 
-#: 3110f808444a446798d1491a17b1ce76
+#: bf2ae0a60edb49bb9ba80e5f160b2561
 msgid ""
-"Its examples were used for the 7.0.0 release of icalendar, a major "
+"The examples were used for the 8.0.0 release of icalendar, a major "
 "release. Adjust the examples for the current release as needed."
 msgstr ""
 
-#: 721c29bf42e74178b031c264641ed7fd
+#: 9232204b18a344b695247c84a611db32
 msgid ""
 "Since collaborators and maintainers have write access to the repository, "
 "they can start the release process. However, only people with "
@@ -3586,47 +3712,58 @@ msgid ""
 "to PyPI."
 msgstr ""
 
-#: 34de8a4876ce42329c542c7888a64264
+#: 5aecdfa2a2344085858d2e7c98a7189c
+msgid "Install :ref:`prerequisites <development-prerequisites>`."
+msgstr ""
+
+#: 2943814ac3f04b29aa0abdcc31a61e7f
+msgid ""
+"The :program:`Make` commands in this guide install dependencies and the "
+"build environment as specified in the file :file:`pyproject.toml`."
+msgstr ""
+
+#: e21faadb18904a7c83c96a01c72d2462
 msgid ""
 "Update the Windows to Olson mapping in the "
 ":mod:`~icalendar.timezone.windows_to_olson` module."
 msgstr ""
 
-#: cd02ab01b4fb4f86ace276229a341953
+#: 5a196493400847498c8f7fbcc48aaab6
 msgid ""
 "If there are any changes to the module, then open a pull request and "
 "merge it."
 msgstr ""
 
-#: 1e1570a976024192b3b1051cb19c930b
+#: 7c514cf6da03411f97bc8b052922779b
 msgid "Determine the new version of icalendar."
 msgstr ""
 
-#: d0628020aaf54e0fb45d28c64da30bf0
+#: ebd22473970d4001bb69008ef7f14271
 msgid ""
 ":program:`make new-version` reads the version from the ``main`` branch. "
 "For a backport release on a ``*.x`` branch, set ``VERSION`` manually "
 "instead."
 msgstr ""
 
-#: 799ac93a7ca548aab0aed0f774da5985
+#: be7044817ced43479fac8468521abe0a
 msgid ""
 "Copy and paste the new version into an environment variable to use in "
 "subsequent commands during the release process."
 msgstr ""
 
-#: a1ad54f1485a4364951b9ed405c764b1
+#: 267e32e91ab8482f833f81a578ff37df
 msgid "Update the ``main`` branch."
 msgstr ""
 
-#: 6236a0f6f93042d5baf465e2592b7fc2
+#: e56d318843c54a9e8103b1fde3a3882b
 msgid ""
-"If you'll create a new *major* release, update "
-":file:`.github/workflows/tests.yml` to include the new release branch in "
-"the list of branches that trigger the CI checks."
+"If you'll create a new *major* release, update both "
+":file:`.github/workflows/tests.yml` and "
+":file:`.github/workflows/documentation.yml` to include the new release "
+"branch in the list of branches that trigger the CI checks."
 msgstr ""
 
-#: 392f08a6d5224fd3ba2db727337d92d8
+#: 11536d021ee942a38a4901fe9665b939
 msgid ""
 "Hide the version warning banner on the \"stable\" version on Read the "
 "Docs. Update the Sphinx configuration file :file:`docs/conf.py`, which "
@@ -3634,90 +3771,115 @@ msgid ""
 "version tag as the \"stable\" version."
 msgstr ""
 
-#: b1ba546d8cc64ba5bb8072f0abe69872
+#: 7136698b368844baafed4ec48ef4cb27
 msgid ""
 "Toward the end of this process, you'll revert this setting on ``main``, "
 "so that the \"latest\" version on Read the Docs continues to display the "
 "version warning banner."
 msgstr ""
 
-#: c5b9c6d366cd408e81584206f5e0d12c
+#: 417bc3f39c3247b2a911b8e8b7692cc2
 msgid ""
-"Update the change log :file:`CHANGES.rst` with the change log entries in "
-":file:`/news` using `towncrier <https://pypi.org/project/towncrier/>`_."
+"Automatically replace ``0.0.0`` with the version in all files that "
+"generate documentation in :file:`src` and :file:`docs`, and update the "
+"change log :file:`CHANGES.rst` with the change log entries in "
+":file:`/news` using `towncrier <https://pypi.org/project/towncrier/>`__."
 msgstr ""
 
-#: c3f19c5342af44329b4da2c202671dc8
+#: 9fde7a213b704fcc84d446490868a86c
 msgid ""
 "Add the changes, create a commit on the ``main`` branch, and push the "
 "changes to prepare a release of this version."
 msgstr ""
 
-#: d5d18333108640759883a13117c612f2
+#: 376e2f9dd2354527995c200dfdd07868
 msgid ""
 "Confirm the CI checks are running on the commit and pass before "
-"continuing, either at the end of the pull request or under the repository"
-" tab `Actions <https://github.com/PyCalendar/icalendar/actions>`_. No tag"
-" should be pushed until CI is green on the version commit. If CI is not "
-"running, no release can be issued."
+"continuing by visiting the repository tab `Actions "
+"<https://github.com/PyCalendar/icalendar/actions>`_. No tag should be "
+"pushed until CI is green on the version commit. If CI is not running, no "
+"release can be issued."
 msgstr ""
 
-#: 892d749993ff422d8998aea623649da7
+#: 5669f10a154344efaf290032143373e3
 msgid ""
-"Create a tag for the release on its release branch ``*.x``, push, and "
-"make sure the CI checks are running."
+"Create a tag for the release on its release branch, push, and make sure "
+"the CI checks are running."
 msgstr ""
 
-#: 9e1f1482dbe1483f9620961c1dcd8bce
+#: a54929df6e0e4a3e9af41a596a792226
 msgid ""
 "First, make sure you're on the ``main`` branch and it's current, in case "
 "someone else updated ``main`` while tests ran."
 msgstr ""
 
-#: f84e2a211ec94f738760a385aca87a4c
+#: 472eb02f11ea4a8bba373edb32d6116b
 msgid "Next, depending on the release type, do one of the following."
 msgstr ""
 
-#: 4832a5e596254302aa2adae4d8344cfa
+#: 6b53b649992e476b9299accaaf2cebbd
+msgid "major release"
+msgstr ""
+
+#: ece7cd13566e4799b27a933b634d2557
 msgid "For a major release, create a new branch, and check it out."
 msgstr ""
 
-#: da8695dadcbe4665bc07a2b68febc0c4
+#: 6974db32dd1d417fbc9c55adc42e3bb3
+msgid "minor release"
+msgstr ""
+
+#: 77cead68682a48e181766aca10abec6d fd4af87f77034f1fb6b0d4f012c42489
 msgid ""
 "For a minor or patch release, check out the existing branch, and update "
 "it."
 msgstr ""
 
-#: 2305ea7282ac4d778c8f7bacb22c8a70
-msgid "Next, merge ``main`` into the release branch."
+#: bd92a75e201e47308807603239c8d4be
+msgid "patch release"
 msgstr ""
 
-#: 5b00f92af9d3467981a9f7f5af03261e
+#: 02324c2d90fa41748991902bfcd30c34
+msgid "pre-release"
+msgstr ""
+
+#: 87f680e0ca3f4c5bbda25ffbc31bb11c
+msgid "For a pre-release, continue to the next step."
+msgstr ""
+
+#: a38c629437bf4ad3b4b07ca9c4c9fc19
+msgid ""
+"Next, for a final release, merge ``main`` into the release branch. For a "
+"pre-release, skip to the next step."
+msgstr ""
+
+#: f598418ea27c4ee4a9316fd1b692c511
 msgid ""
 "Next, push changes upstream, changing the command according to the "
 "release type."
 msgstr ""
 
-#: 7ab4443d2fd148e4997adc7d208edf44
+#: 8e21cd4f5891452ba8876bc46be3ed91
 msgid "For a major release, push, create, and track the upstream branch."
 msgstr ""
 
-#: 491e38bb075b4a8497ccac2a3e70f76a
-msgid "For a minor or patch release, just push."
+#: 3065b441a738491f9e4b601fdaa4c72f 559cf352c244405e9514dbf573e77d77
+#: 6429d120846241a792ef3db97a09edff
+msgid "For a minor, patch, or pre-release, just push."
 msgstr ""
 
-#: cfd4069dcd104aefb81979bbea843cca
+#: 59ff8421e7274abca33c0995c23a50ab
 msgid "Next, create a tag, and push the tag."
 msgstr ""
 
-#: a18e6fc3a5d04aeab055e744d381011c
+#: 923de4f83de54ea58de2a0d1848c9457
 msgid ""
 "Once a tag is pushed to the repository, it must not be re-tagged or "
 "deleted. This creates issues for downstream repositories. See "
 ":issue:`1033`."
 msgstr ""
 
-#: feb70e01a7b143a39041c557325336af
+#: 5ba9ea3912054a03a7dd1462db68b161
 msgid ""
 "In the CI checks under the repository tab `Actions`_, the ``deploy-tag-"
 "to-pypi`` and ``deploy-github-release`` jobs will wait for a manual "
@@ -3726,63 +3888,76 @@ msgid ""
 "email:"
 msgstr ""
 
-#: f6504e87f79540fcbdc38c937085465d
+#: a0457ceb25ee4ddbae8f991a9c8f8259
 msgid ""
 "Approve the deployment under `Actions`_. The approval window is 30 days. "
 "If it expires, push a new tag with a bumped version number."
 msgstr ""
 
-#: c13f95da8fa643feab875c0803a2ccd4
+#: c2e1b7836d214227ada2ac454794c570
+msgid "pre-releases only"
+msgstr ""
+
+#: 0111074d89d743579b5e5a0c56e81b55
+msgid ""
+"After you create the GitHub release, on its Release page, under "
+":guilabel:`Release label`, select the radio button :guilabel:`This is a "
+"pre-release`. The workflow sets it automatically for PEP 440 pre-release "
+"version tags. If the radio button is not selected, edit the release on "
+"GitHub and set it manually before the release is widely announced."
+msgstr ""
+
+#: 843cf3af48444203a15512312fbe4323
 msgid ""
 "Update the version switcher file :file:`docs/_static/version-"
 "switcher.json`."
 msgstr ""
 
-#: 7ad3750aca4947e3854885c5c62f1c0f
+#: fa785800ee15476ea93590f98d9060f5
 msgid ""
 "This file is configured in :file:`docs/conf.py` on *all* branches to use "
 "the version on the ``main`` branch, which is \"latest\" on Read the Docs."
 msgstr ""
 
-#: 127f2f242d84465083659278d00edbb5
-msgid "The following examples were used for the 7.0.0 release."
+#: ff20398196e242e48b8dd448a4ba303a
+msgid "The following examples were used for the 8.0.0 release."
 msgstr ""
 
-#: dfad595908914717aa9656508d1dd44a
+#: 66b3c43a55c94bd2a87670d7c2757433
 msgid "Check out the ``main`` branch and update it."
 msgstr ""
 
-#: 2b39a4a1bbe3426b987bddf3cb431791
+#: 635ab270ebba4f5e9f417519274b9a50
 msgid ""
 "When cutting a new *major* release version, update :file:`docs/_static"
 "/version-switcher.json` to match that version."
 msgstr ""
 
-#: b1935203ed864b9e9ea326b9a2745f3d
+#: 2fe703a167af43feab3e7efb6f2fb113
 msgid ""
 "Duplicate the second previous major version stanza and renumber it to the"
 " first previous version. In other words, duplicate the ``5.x`` stanza, "
 "and renumber the copy to ``6.x``."
 msgstr ""
 
-#: 09874e6a4443459f8e3c7aceb3034ea3
+#: a5f8c041ed0446a0b4eb2bd1fd770a2b
 msgid ""
 "Next, edit the array item for the previous version to reflect the current"
 " major release."
 msgstr ""
 
-#: 98b791d8bc3d4765bc1e87fb5ce8ec4f
+#: f7305d8296574a838846f4166acae463
 msgid ""
 "When cutting a *minor* or *patch* release version, update "
 ":file:`docs/_static/version-switcher.json` to match that version's tag "
 "name."
 msgstr ""
 
-#: 09b1ec2fb9a94e6bae22f4aacb23209f
+#: 85d6f7ae4c9546e58016209206656fe4
 msgid "For all releases, add, commit, and push the changes."
 msgstr ""
 
-#: 0c2259c99f54456eac71a35459a78268
+#: a1b7f37f28f14930a14e5f7ec62c8277
 msgid ""
 "Revert the change in the :ref:`earlier step <hide-version-warning-"
 "banner>` by updating the Sphinx configuration file :file:`docs/conf.py` "
@@ -3790,15 +3965,15 @@ msgid ""
 "\"latest\" on Read the Docs."
 msgstr ""
 
-#: 4d4c4b44403a4cf1b882676e9a44b3ea
+#: 3f8541637fde4ef48cf155e8c61f9a88
 msgid ""
 "If you cut a new *major* release version, update the Sphinx configuration"
 " file :file:`docs/conf.py` on the *previous* numbered major release "
 "branch to show the version warning banner. For example, when releasing "
-"7.0.0, check out ``6.x``, and update it as shown."
+"8.0.0, check out ``7.x``, and update it as shown."
 msgstr ""
 
-#: 70be511a1f4942fea5ada0b5313a2a50
+#: eef599ac77df4da98acbf17559642eb9
 msgid ""
 "Manually trigger the \"latest\" version on `Read the Docs "
 "<https://app.readthedocs.org/projects/icalendar/>`_. To the right in the "
@@ -3806,105 +3981,77 @@ msgid ""
 " menu select :guilabel:`Rebuild version`."
 msgstr ""
 
-#: cced0e6dd59b45e9a9f902b961c1e05d
+#: eb99896835fd4a5b93e35792ab37f2c4
 msgid ""
 "Advance the ``*.x`` stable branch to the new tag so it stays current for "
 "future backports."
 msgstr ""
 
-#: 99f384bbe66745efbde0a019ae5d389a
+#: 5582d513e54d4bed9130f24076582a74
 msgid ""
 "If the stable branch is behind the latest tag, set it to the tag before "
 "starting any backport. For example, if ``8.x`` is at ``v8.0.0`` but "
 "``v8.0.1`` has been released, reset it."
 msgstr ""
 
-#: 285037a0b3c24c308450ea46e8d6d5ba
+#: 74731067a69d412bb37092a2848a7031
 msgid "Add a comment to each of the issues mentioned in the new release."
 msgstr ""
 
-#: 29c2812ee84d419e85731950fe788952
-msgid "Pre-releases"
+#: 9891aa37b5a849fd8c810358b966f77c
+msgid "Publish the release announcement."
 msgstr ""
 
-#: 7dfb14a1aa164c5dbecec3afe6f66857
-msgid ""
-"Pre-releases use `PEP 440 <https://peps.python.org/pep-0440/>`_ suffixes:"
-" ``8.0.0a1``, ``8.0.0b1``, ``8.0.0rc1``. The release steps are the same "
-"as a standard release, with the following differences."
-msgstr ""
-
-#: 13432f9298494f93bdc87455b546c728
-msgid ""
-"The tag goes on ``main``, not on a ``*.x`` branch. When the stable branch"
-" is eventually cut, follow the standard process from :ref:`new-releases`."
-msgstr ""
-
-#: 90d4117e6879413fb0ecc6f49d7c5d28
-msgid ""
-"After you create the GitHub release, check that the :guilabel:`This is a "
-"pre-release` checkbox is set on the release page. The workflow sets it "
-"automatically for PEP 440 pre-release version tags. If the checkbox is "
-"not set, edit the release on GitHub and set it manually before the "
-"release is widely announced."
-msgstr ""
-
-#: 609c0f9ddf204bef8aa16fd6ac2a936d
-msgid ""
-"When commenting on issues, use the qualifier so users know the version is"
-" not stable:"
-msgstr ""
-
-#: 8e8474abdbef45bcace2b79a691f8609
+#: ebd9e372448e4d78b4dd9b07f6bbc618
 msgid "Backport releases"
 msgstr ""
 
-#: 748d595954db45738991d8c0fc23cfc6
+#: 13b500ccba004530b9f5a6d10bfd4e07
 msgid ""
 "A backport release cherry-picks specific commits onto a ``*.x`` stable "
 "branch to ship a fix without taking everything on ``main``."
 msgstr ""
 
-#: 9f144e3c52694192abb7c7c1cada4833
+#: 4c63c74cf3f941e6a94fc74a73d240d1
 msgid "Set the version:"
 msgstr ""
 
-#: 223d902698334d5a8726f7322357ae99
+#: 3b3e27d7e29c49ff96fab3c73bc34043
 msgid ""
 "Check that the stable branch is at the latest published tag. If it's "
 "behind, advance it first (see the last step of :ref:`new-releases`)."
 msgstr ""
 
-#: 013865d6744b4333a39213e3de8a43dd
+#: b9d3c92a0f9d42b7956a7cc25a03ccb9
 msgid "Cherry-pick the commits from ``main``:"
 msgstr ""
 
-#: 3a10ca3f50c94b79871040e0f9047f9d
+#: 86647bb910d44f76ae5f6742bca52192
 msgid ""
 "Conflicts between branches are common, usually around error types or "
 "control-flow that diverged. After resolving any conflicts, run ``pytest``"
 " to confirm that tests pass."
 msgstr ""
 
-#: e137efcc2fe74bd7b2b72db133f8d26e
-msgid "Add a news fragment in ``news/``, then build the change log:"
+#: d0f3bbfdc9074861bf3833599dc94f96
+msgid "Add a news fragment in :file:`news/`."
 msgstr ""
 
-#: a1d154ba9c60486fa5e563aae01a1c33
+#: 937dc0b13ca74ed7a4b9798c0b57bf09
 msgid "Commit and push to the stable branch:"
 msgstr ""
 
-#: 2fc865e5786d442e9e83dfc76dd2622a
+#: 57346967fb724d6cb9ed583988b99a12
 msgid "Confirm CI passes, then tag:"
 msgstr ""
 
-#: acbc4505a14a46189748a4a7ab26994c
+#: fcf6b41e8fba4c7ba48ab3b89355b62f
 msgid ""
 "Tags can't be moved or deleted once pushed. If a release turns out to be "
 "broken, cut a new version. Don't attempt to retag. See :issue:`1033`."
 msgstr ""
 
-#: ff4cd9f2dbdf4ac6801e777ac2941fe4
+#: e25d65bcf0174909817810825323ff95
 msgid ""
 "Approve the ``deploy-tag-to-pypi`` and ``deploy-github-release`` jobs in "
 "`GitHub Actions <https://github.com/PyCalendar/icalendar/actions>`_ when "
@@ -3914,21 +4061,21 @@ msgid ""
 "with a new version."
 msgstr ""
 
-#: ebe95ff1b8ad48b39841ba7373f90d82
+#: 33cc1a382015400cba6e972f3cd17c0d
 msgid "Comment on each fixed issue:"
 msgstr ""
 
-#: 96474be9ac104600930dbe80e7030648
+#: be4130aaf6514a78a78b40973c4b2f14
 msgid "Security releases"
 msgstr ""
 
-#: 7885e17a60e943ecabe3a41ec629422f
+#: 9fc96a1cfd024a809d7c0c636c098d45
 msgid ""
 "A security release follows the :ref:`backport-releases` process, with an "
 "embargo until the fix ships."
 msgstr ""
 
-#: 49fbcbdb699c418aa2cdcfbfecf66eff
+#: 426d61a8af6943a8856ad338247adc72
 msgid ""
 "Don't discuss the vulnerability publicly until the fix is released. If "
 "someone files a public issue, ask them to use `GitHub's private "
@@ -3937,7 +4084,7 @@ msgid ""
 "instead, and close the public issue."
 msgstr ""
 
-#: 0ab12c9eb03a4f25837086d732407b9c
+#: 7e85c8b3e599495fa45f0945e5c075e3
 msgid ""
 "Open a draft `GitHub Security Advisory "
 "<https://github.com/PyCalendar/icalendar/security/advisories>`_. Request "
@@ -3945,134 +4092,771 @@ msgid ""
 "publish it."
 msgstr ""
 
-#: 8a30c3af9a0e4da2b296ddddcf7663cf
+#: be14138457b2421c85e554a7276ab524
 msgid ""
 "Develop the fix in the GHSA's private fork, or in a local branch not "
 "pushed until release day."
 msgstr ""
 
-#: 7ab132eebd1f49c8827c340a49b4dcdd
+#: d3fab75711bd4953bb88179f30541d66
 msgid "Coordinate with the other maintainers on timing before tagging."
 msgstr ""
 
-#: b8ac045071f34b528aa17bfaa97bed8e
+#: 546a895b05154539aa24c93e81d8db05
 msgid ""
 "Release the fix as a backport patch and as the next ``main`` release "
 "simultaneously."
 msgstr ""
 
-#: 332460bd5e0b4fa08a204fb3aac6725f
-msgid ""
-"After PyPI confirms the release, publish the GHSA. Coordinate the public "
-"announcement with the docs maintainer."
+#: 8868ebc3870a4366b00c811c24724374
+msgid "After PyPI confirms the release, publish the GHSA."
 msgstr ""
 
-#: 1223fd4d2a50495987119dcedaafaff0
+#: 3933631274e04d7abb4d69f5e775f8bf
 msgid "Links"
 msgstr ""
 
-#: 6f1f3a24fd6a4e18817b433017a3be23
+#: 6d32674383d04b4abd0b9cb7bdee89c2
 msgid "This section contains useful links for maintainers and collaborators."
 msgstr ""
 
-#: f507a0c74a3e41c7aefffd97b4a01059
+#: 2936cf227bc0438fbcde61764819fd3a
 msgid ""
 "To remove private information from an iCalendar file for bug reports, use"
 " `icalendar-anonymizer <https://github.com/PyCalendar/icalendar-"
 "anonymizer>`_ either through its `website <https://icalendar-"
 "anonymizer.com/>`_ or `install it locally <https://docs.icalendar-"
-"anonymizer.com/latest/installation.html>`_."
+"anonymizer.com/latest/how-to/install.html>`_."
 msgstr ""
 
-#: 2d58e7be017f43f5afc97992eb718454
+#: f7490ebd2e6a4f65b1d3e04718cfd46f
 msgid "`Python Calendaring Ecosystem <https://pycal.org/>`_"
 msgstr ""
 
-#: 39cefc1eab8645908d8f30691a3f468c
+#: 3dd68bb0687a4e5585052dcc4d4c3f4b
 msgid ""
 "`Future of icalendar, looking for maintainer #360 "
 "<https://github.com/PyCalendar/icalendar/discussions/360>`_"
 msgstr ""
 
-#: 415ebcb0984c44ce9ed410d0d990d765
+#: f9851670da284c3a97451b8699da7428
 msgid ""
 "`Comment on the Plone tests running with icalendar "
 "<https://github.com/PyCalendar/icalendar/pull/447#issuecomment-1277643634>`_"
 msgstr ""
 
-#: a51a9c391c4c4c03a8ac50dafb5d3549
+#: 484b27ddf5f847f6a44227e29a35f750
 msgid "Updating Python versions"
 msgstr ""
 
-#: f839548f04264d2d9906775f3ba2c4c0
+#: 2fb3eee648c54e8fbbb2f4a469f05920
 msgid ""
 "When adding support for a new Python version, or removing support for an "
-"old one, the following files need to be updated:"
+"old one, update the following files. When searching for Python versions, "
+"use both the dotted and undotted forms, such as ``3.14`` and ``314``. "
+"Update this list as needed."
 msgstr ""
 
-#: 4d3534570d114add9f56a7e370c5425c
+#: ec0d98967e8a4dca8a792654b1be73bc
+msgid ":file:`.github/workflows/documentation.yml`"
+msgstr ""
+
+#: 3dd99375fbbb4bb6947f3345c768c1c3
+msgid "Bump ``python-version`` keys."
+msgstr ""
+
+#: 482e3d0ad030414f982f9fd0ce8706b3
+msgid ":file:`.github/workflows/generate_matrix.py`"
+msgstr ""
+
+#: 5447eb74694e46b8a9ec403e5e085a96
+msgid ""
+"Bump ``PYTHON_MINOR_VERSION_MIN`` and ``PYTHON_MINOR_VERSION_MAX`` "
+"variables, and ``python_version`` key."
+msgstr ""
+
+#: 9a55830ce2d942bf948ea2c0c7196bd6
+msgid ":file:`.github/workflows/ruff.yml`"
+msgstr ""
+
+#: 9b9d1f539c1a48d8a1ded436eaa502d2
+msgid "Bump ``python-version`` key."
+msgstr ""
+
+#: 3c53c2833e18471781ca845b183c3405
+msgid ":file:`.github/workflows/test_generate_matrix.py`"
+msgstr ""
+
+#: 06d02d45ce9c462cbd04c8075d90dd87
+msgid "Bump ``CASES_ALL`` and ``CASES_MIN`` variables."
+msgstr ""
+
+#: 658e62a9e4a842ed8c5be4607ac29fba
 msgid ":file:`.github/workflows/tests.yml`"
 msgstr ""
 
-#: 7535ff6d36994d8b89d0512fd4c77c56
-msgid "Upgrade Python versions."
+#: 3f0e921c72de42f18a2c84f8a0f16b0a
+msgid "Bump ``name`` of Python version and ``python-version`` keys."
 msgstr ""
 
-#: 3599f5d2906a41b68aab04836ad1bed6
-msgid ":file:`.github/workflows/*.py`"
+#: 1f3a9a375b2d490286e99d99480c5447
+msgid ":file:`docs/contribute/development.rst`"
 msgstr ""
 
-#: deca0c7eb0254862a324958356c1bc08
-msgid "Add or remove the Python version from the test matrix."
+#: db5aca1a1f32420fbed6b90f5f6d601e
+msgid "Bump Python version ``3.xx`` in narrative text and code blocks."
 msgstr ""
 
-#: 9a3b00cad1414f9a92cc403829c1993f
-msgid ":file:`tox.ini`"
-msgstr ""
-
-#: 89b0e22be5754f1c88673349cc291ff9
-msgid "Update the ``envlist`` to include or remove the Python version."
-msgstr ""
-
-#: f623c3db758143b29caebd277f323e5a
-msgid ":file:`pyproject.toml`"
-msgstr ""
-
-#: e8109435c0234582a94e21c7b480b9d8
-msgid "Update the ``requires-python`` line and the ``classifiers`` list."
-msgstr ""
-
-#: dbf7d1fa754941e7a435bddf40d288bf
-msgid ":file:`docs/reference/versions-branches.rst`"
-msgstr ""
-
-#: 6245629fb52e4600a36ae4596cf51720
-msgid "Update the compatibility information."
-msgstr ""
-
-#: 5e2fa02f4320429e8420aa049044aaff
+#: 6923d248e474468783f9342ddf388e84
 msgid ":file:`docs/contribute/maintenance.rst`"
 msgstr ""
 
-#: 7e831e555b3d4bf1a1e2e6566b8e3484
-msgid "Update this list if any new files need to be modified."
+#: f7fa06aa7cfc497094c8d3e20480ba97
+msgid "Bump Python versions for compatibility."
 msgstr ""
 
-#: d70de2a24f65499fb186e2f5bfecf9e7
-msgid ""
-"`Branch Protection Rules "
-"<https://github.com/PyCalendar/icalendar/settings/branch_protection_rules>`_"
+#: 785d44a2766b4473b8b5cfff57bacb01
+msgid ":file:`docs/reference/versions-branches.rst`"
 msgstr ""
 
-#: 2ffcb6c499654f44a365691ca451f03b
-msgid ""
-"Update the branch protection rules so that they match the required test "
-"names."
+#: c0abdae7efe84aea9cd169160c0ec97a
+msgid "Update the compatibility information."
 msgstr ""
 
-#: ad0e02b5eb6a4c1b8fb7cddbef2aaf94
-msgid ""
-"Remember to write tests that completely cover the changes, and update any"
-" documentation that mentions supported Python versions."
+#: 041c450e1d6844e59a7d5cbca33c1733
+msgid "Bump ``PYTHON_VERSION_MAX`` variable."
 msgstr ""
+
+#: 5ed3c0b2d3f54c9e858d3a1ed035250c
+msgid ":file:`tox.ini`"
+msgstr ""
+
+#: 1612087825744664a7a1d3eaf3d06c7a
+msgid ""
+"Update ``envlist`` for supported Python versions. Set ``basepython`` for "
+"the minimum Python version."
+msgstr ""
+
+#: e01024b042524416a3126964b21650a6
+msgid ":file:`pyproject.toml`"
+msgstr ""
+
+#: 5c9abf668087404b8b326fa03dcd9957
+msgid ""
+"Update ``requires-python`` key, ``classifiers`` list, and ``target-"
+"version`` under the ``tool.ruff`` table. ``target-version`` must be the "
+"oldest supported version of Python."
+msgstr ""
+
+#: 9842e4c8fc604db282a571b3d461b654
+msgid "Rulesets"
+msgstr ""
+
+#: 3839e88d194f467da0402cc51de480ac
+msgid ""
+"Jump to the ``main`` branch's `protection rules "
+"<https://github.com/PyCalendar/icalendar/settings/rules/21082635>`_, or "
+"navigate to :menuselection:`Settings --> Rulesets --> branch: require "
+"status checks: main`. Under :guilabel:`Automated verification`, "
+":guilabel:`Require status`, update the :guilabel:`Required status checks`"
+" so that they match the required test names."
+msgstr ""
+
+#: 5a2d454a456949749af6e02cf1c2bd6a
+msgid "Tests"
+msgstr ""
+
+#: fe022311f4e742d190330a4fe1011925
+msgid "Write tests that completely cover the changes."
+msgstr ""
+
+#: 072c7de2f2d048e9859c144a7eef24f8
+msgid "Code"
+msgstr ""
+
+#: 39c08563866e49ab8822f696376cd3ce
+msgid ""
+"Search for instances of :code:`sys.version_info` where there may be "
+"conditional imports."
+msgstr ""
+
+#~ msgid ""
+#~ "To comply with the :ref:`artificial-"
+#~ "intelligence-policy`, you must include AI"
+#~ " prompts in your commit messages. You"
+#~ " can automate this by using the "
+#~ ":program:`ai-prompt-auto-commit` hooks."
+#~ msgstr ""
+
+#~ msgid ""
+#~ "We want to protect the joy, "
+#~ "goodwill, and volunteer time of the "
+#~ "maintainers and contributors of icalendar. "
+#~ "Pull request reviewers want to train "
+#~ "people, not AI. As such, we take"
+#~ " a strong stance against artificial "
+#~ "intelligence (AI) abuse."
+#~ msgstr ""
+
+#~ msgid ""
+#~ "Contributors to icalendar must follow "
+#~ "icalendar's AI policy as described in"
+#~ " this section."
+#~ msgstr ""
+
+#~ msgid "Responsible AI use"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "You may responsibly use AI as a"
+#~ " tool to draft a pull request. "
+#~ "That means you must comply with "
+#~ ":ref:`pull-request-requirements` and follow"
+#~ " the Python Calendaring Ecosystem's `Code"
+#~ " of Conduct <https://pycal.org/code-of-"
+#~ "conduct/>`_."
+#~ msgstr ""
+
+#~ msgid "If you use AI in your work:"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "Before you begin work, you must "
+#~ "open an issue per :ref:`issue-"
+#~ "requirements`."
+#~ msgstr ""
+
+#~ msgid ""
+#~ "In your git commit messages, you "
+#~ "must specify both (1) which AI "
+#~ "model and version you used, and "
+#~ "(2) how you used it, by either "
+#~ "including the prompts and interactions "
+#~ "you used or summarizing them. See "
+#~ "the example commit message below."
+#~ msgstr ""
+
+#~ msgid ""
+#~ "You can automate this by using the"
+#~ " :program:`ai-prompt-auto-commit` prek "
+#~ "hook. See :ref:`AI prompt automation "
+#~ "<prek-ai-prompts>` for setup instructions."
+#~ msgstr ""
+
+#~ msgid ""
+#~ "You must disclose that you used AI"
+#~ " in your change log entry. This "
+#~ "may be a brief disclosure, not as"
+#~ " detailed as the git commit messages."
+#~ msgstr ""
+
+#~ msgid ""
+#~ "You must take responsibility for the "
+#~ "output, including reviewing and validating "
+#~ "the output for accuracy and ensuring "
+#~ "it resolves an issue."
+#~ msgstr ""
+
+#~ msgid ""
+#~ "You must check the AI's terms of"
+#~ " use, and ensure that outputs are "
+#~ "not reconstructed from copyrighted sources."
+#~ msgstr ""
+
+#~ msgid ""
+#~ "You are expected to understand and "
+#~ "be able to explain design and code"
+#~ " decisions."
+#~ msgstr ""
+
+#~ msgid "You shall be held accountable for your AI-generated content."
+#~ msgstr ""
+
+#~ msgid "AI abuse"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "You may not abuse AI to generate"
+#~ " a pull request, issue, or comment"
+#~ " that is disruptive to the icalendar"
+#~ " community or does not adhere to "
+#~ ":ref:`responsible-ai-use` described in "
+#~ "the previous subsection. Examples of "
+#~ "such abuse and irresponsible use include"
+#~ " the following actions."
+#~ msgstr ""
+
+#~ msgid "You claim no responsibility for the output of AI generated content."
+#~ msgstr ""
+
+#~ msgid ""
+#~ "Your pull request demonstrates no "
+#~ "understanding or thought whatsoever to "
+#~ "solve an issue."
+#~ msgstr ""
+
+#~ msgid ""
+#~ "Your pull request plagiarizes copyrighted "
+#~ "or other material to which you "
+#~ "have no legal claim."
+#~ msgstr ""
+
+#~ msgid "You ignore or don't respond to feedback."
+#~ msgstr ""
+
+#~ msgid "The GitHub account is itself an AI agent."
+#~ msgstr ""
+
+#~ msgid ""
+#~ "Never copy-paste AI generated content"
+#~ " verbatim. It's verbose, unhelpful, and "
+#~ "wastes the readers' time."
+#~ msgstr ""
+
+#~ msgid ""
+#~ "You cite anything that is recorded "
+#~ "or duplicates features in the GitHub "
+#~ "user interface, including test results "
+#~ "and counts in CI checks, code "
+#~ "changes that can be seen in the"
+#~ " diff viewer, and commit messages."
+#~ msgstr ""
+
+#~ msgid "Report suspected violations"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "To report a suspected violation of "
+#~ "this AI policy, see the `Reporting "
+#~ "an issue <https://pycal.org/code-of-conduct"
+#~ "/#reporting-an-issue>`_ section in the "
+#~ "Python Calendaring Ecosystem's Code of "
+#~ "Conduct. The maintainers will investigate "
+#~ "and collect information from various "
+#~ "sources, including but not limited to"
+#~ " the use of automated GitHub "
+#~ "workflows to identify suspected AI use."
+#~ " The maintainers may close pull "
+#~ "requests without providing feedback that "
+#~ "they deem to be spam, AI slop, "
+#~ "abuse, or that do not comply with"
+#~ " :ref:`pull request requirements <pull-"
+#~ "request-requirements>`. The maintainers may "
+#~ "also take further action, including "
+#~ "suspend, ban, or report GitHub users,"
+#~ " as described in Python Calendaring "
+#~ "Ecosystem's `Code of Conduct "
+#~ "<https://pycal.org/code-of-conduct/>`_."
+#~ msgstr ""
+
+#~ msgid ""
+#~ "If you use AI, follow our :ref"
+#~ ":`artificial-intelligence-policy`. Thoughtful "
+#~ "suggestions are especially helpful."
+#~ msgstr ""
+
+#~ msgid ""
+#~ "Copy paste AI-generated content without"
+#~ " you reviewing and editing it. See"
+#~ " :ref:`responsible-ai-use`."
+#~ msgstr ""
+
+#~ msgid ""
+#~ "This section describes how to write "
+#~ "a change log entry that satisfies "
+#~ "the requirements of its :ref:`file name"
+#~ " <change-log-file-name>` according to"
+#~ " :ref:`types <change-log-types>` and "
+#~ "which :ref:`summarizes changes <write-a-good-"
+#~ "change-log-entry-label>` in your "
+#~ "contribution, including compliance with "
+#~ "icalendar's :ref:`responsible-ai-use` policy."
+#~ msgstr ""
+
+#~ msgid ""
+#~ "A *brief* disclosure of AI use, "
+#~ "per icalendar's :ref:`responsible-ai-use` "
+#~ "policy, if applicable."
+#~ msgstr ""
+
+#~ msgid ""
+#~ "This section explains how to create "
+#~ "a new release on `PyPI "
+#~ "<https://pypi.org/project/icalendar/>`_."
+#~ msgstr ""
+
+#~ msgid ""
+#~ "Its examples were used for the "
+#~ "7.0.0 release of icalendar, a major "
+#~ "release. Adjust the examples for the "
+#~ "current release as needed."
+#~ msgstr ""
+
+#~ msgid ""
+#~ "If you'll create a new *major* "
+#~ "release, update :file:`.github/workflows/tests.yml` "
+#~ "to include the new release branch "
+#~ "in the list of branches that "
+#~ "trigger the CI checks."
+#~ msgstr ""
+
+#~ msgid ""
+#~ "Confirm the CI checks are running "
+#~ "on the commit and pass before "
+#~ "continuing, either at the end of "
+#~ "the pull request or under the "
+#~ "repository tab `Actions "
+#~ "<https://github.com/PyCalendar/icalendar/actions>`_. No "
+#~ "tag should be pushed until CI is"
+#~ " green on the version commit. If "
+#~ "CI is not running, no release can"
+#~ " be issued."
+#~ msgstr ""
+
+#~ msgid ""
+#~ "Create a tag for the release on"
+#~ " its release branch ``*.x``, push, "
+#~ "and make sure the CI checks are"
+#~ " running."
+#~ msgstr ""
+
+#~ msgid "Next, merge ``main`` into the release branch."
+#~ msgstr ""
+
+#~ msgid "For a minor or patch release, just push."
+#~ msgstr ""
+
+#~ msgid "The following examples were used for the 7.0.0 release."
+#~ msgstr ""
+
+#~ msgid ""
+#~ "If you cut a new *major* release"
+#~ " version, update the Sphinx configuration"
+#~ " file :file:`docs/conf.py` on the "
+#~ "*previous* numbered major release branch "
+#~ "to show the version warning banner. "
+#~ "For example, when releasing 7.0.0, check"
+#~ " out ``6.x``, and update it as "
+#~ "shown."
+#~ msgstr ""
+
+#~ msgid "Pre-releases"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "Pre-releases use `PEP 440 "
+#~ "<https://peps.python.org/pep-0440/>`_ suffixes: "
+#~ "``8.0.0a1``, ``8.0.0b1``, ``8.0.0rc1``. The "
+#~ "release steps are the same as a"
+#~ " standard release, with the following "
+#~ "differences."
+#~ msgstr ""
+
+#~ msgid ""
+#~ "The tag goes on ``main``, not on"
+#~ " a ``*.x`` branch. When the stable"
+#~ " branch is eventually cut, follow the"
+#~ " standard process from :ref:`new-releases`."
+#~ msgstr ""
+
+#~ msgid ""
+#~ "After you create the GitHub release, "
+#~ "check that the :guilabel:`This is a "
+#~ "pre-release` checkbox is set on "
+#~ "the release page. The workflow sets "
+#~ "it automatically for PEP 440 pre-"
+#~ "release version tags. If the checkbox"
+#~ " is not set, edit the release "
+#~ "on GitHub and set it manually "
+#~ "before the release is widely announced."
+#~ msgstr ""
+
+#~ msgid ""
+#~ "When commenting on issues, use the "
+#~ "qualifier so users know the version "
+#~ "is not stable:"
+#~ msgstr ""
+
+#~ msgid ":file:`.github/workflows/tests.yml`"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "`Max M <http://www.mxm.dk>`_ had often "
+#~ "needed to parse and generate iCalendar"
+#~ " files. Finally, he got tired of "
+#~ "writing ad-hoc tools. This package "
+#~ "is his attempt at making an "
+#~ "iCalendar package for Python. The "
+#~ "inspiration has come from the email "
+#~ "package in the standard library, which"
+#~ " he thinks is pretty simple, yet "
+#~ "efficient and powerful."
+#~ msgstr ""
+
+#~ msgid ""
+#~ "This chapter describes how to set "
+#~ "up icalendar for development and to "
+#~ "contribute changes."
+#~ msgstr ""
+
+#~ msgid ""
+#~ "`Fork a repository <https://docs.github.com/en"
+#~ "/pull-requests/collaborating-with-pull-requests"
+#~ "/working-with-forks/fork-a-repo>`_"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "`Clone your forked repository "
+#~ "<https://docs.github.com/en/pull-requests/collaborating-"
+#~ "with-pull-requests/working-with-forks/fork-a-repo"
+#~ "#cloning-your-forked-repository>`_."
+#~ msgstr ""
+
+#~ msgid ""
+#~ "`Configure Git to sync your fork "
+#~ "with the upstream repository "
+#~ "<https://docs.github.com/en/pull-requests/collaborating-"
+#~ "with-pull-requests/working-with-forks/fork-a-repo"
+#~ "#configuring-git-to-sync-your-fork-"
+#~ "with-the-upstream-repository>`_."
+#~ msgstr ""
+
+#~ msgid "The following command shows how to run tests in Python 3.14."
+#~ msgstr ""
+
+#~ msgid "Use uv to manage dependencies."
+#~ msgstr ""
+
+#~ msgid ""
+#~ "The following command shows all of "
+#~ "icalendar's dependencies that are installed"
+#~ " in your local project. You can "
+#~ "use the output to compare against "
+#~ ":file:`pyproject.toml`."
+#~ msgstr ""
+
+#~ msgid ""
+#~ "All commands except the \"clean\" "
+#~ "commands will create a Python virtual"
+#~ " environment, and install requirements."
+#~ msgstr ""
+
+#~ msgid ""
+#~ "Vale has `integrations <https://vale.sh/docs/>`_ "
+#~ "with various IDEs. Integration might "
+#~ "require installing Vale using your "
+#~ "operating system's package manager."
+#~ msgstr ""
+
+#~ msgid "Vale's `regex guide <https://vale.sh/docs/guides/regex>`_"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "Don't write docstrings for a class's "
+#~ "``__init__`` or ``__new__`` methods, if "
+#~ "they're present. Instead, write a "
+#~ "docstring for the class itself."
+#~ msgstr ""
+
+#~ msgid ""
+#~ "Sphinx will automatically append the "
+#~ "``__init__`` or ``__new__``  docstrings to "
+#~ "the class's docstring, which may render"
+#~ " the documentation in a confusing "
+#~ "manner to the reader."
+#~ msgstr ""
+
+#~ msgid ""
+#~ "If you find docstrings in a "
+#~ "class's ``__init__`` or ``__new__`` methods,"
+#~ " then please create a pull request"
+#~ " that moves and merges their content"
+#~ " into the class's docstring, leaving "
+#~ "their docstrings empty."
+#~ msgstr ""
+
+#~ msgid ""
+#~ "`Document __new__ methods "
+#~ "<https://github.com/PyCalendar/icalendar/issues/1118>`_"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "`Merge __init__ or __new__ docstrings "
+#~ "into their class's docstring "
+#~ "<https://github.com/PyCalendar/icalendar/issues/1620>`_"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "Join the `Python Calendaring Ecosystem "
+#~ "(PyCal) space "
+#~ "<https://matrix.to/#/%23pycal:chat.pycal.org>`_ via "
+#~ "`Matrix <https://matrix.org/>`_ to access all"
+#~ " community channels."
+#~ msgstr ""
+
+#~ msgid ""
+#~ "It might be helpful to include an"
+#~ " iCalendar file to help reproduce "
+#~ "your issue and to use in a "
+#~ "test to ensure a bug fix actually"
+#~ " resolves your issue. To remove "
+#~ "private information from an iCalendar "
+#~ "file, use :program:`icalendar-anonymizer`, "
+#~ "either through its `website <https"
+#~ "://icalendar-anonymizer.com/>`_ or install it "
+#~ "locally. See icalendar-anonymizer's "
+#~ "`Installation <https://docs.icalendar-"
+#~ "anonymizer.com/latest/installation.html>`_ and "
+#~ "documentation for details."
+#~ msgstr ""
+
+#~ msgid ""
+#~ "Post a message to the `Matrix "
+#~ "icalendar chat "
+#~ "<https://matrix.to/#/#pycal:chat.pycal.org>`_."
+#~ msgstr ""
+
+#~ msgid ""
+#~ "The icalendar team may grant elevated"
+#~ " levels of access—what GitHub calls "
+#~ "\"roles\"—to the icalendar repository for "
+#~ "contributors based on qualifying criteria. "
+#~ "GitHub describes `repository roles for "
+#~ "an organization <https://docs.github.com/en/organizations"
+#~ "/managing-user-access-to-your-"
+#~ "organizations-repositories/managing-repository-roles"
+#~ "/repository-roles-for-an-organization"
+#~ "#repository-roles-for-organizationswhere>`_ in"
+#~ " which it defines access levels."
+#~ msgstr ""
+
+#~ msgid ""
+#~ "Join the `#icalendar Matrix chat "
+#~ "<https://matrix.to/#/#pycal:chat.pycal.org>`_"
+#~ msgstr ""
+
+#~ msgid "Join a video call to get to know each other"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "``Registered`` access to the `OSS Fuzz"
+#~ " issue tracker <https://issues.oss-"
+#~ "fuzz.com/issues?q=icalendar>`_ for icalendar."
+#~ msgstr ""
+
+#~ msgid ""
+#~ "icalendar contributors use this issue "
+#~ "tracker for managing :doc:`../how-to/fuzz-"
+#~ "testing` issues that arise from time "
+#~ "to time. New issues do not get "
+#~ "immediately disclosed to the public, and"
+#~ " require that you register with a "
+#~ "Google Account. Add your Google "
+#~ "Account's email address to `google/oss-"
+#~ "fuzz <https://github.com/google/oss-"
+#~ "fuzz/blob/master/projects/icalendar/project.yaml>`_, and "
+#~ "create a pull request, to request "
+#~ "the following access:"
+#~ msgstr ""
+
+#~ msgid "instant notification about fuzzing errors"
+#~ msgstr ""
+
+#~ msgid "undisclosed fuzzing issues"
+#~ msgstr ""
+
+#~ msgid "Existing issues will be disclosed after some time to the public."
+#~ msgstr ""
+
+#~ msgid ""
+#~ "`Discussion about how to be added "
+#~ "to OSS Fuzz "
+#~ "<https://github.com/PyCalendar/icalendar/pull/574#issuecomment-1790554766>`_"
+#~ msgstr ""
+
+#~ msgid ":issue:`562`"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "This section explains how to create "
+#~ "a new release on `PyPI "
+#~ "<https://pypi.org/project/icalendar/>`_. It includes "
+#~ "both final releases—major, minor, and "
+#~ "patch—and pre-releases, and follows `PEP"
+#~ " 440 <https://peps.python.org/pep-0440/>`_."
+#~ msgstr ""
+
+#~ msgid ""
+#~ "Update the change log :file:`CHANGES.rst` "
+#~ "with the change log entries in "
+#~ ":file:`/news` using `towncrier "
+#~ "<https://pypi.org/project/towncrier/>`_."
+#~ msgstr ""
+
+#~ msgid "Add a news fragment in ``news/``, then build the change log:"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "After PyPI confirms the release, publish"
+#~ " the GHSA. Coordinate the public "
+#~ "announcement with the docs maintainer."
+#~ msgstr ""
+
+#~ msgid ""
+#~ "To remove private information from an"
+#~ " iCalendar file for bug reports, use"
+#~ " `icalendar-anonymizer <https://github.com/PyCalendar"
+#~ "/icalendar-anonymizer>`_ either through its "
+#~ "`website <https://icalendar-anonymizer.com/>`_ or"
+#~ " `install it locally <https://docs.icalendar-"
+#~ "anonymizer.com/latest/installation.html>`_."
+#~ msgstr ""
+
+#~ msgid ""
+#~ "When adding support for a new "
+#~ "Python version, or removing support for"
+#~ " an old one, the following files "
+#~ "need to be updated:"
+#~ msgstr ""
+
+#~ msgid ""
+#~ ":file:`.github/workflows/tests.yml` and "
+#~ ":file:`.github/workflows/documentation.yml`"
+#~ msgstr ""
+
+#~ msgid "Upgrade Python versions."
+#~ msgstr ""
+
+#~ msgid ":file:`.github/workflows/*.py`"
+#~ msgstr ""
+
+#~ msgid "Add or remove the Python version from the test matrix."
+#~ msgstr ""
+
+#~ msgid "Update the ``envlist`` to include or remove the Python version."
+#~ msgstr ""
+
+#~ msgid "Update the ``requires-python`` line and the ``classifiers`` list."
+#~ msgstr ""
+
+#~ msgid "Update this list if any new files need to be modified."
+#~ msgstr ""
+
+#~ msgid ""
+#~ "`Branch Protection Rules "
+#~ "<https://github.com/PyCalendar/icalendar/settings/branch_protection_rules>`_"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "Update the branch protection rules so"
+#~ " that they match the required test"
+#~ " names."
+#~ msgstr ""
+
+#~ msgid ""
+#~ "Remember to write tests that completely"
+#~ " cover the changes, and update any"
+#~ " documentation that mentions supported "
+#~ "Python versions."
+#~ msgstr ""
 

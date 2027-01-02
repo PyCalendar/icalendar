@@ -118,7 +118,7 @@ gettext: .venv  ## Build gettext
 
 .PHONY: po
 po: .venv  ## Build .po files
-	cd $(DOCS_DIR) && $(SPHINXINTL) update -p $(BUILDDIR)/gettext -d locale -l de -l es
+	cd $(DOCS_DIR) && $(SPHINXINTL) update -p $(BUILDDIR)/gettext -d locale -l de -l es -l hi
 	@echo
 	@echo "Build finished. The po files are in $(BUILDDIR)/gettext."
 

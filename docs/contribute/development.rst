@@ -386,12 +386,12 @@ This section describes how to translate icalendar's documentation.
 There are two workflows for translations of the documentation.
 
 #.  Update docstrings in icalendar source files or narrative documentation.
-    Whenever you write code and update the docstrings or write narrative documentation, you'll need to update the translation files.
+    Whenever you write code and update the docstrings or write narrative documentation, you'll need to :ref:`update the translation files <development-update-translation-files>`.
     These files contain the strings that multilingual authors may translate into any language.
 
-    This is also where to add new languages for translations.
+    This is also where to :ref:`add new languages <development-add-a-new-language>` for translations.
 
-#.  Translate strings in Weblate.
+#.  Translate strings in :ref:`development-weblate`.
     Using the Weblate web interface, edit the translation files.
     When your changes are accepted, the documentation will be published with your translations.
     This workflow requires almost no technical knowledge.
@@ -442,16 +442,109 @@ After you've updated docstrings in icalendar's source files or updated its narra
 Add a new language
 ''''''''''''''''''
 
-To add a new language to icalendar's translations, update the following files.
+This section describes all the steps required to add a new language to icalendar's documentation translations.
+
+Request a new language by either opening a new `issue <https://github.com/PyCalendar/icalendar/issues/new/choose>`__ or `discussion <https://github.com/PyCalendar/icalendar/discussions/new/choose>`__ on GitHub, sending an email to team@pycal.org, or sending a message in the `PyCal Matrix space <https://matrix.to/#/#pycal:chat.pycal.org>`__ in the `#icalendar room <https://matrix.to/#/#icalendar:chat.pycal.org>`__.
+This option requires that you `financially support <https://opencollective.com/python-icalendar>`__ the work of icalendar maintainers to add support for the language.
+
+Alternatively, do most of the work yourself and follow the same process as described in :ref:`development-update-translation-files`, with a few changes as described in the following subsections.
+
+
+..  _development-add-a-new-language-project-files:
+
+In project files
+````````````````
+
+Update the following file.
 
 :file:`Makefile`
     In the ``po`` target, append the locale's supported language code as defined under its :ref:`sphinx:intl-options`.
+    Use the syntax :code:`-l LANGUAGE_CODE` separated with a space character.
     In the following example, the locales for German and Spanish are already defined.
 
     ..  code-block:: shell
 
         cd $(DOCS_DIR) && $(SPHINXINTL) update -p $(BUILDDIR)/gettext -d locale -l de -l es
 
+Then run the :program:`Make` target to build the new language's translation files.
+
+..  code-block:: shell
+
+    make po
+
+Commit the changes and open a pull request.
+After the pull request has been merged, proceed to the next two subsections.
+
+
+..  _development-read-the-docs:
+
+In Read the Docs
+````````````````
+
+This process requires Maintainer access to Read the Docs as described in :ref:`icalendar-maintainers`.
+To make the new language display on Read the Docs, go through the following steps.
+
+..  steps::
+
+    ..  step::
+
+        From your dashboard on Read the Docs, click the :guilabel:`Add project` button, or visit `Add project <https://app.readthedocs.org/dashboard/import/>`__.
+
+    ..  step::
+
+        Click :guilabel:`Configure manually`, then the :guilabel:`Continue` button.
+
+    ..  step::
+
+        Enter the following information in the form:
+
+        :guilabel:`Name`
+            ``icalendar-LANGUAGE_CODE``, where the language code is one of those supported in :ref:`sphinx:intl-options`.
+        :guilabel:`Repository URL`
+            ``https://github.com/PyCalendar/icalendar.git``
+        :guilabel:`Language`
+            The new language to display.
+
+        Then click the :guilabel:`Next` button.
+
+    ..  step::
+
+        Use the existing Read the Docs configuration file by clicking the :guilabel:`This file exists` button.
+        The documentation should start to build.
+
+    ..  step::
+
+        Add Maintainers.
+        Navigate to :menuselection:`Settings --> Maintainers`.
+        Invite the same Maintainers from the icalendar Read the Docs project to the new language version project.
+
+    ..  step::
+
+        Add the new translation to the icalendar Read the Docs project.
+        Navigate to :menuselection:`Settings --> Translations`, or click `Translations <https://app.readthedocs.org/dashboard/icalendar/translations/>`__.
+        Then click the :guilabel:`Add translation` button.
+
+    ..  step::
+
+        From the :guilabel:`Project` select list, select the project that you just created.
+        Then click the :guilabel:`Save` button.
+        The new Read the Docs project should now appear in the list of translations with a link to the new translation.
+
+..  seealso::
+
+    -   `Manually add your project <https://docs.readthedocs.com/platform/stable/intro/add-project.html#manually-add-your-project>`__
+    -   `Projects with multiple translations <https://docs.readthedocs.com/platform/stable/localization.html#projects-with-multiple-translations>`__
+
+
+..  _development-weblate-add-language:
+
+In Weblate
+``````````
+
+From the list of available languages in Weblate, click the :guilabel:`+` icon, then search for a language to add and select it, and finally click :guilabel:`Start new translation`.
+
+
+..  _development-build-the-translated-documentation:
 
 Build the translated documentation
 ''''''''''''''''''''''''''''''''''
@@ -475,5 +568,17 @@ The following example builds only the German translation of documentation.
 Weblate
 '''''''
 
-Weblate requires that translators `register an account <https://docs.weblate.org/en/latest/user/profile.html>`__.
+Weblate is a web-based interface through which translators may provide translations of icalendar's documentation without setting up icalendar for development.
+To get started, `view icalendar's Weblate landing page <https://hosted.weblate.org/engage/pycalendar/>`__.
+Weblate requires that translators `register an account <https://hosted.weblate.org/accounts/register/>`__ or use an existing account.
 
+On Weblate, the icalendar project lists its `currently available languages <https://hosted.weblate.org/projects/pycalendar/icalendar/>`__.
+Its default language is American English.
+Select a language, and start translating.
+
+When making a translation, preserve reStructuredText and other technical markup.
+
+..  seealso::
+
+    -   `Make your first translation <https://docs.weblate.org/en/latest/user/basic.html#translator-start>`__
+    -   `Translating using Weblate <https://docs.weblate.org/en/latest/user/translating.html>`__
