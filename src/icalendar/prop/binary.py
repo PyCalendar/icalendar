@@ -51,10 +51,26 @@ class vBinary:
         return f"vBinary({self.to_ical()})"
 
     def to_ical(self) -> bytes:
+        """Encode the stored binary data as Base64 bytes.
+
+        Returns:
+            The Base64-encoded :class:`bytes` representation of :attr:`bytes`.
+        """
         return base64.b64encode(self.bytes)
 
     @staticmethod
     def from_ical(ical: str | bytes) -> bytes:
+        """Decode Base64-encoded iCalendar data into raw bytes.
+
+        Parameters:
+            ical: Base64-encoded data as a :class:`str` or :class:`bytes`.
+
+        Returns:
+            The decoded raw :class:`bytes`.
+
+        Raises:
+            ValueError: If ``ical`` is not valid Base64 encoding.
+        """
         try:
             return base64.b64decode(ical, validate=True)
         except (binascii.Error, ValueError) as e:
