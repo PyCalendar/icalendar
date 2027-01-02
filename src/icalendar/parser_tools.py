@@ -71,7 +71,7 @@ def data_encode(
     Parameters:
         data: Required. The data structure to encode.
         encoding: The encoding to use in the conversion. Default is
-            ``DEFAULT_ENCODING``, set in :mod:`parser_tools`.
+            :const:`~parser_tools.DEFAULT_ENCODING`.
 
     Returns:
         The encoded data structure.

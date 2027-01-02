@@ -510,7 +510,7 @@ class Component(CaselessDict):
             values: Required. Values of the properties. If ``encode`` is ``True``,
                 each value is encoded first. The encoded values are then joined
                 to form the property value.
-            encode: ``True`` if each value in values should be encoded to one
+            encode: ``True`` if each value in ``values`` should be encoded to one
                 of icalendar's own property types with a fallback to
                 :attr:`~icalendar.prop.text.vText`, else ``False``.
                 Default is ``True``.
@@ -559,7 +559,7 @@ class Component(CaselessDict):
         components.
 
         Parameters:
-            name: Component name to keep, such as ``"VEVENT"``; ``None`` keeps
+            name: Component name to keep, such as ``VEVENT``. ``None`` keeps
                 every name.
             select: Function that takes a component as its first argument and
                 returns ``True`` to keep it, or ``False`` otherwise. Default is
