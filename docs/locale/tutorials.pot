@@ -1,5 +1,5 @@
 # SOME DESCRIPTIVE TITLE.
-# Copyright (C) 2026, Plone Foundation
+# Copyright (C) 2027, Plone Foundation
 # This file is distributed under the same license as the icalendar package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: icalendar \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 07:59+0000\n"
+"POT-Creation-Date: 2027-01-02 00:47-0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -16,114 +16,114 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: 957926410e314fcda357ee4b841af7a6
+#: a3f5aa8d80bb477a95b661f2e0e55b65
 msgid "Create event with attendees"
 msgstr ""
 
-#: faa314cd55754d078c6598acf2aa1cd2
+#: 686979cf588b40718f63312c4b3a9454
 msgid "In this tutorial, you'll create an iCalendar file with events and attendees."
 msgstr ""
 
-#: 7ab116ec668641e88aa1db61dd1f9b01
+#: 84e245f2b8484b15bc958f7de4c9f078
 msgid "Creating a calendar"
 msgstr ""
 
-#: 181988dc19574abea6fa2279237934d2
+#: 21d9ab4e2911468b898b762ddd586883
 msgid "First, you create a :class:`~icalendar.cal.calendar.Calendar`, the highest component type which can contain one or more subcomponents. The Calendar component itself contains its own properties. When you create one using the :meth:`~icalendar.cal.calendar.Calendar.new()` method, it automatically sets required and recommended attributes that apply to the iCalendar object as a whole, as well as any optional ones given as arguments."
 msgstr ""
 
-#: 775444ea86fa410595f808ea9db8ba27
+#: 208a9658171447f6b353afb145e6afa2
 msgid "After creating a new calendar, you can view its properties by using :meth:`~icalendar.cal.component.Component.to_ical()`, which generates a bytes object of the component, and :meth:`~bytes.decode`, which converts the output to Unicode, making it easier to read."
 msgstr ""
 
-#: 8338d6f58bbd4a9ab5e0cfa0eb936846
+#: 281b546f52214b05b53efbd8a2f48472
 msgid "Notice that by default a calendar contains the version, product identifier (``PRODID``), and a unique identifier (``UID``). All these properties are required for a calendar. You can also set and change these properties."
 msgstr ""
 
-#: e30fe1d124004d9c8534548f81119003
+#: 83d5c360816a4b91904d18373ef4db90
 msgid "Here you change the product identifier and print the revised component. The output confirms the change:"
 msgstr ""
 
-#: a5808cafb19b4a0aaac52012c8c8d3be
+#: 56173af7419b4e29bd74b4d6ae5e56bd
 msgid "Adding an event"
 msgstr ""
 
-#: ca509b12f6934dde8f6fb05321b76b42
+#: f698f41b6ded44f68c726dd252aaba50
 msgid "Now that you have a base calendar, you can add an event to it. You can similarly create an :class:`~icalendar.cal.event.Event` subcomponent using the :meth:`~icalendar.cal.event.Event.new()` method, which includes appropriate defaults. You can also set these properties on creation."
 msgstr ""
 
-#: ea67400f207d4969805ae3e34dcb792a
+#: cf918cac7bbf4b20a42e742f88f168fb
 msgid "This creates an event with a start and end date and time defined using :class:`~datetime.datetime` with a timezone. The output shows your new event:"
 msgstr ""
 
-#: 83d454a39996458b9375ea8e811d43a2
+#: 8e349b1267ef479d9a652c7f0e318395
 msgid "Notice that the event component includes the start and end dates with their times (``DTSTART`` and ``DTEND``) along with a unique identifier (``UID``), and its creation timestamp (``DTSTAMP``)."
 msgstr ""
 
-#: 64ced8fe4f264256ae128ae6af44c105
+#: 15e8f6e653c2428d8e83232dc34192c3
 msgid "Similar to the calendar event, you can edit these properties or add new ones."
 msgstr ""
 
-#: ce90479460ba44baae58aeeed80813a3
+#: 7e1d5d9b8b784befb8b1a69b47528940
 msgid "Using the :meth:`~icalendar.cal.component.Component.add()` method on a component, you can add new properties with their name and value. The summary property represents the title of an event."
 msgstr ""
 
-#: aa3412510e3d4e589ca93d873bec15ef
+#: 00c56efed7c34958b69ade5f4e8661cb
 msgid "To use an event, you must add it to the calendar."
 msgstr ""
 
-#: cef543334d5b4a54813679c3f496b533
+#: 21cc555d0e9b428fbf35820969378b6d
 msgid "You can add the newly created event to the previously created calendar using :meth:`~icalendar.cal.component.Component.add_component()`. Now print the calendar to verify everything that it contains:"
 msgstr ""
 
-#: d4c71dd9187646118fa3dc538f606180
+#: e24de247fe2541b28662db1562dc2123
 msgid "You can now see your calendar with the event nested inside."
 msgstr ""
 
-#: 9fcc05affe8f4531b296415e3cf7b0ee
+#: 8a9e6adde8534cc8a8b17279b08aa6d3
 msgid "Creating events with attendees"
 msgstr ""
 
-#: 143e6c5ce8644593ad3e623c69a4177b
+#: d124f8cee9ef443ab3dc685ea171f994
 msgid "Next, create a second event in your calendar that includes attendees."
 msgstr ""
 
-#: 1fba4a74317e46de84b4f323675679be
+#: 746bbd778a884358a22cccb04f300773
 msgid "You've now created an event with a set start and end date and time, including a timezone, the event has a title, and lists two attendees by their email address. The output confirms your additions:"
 msgstr ""
 
-#: 27bc23ce3dfd4b019538fb382aba0bca
+#: 0f9a62af2d734acc9ad4fda96e4533b1
 msgid "You can see that both attendees were added to the event, along with the custom start and end timestamps."
 msgstr ""
 
-#: 2acf73fb2967465da695e5cca00292c4
+#: c0c8715fe5954ac080a16fbda5a20ce6
 msgid "You can also update the list of attendees after you created the event to add new attendees."
 msgstr ""
 
-#: e9173df6e6014102a8536a8493429ea0
+#: f3dd2de230984d48a4cc565cb2960dc6
 msgid "Lastly, add this event to the same calendar you created in the beginning."
 msgstr ""
 
-#: 43157904c3dd4319a3ae6ae223ee814b
+#: 91e81666461c41d4b310d9d1f9dc4b62
 msgid "Now print the calendar to view everything you've added so far, this should include the calendar component with two events."
 msgstr ""
 
-#: db4efa9927a64ac299f49c8f7053b25c
+#: e2e9839e30c447cebaa0c0f154447d35
 msgid "Creating an .ics file"
 msgstr ""
 
-#: 6ef54ab5b9474428aa67c8088d4ec085
+#: 116d2a6fdace440f81e9db2461bf40c2
 msgid "Now that you have finished creating your calendar, you can write it to a file."
 msgstr ""
 
-#: 184dd15e8e7141859e887f920992bff7
+#: ed6ddefc385548a3ba485cc6030034ac
 msgid "This creates a new file called :download:`example.ics` and writes the bytes object returned by :meth:`~icalendar.cal.component.Component.to_ical()` to the file."
 msgstr ""
 
-#: fc7a5e9b15154d9aad495f1beacb72b4
+#: 6c277d077efd4ac0a1f66118ba3b081e
 msgid "Look on your file system for the file, local to where you issued commands. Its contents should be the following."
 msgstr ""
 
-#: c1396356b0474bd59795d6cba292725d
+#: 700b61005a8b4dcbbfb613bdbbd41c97
 msgid "Tutorials"
 msgstr ""

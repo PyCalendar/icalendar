@@ -1,5 +1,5 @@
 # SOME DESCRIPTIVE TITLE.
-# Copyright (C) 2026, Plone Foundation
+# Copyright (C) 2027, Plone Foundation
 # This file is distributed under the same license as the icalendar package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: icalendar \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 07:59+0000\n"
+"POT-Creation-Date: 2027-01-02 00:47-0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -36,66 +36,62 @@ msgstr ""
 msgid "Contribute"
 msgstr ""
 
-#: fa90af59c4604fe6ad46181e00d71ecc
+#: 39fc14be247f40979e0f760c39127989
 msgid "icalendar documentation"
 msgstr ""
 
-#: 1d14f47d0e6d4c759b71829d2f151df9
-msgid "Bumped sphinx-design to v0.8.0, and updated syntax. Added documentation for how to :ref:`manage-dependencies`. @stevepiercy"
-msgstr ""
-
-#: 05b01a35740d47f3a2f9edf8f97905eb
+#: 7f044740e0874731a7bf9ab0e917b653
 msgid "icalendar is an Internet Calendaring and Scheduling (iCalendar) Python package."
 msgstr ""
 
-#: f817b5b16f9f456f98aa7e7884c33ce8
+#: a1f53d1fddfd47288965f987bacc15b1
 msgid "icalendar is an :RFC:`5545` compatible parser and generator for iCalendar files. icalendar lets you create, inspect, and modify calendaring information with Python."
 msgstr ""
 
-#: f1a4a84399e34569867a116220ded86d
+#: fb10d7147f8344cebc49f20b8e662aea
 msgid ":octicon:`zap;1.5em;sd-text-info` Get started"
 msgstr ""
 
-#: 1a636bf2df16467386f4686b20bdc1dd
+#: ce88de5a47d3445eb18fd08193e85b67
 msgid "This part of the documentation describes how to get started with icalendar, including how to install, upgrade, and use icalendar."
 msgstr ""
 
-#: 9f81a42c31c345b198e5b240edf59e5d
+#: 77d3cac4893d4c308f1a4aa21b1b36b1
 msgid ":octicon:`mortar-board;1.5em;sd-text-info` Tutorials"
 msgstr ""
 
-#: 81aacc4a1aa44557ac33213578bbd106
+#: 2e562c31f63346888b6c464cbb97e85e
 msgid "This part of the documentation contains lessons that guide you through various iCalendar concepts step by step."
 msgstr ""
 
-#: 60d0b5e27e694ffa9e1daae2ad0a0f48
+#: e42fecc12a5a49a6b1dfa0f750fbb6e5
 msgid ":octicon:`bookmark;1.5em;sd-text-info` Reference guide"
 msgstr ""
 
-#: 64907c1e65424acf97347ec778e80afe
+#: 347fa85300834c19b4b9a3cc9420acee
 msgid "This part of the documentation is a reference guide, including API, design architecture, and change log."
 msgstr ""
 
-#: 4ecbb3621e724e998cb82018d8b8ba10
+#: d5e3ae16acb347778a60531454227ddc
 msgid ":octicon:`heart;1.5em;sd-text-info` Contributing guide"
 msgstr ""
 
-#: 0601bd3b76e84f2b842f36f503b353b4
+#: d38ad98d4ade4ede8c4570e18d6c7e70
 msgid "This part of the documentation describes how to contribute to icalendar."
 msgstr ""
 
-#: d71c3c7b8c234e24ad7d793a32b8f295
+#: b809ff69cc024df183596bd70e203287
 msgid ":doc:`reference/glossary`"
 msgstr ""
 
-#: 92f0bb2367fc47e1aa3b6b3f707705a0
+#: b54dc8cbd557483f92c8588bc3ca7921
 msgid ":ref:`genindex`"
 msgstr ""
 
-#: c793037529264093bbea230b1e4e0221
+#: 4b07548e25f54c52ba189d57ffc28e10
 msgid "License"
 msgstr ""
 
-#: 52482ccb01e849b9af17540c30b8e54f
+#: 3bffe862b4ac4866ac0bc2e929477838
 msgid "See `LICENSE.rst <https://github.com/PyCalendar/icalendar/blob/main/LICENSE.rst>`_."
 msgstr ""

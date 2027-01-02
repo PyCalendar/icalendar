@@ -43,6 +43,7 @@ Documentation
 
 -   Write guides, tutorials, or usage examples to expand the :doc:`documentation/index`.
 -   Fix typos, improve clarity, or suggest improvements to the documentation.
+-   Write a :ref:`development-translation` of icalendar's documentation.
 
 .. _contribute-community:
 

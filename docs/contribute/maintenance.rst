@@ -4,6 +4,9 @@ Maintenance
 
 This chapter describes the maintenance structure of icalendar.
 
+
+..  _icalendar-maintainers:
+
 icalendar Maintainers
 ---------------------
 
@@ -41,6 +44,10 @@ Coveralls
     .. seealso::
 
         `Generate test coverage report before approval of pull request <https://github.com/PyCalendar/icalendar/issues/1556>`_
+Weblate
+    Register a new account on `Weblate <https://hosted.weblate.org/accounts/register/>`__ or use an existing account.
+    Give your Weblate username or email to an existing Owner in the PyCalendar Weblate workspace by sending either an email to team@pycal.org or a message in the `PyCal Matrix space <https://matrix.to/#/#pycal:chat.pycal.org>`__ in the `#icalendar room <https://matrix.to/#/#icalendar:chat.pycal.org>`__.
+    An Owner will grant you access to the `Owners team <https://hosted.weblate.org/teams/82586/#users>`__.
 
 
 Collaborators
